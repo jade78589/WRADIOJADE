@@ -561,6 +561,30 @@
     status("Has cerrado sesión. Puedes volver a entrar cuando quieras.");
   });
 
+  const emojiToggle = document.getElementById("jade-emoji-toggle");
+  const emojiPanel = document.getElementById("jade-emoji-panel");
+
+  emojiToggle.addEventListener("click", () => {
+    emojiPanel.style.display =
+      emojiPanel.style.display === "none" ? "flex" : "none";
+  });
+
+  emojiPanel.querySelectorAll(".jade-emoji").forEach((button) => {
+    button.addEventListener("click", () => {
+      const emoji = button.textContent;
+      const start = messageInput.selectionStart;
+      const end = messageInput.selectionEnd;
+      const text = messageInput.value;
+
+      messageInput.value =
+        text.slice(0, start) + emoji + text.slice(end);
+
+      messageInput.focus();
+      const position = start + emoji.length;
+      messageInput.setSelectionRange(position, position);
+    });
+  });
+
   messageForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
