@@ -243,13 +243,33 @@
           </div>
         </div>
 
-        <form id="jade-message-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
-          <input id="jade-message-input" type="text" maxlength="2000"
-            placeholder="Escribe tu mensaje…"
-            aria-label="Mensaje público"
-            style="flex:1;min-width:180px;padding:12px;">
-          <button class="btn btn-primary" type="submit">Enviar 💙</button>
-        </form>
+      
+<div style="margin-top:14px;">
+  <div id="jade-emoji-panel" style="display:none;flex-wrap:wrap;gap:8px;padding:10px;margin-bottom:8px;background:#21152b;border-radius:10px;">
+    <button type="button" class="jade-emoji">❤️</button>
+    <button type="button" class="jade-emoji">💕</button>
+    <button type="button" class="jade-emoji">💜</button>
+    <button type="button" class="jade-emoji">😍</button>
+    <button type="button" class="jade-emoji">😘</button>
+    <button type="button" class="jade-emoji">😂</button>
+    <button type="button" class="jade-emoji">🥰</button>
+    <button type="button" class="jade-emoji">🎵</button>
+    <button type="button" class="jade-emoji">🎧</button>
+    <button type="button" class="jade-emoji">🎉</button>
+    <button type="button" class="jade-emoji">🔥</button>
+    <button type="button" class="jade-emoji">👏</button>
+  </div>
+
+  <form id="jade-message-form" style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button id="jade-emoji-toggle" type="button" class="btn">😊</button>
+    <input id="jade-message-input" type="text" maxlength="2000"
+      placeholder="Escribe tu mensaje…"
+      aria-label="Mensaje público"
+      style="flex:1;min-width:180px;padding:12px;">
+    <button class="btn btn-primary" type="submit">Enviar 💙</button>
+  </form>
+</div>
+ 
 
         <p class="small-note" style="margin-top:12px;">
           💌 Después añadiremos los mensajes privados, las fotos de perfil y los emojis.
