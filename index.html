@@ -436,13 +436,21 @@
     }
 
     messageChannel = client
-      .channel("jade-public-chat")
-      .on(
-        "postgres_changes",
-        { event: "INSERT", schema: "public", table: "chat_messages" },
-        () => loadMessages()
-      )
-      .subscribe();
+  .channel("jade-public-chat")
+  .on(
+    "postgres_changes",
+    {
+      event: "INSERT",
+      schema: "public",
+      table: "chat_messages"
+    },
+    (payload) => {
+      loadMessages();
+    }
+  )
+  .subscribe((status) => {
+    console.log("Estado del chat:", status);
+  });
   }
 
   document.getElementById("jade-register").addEventListener("click", async () => {
