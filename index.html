@@ -236,6 +236,22 @@
           </button>
         </div>
 
+        <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <img id="jade-avatar-preview"
+               alt="Tu foto de perfil"
+               hidden
+               style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#21152b;border:2px solid var(--gold);">
+
+          <div>
+            <strong style="display:block;margin-bottom:8px;">📸 Mi foto de perfil</strong>
+            <input id="jade-avatar-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+            <button class="btn btn-primary" type="button" id="jade-avatar-upload">
+              Subir mi foto
+            </button>
+            <p id="jade-avatar-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
         <div style="margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:15px;min-height:220px;">
           <strong style="color:var(--blue-light);">💬 Mensajes públicos</strong>
           <div id="jade-messages" aria-live="polite" style="margin-top:15px;">
@@ -363,6 +379,11 @@
   const messageInput = document.getElementById("jade-message-input");
   const messageForm = document.getElementById("jade-message-form");
 
+  const avatarFileInput = document.getElementById("jade-avatar-file");
+  const avatarUploadButton = document.getElementById("jade-avatar-upload");
+  const avatarPreview = document.getElementById("jade-avatar-preview");
+  const avatarStatus = document.getElementById("jade-avatar-status");
+
   let currentUser = null;
   let currentProfile = null;
   let messageChannel = null;
@@ -377,29 +398,155 @@
     return el;
   }
 
-  async function loadMessages() {
-    if (!currentUser || !messagesBox) return;
+  
+async function loadMessages() {
+  if (!currentUser || !messagesBox) return;
 
-    const { data, error } = await client
-      .from("chat_messages")
-      .select("id,nickname,content,created_at")
-      .order("created_at", { ascending: true })
-      .limit(100);
+  const { data, error } = await client
+    .from("chat_messages")
+    .select("id,user_id,nickname,content,created_at")
+    .order("created_at", { ascending: true })
+    .limit(100);
 
-    if (error) {
-      messagesBox.replaceChildren(
-        safeText("p", "No se pudieron cargar los mensajes. Intenta nuevamente.")
-      );
-      console.error(error);
-      return;
+  if (error) {
+    messagesBox.replaceChildren(
+      safeText("p", "No se pudieron cargar los mensajes.")
+    );
+    console.error(error);
+    return;
+  }
+
+  messagesBox.replaceChildren();
+
+  if (!data || data.length === 0) {
+    messagesBox.appendChild(
+      safeText("p", "¡Sé la primera persona en saludar! 💙")
+    );
+    return;
+  }
+
+  const userIds = [...new Set(data.map(msg => msg.user_id))];
+
+  const { data: profiles, error: profileError } = await client
+    .from("chat_profiles")
+    .select("id,avatar_url")
+    .in("id", userIds);
+
+  if (profileError) console.error(profileError);
+
+  const avatarMap = {};
+  (profiles || []).forEach(profile => {
+    avatarMap[profile.id] = profile.avatar_url;
+  });
+
+  data.forEach((msg) => {
+    const item = document.createElement("div");
+    item.style.cssText =
+      "display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;";
+
+    const avatar = document.createElement("img");
+    const avatarPath = avatarMap[msg.user_id];
+
+    if (avatarPath) {
+      avatar.src = avatarPath.startsWith("http")
+        ? avatarPath
+        : client.storage.from("jade-avatars")
+            .getPublicUrl(avatarPath).data.publicUrl;
     }
 
-    messagesBox.replaceChildren();
+    avatar.alt = "Foto de " + msg.nickname;
+    avatar.style.cssText =
+      "width:42px;height:42px;border-radius:50%;object-fit:cover;background:#21152b;flex-shrink:0;";
 
-    if (!data || data.length === 0) {
-      messagesBox.appendChild(safeText("p", "¡Sé la primera persona en saludar! 💙"));
-      return;
-    }
+    const contentBox = document.createElement("div");
+    contentBox.style.cssText = "min-width:0;flex:1;";
+
+    const heading = document.createElement("div");
+    heading.style.cssText = "color:var(--gold);font-weight:bold;";
+    heading.textContent = msg.nickname + " · " +
+      new Date(msg.created_at).toLocaleString("es-CO");
+
+    const body = document.createElement("div");
+    body.style.cssText = "margin-top:5px;white-space:pre-wrap;";
+    body.textContent = msg.content;
+
+    contentBox.append(heading, body);
+    item.append(avatar, contentBox);
+    messagesBox.appendChild(item);
+  });
+}
+
+  if (avatarUploadButton) {
+    avatarUploadButton.addEventListener("click", async () => {
+      if (!currentUser || !currentProfile) {
+        avatarStatus.textContent = "Primero debes iniciar sesión.";
+        return;
+      }
+
+      const file = avatarFileInput.files[0];
+
+      if (!file) {
+        avatarStatus.textContent = "Primero selecciona una fotografía.";
+        return;
+      }
+
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+
+      if (!allowedTypes.includes(file.type)) {
+        avatarStatus.textContent = "Usa una imagen JPG, PNG, WEBP o GIF.";
+        return;
+      }
+
+      if (file.size > 3 * 1024 * 1024) {
+        avatarStatus.textContent = "La fotografía debe pesar menos de 3 MB.";
+        return;
+      }
+
+      const extension = file.type.split("/")[1].replace("jpeg", "jpg");
+      const filePath = currentUser.id + "/" + Date.now() + "." + extension;
+
+      avatarUploadButton.disabled = true;
+      avatarStatus.textContent = "Subiendo tu fotografía...";
+
+      const { error: uploadError } = await client.storage
+        .from("jade-avatars")
+        .upload(filePath, file, { cacheControl: "3600", upsert: false });
+
+      if (uploadError) {
+        console.error(uploadError);
+        avatarStatus.textContent = "No se pudo subir la foto. Intenta nuevamente.";
+        avatarUploadButton.disabled = false;
+        return;
+      }
+
+      const { error: updateError } = await client
+        .from("chat_profiles")
+        .update({ avatar_url: filePath })
+        .eq("id", currentUser.id);
+
+      if (updateError) {
+        console.error(updateError);
+        avatarStatus.textContent = "La foto se subió, pero no se pudo guardar en el perfil.";
+        avatarUploadButton.disabled = false;
+        return;
+      }
+
+      currentProfile.avatar_url = filePath;
+
+      const publicUrl = client.storage
+        .from("jade-avatars")
+        .getPublicUrl(filePath).data.publicUrl;
+
+      avatarPreview.src = publicUrl;
+      avatarPreview.hidden = false;
+
+      avatarStatus.textContent = "¡Tu fotografía quedó guardada! 💙";
+
+      await loadMessages();
+
+      avatarUploadButton.disabled = false;
+    });
+  }
 
     data.forEach((msg) => {
       const item = document.createElement("div");
@@ -448,6 +595,18 @@
     authPanel.hidden = true;
     chatPanel.hidden = false;
     welcome.textContent = "💙 Bienvenido/a, " + data.nickname;
+
+    if (data.avatar_url) {
+      avatarPreview.src = data.avatar_url.startsWith("http")
+        ? data.avatar_url
+        : client.storage.from("jade-avatars")
+            .getPublicUrl(data.avatar_url).data.publicUrl;
+
+      avatarPreview.hidden = false;
+    } else {
+      avatarPreview.hidden = true;
+      avatarPreview.removeAttribute("src");
+    }
 
     await loadMessages();
 
