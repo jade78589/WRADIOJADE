@@ -223,9 +223,27 @@
           </button>
         </div>
 
+          <button class="btn btn-outline" type="button" id="jade-recover">
+            Olvidé mi contraseña
+          </button>
+
         <p id="jade-auth-status" role="status" aria-live="polite">
           Completa tus datos para continuar.
         </p>
+        
+        <div id="jade-recovery-panel" hidden style="margin-top:18px;padding:15px;border:1px solid var(--line);border-radius:10px;">
+          <strong>🔐 Crear nueva contraseña</strong>
+          <input id="jade-new-password" type="password"
+                 minlength="8"
+                 placeholder="Escribe tu nueva contraseña"
+                 autocomplete="new-password"
+                 style="display:block;width:100%;padding:12px;margin:12px 0;">
+          <button class="btn btn-primary" type="button" id="jade-save-password">
+            Guardar nueva contraseña
+          </button>
+          <p id="jade-recovery-status" role="status"></p>
+        </div>
+
       </div>
 
       <div id="jade-chat-panel" hidden>
@@ -234,6 +252,7 @@
           <button class="btn btn-outline" type="button" id="jade-logout">
             Cerrar sesión
           </button>
+          
         </div>
 
         <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -371,6 +390,13 @@
   const nicknameInput = document.getElementById("jade-nickname");
   const emailInput = document.getElementById("jade-email");
   const passwordInput = document.getElementById("jade-password");
+  const recoverButton = document.getElementById("jade-recover");
+  
+  const recoveryPanel = document.getElementById("jade-recovery-panel");
+  const newPasswordInput = document.getElementById("jade-new-password");
+  const savePasswordButton = document.getElementById("jade-save-password");
+  const recoveryStatus = document.getElementById("jade-recovery-status");
+
   const authStatus = document.getElementById("jade-auth-status");
   const authPanel = document.getElementById("jade-auth-panel");
   const chatPanel = document.getElementById("jade-chat-panel");
@@ -392,12 +418,75 @@
     if (authStatus) authStatus.textContent = text;
   }
 
+  if (recoverButton) {
+    recoverButton.addEventListener("click", async () => {
+      const email = emailInput.value.trim();
+
+      if (!email) {
+        status("Escribe primero tu correo electrónico.");
+        return;
+      }
+
+      status("Enviando correo de recuperación...");
+
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://jade78589.github.io/WRADIOJADE/"
+      });
+
+      if (error) {
+        console.error(error);
+        status("No se pudo enviar el correo. Intenta nuevamente.");
+        return;
+      }
+
+      status("¡Correo enviado! Revisa tu bandeja de entrada.");
+    });
+  }
+
   function safeText(tag, text) {
     const el = document.createElement(tag);
     el.textContent = text;
     return el;
   }
 
+
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      recoveryPanel.hidden = false;
+      status("Escribe tu nueva contraseña para recuperar tu cuenta.");
+    }
+  });
+
+  if (savePasswordButton) {
+    savePasswordButton.addEventListener("click", async () => {
+      const newPassword = newPasswordInput.value;
+
+      if (newPassword.length < 8) {
+        recoveryStatus.textContent = "La contraseña debe tener al menos 8 caracteres.";
+        return;
+      }
+
+      savePasswordButton.disabled = true;
+      recoveryStatus.textContent = "Guardando tu nueva contraseña...";
+
+      const { error } = await client.auth.updateUser({
+        password: newPassword
+      });
+
+      if (error) {
+        console.error(error);
+        recoveryStatus.textContent = "No se pudo cambiar la contraseña. Intenta nuevamente.";
+        savePasswordButton.disabled = false;
+        return;
+      }
+
+      recoveryStatus.textContent = "¡Contraseña cambiada correctamente! 💙";
+      newPasswordInput.value = "";
+      recoveryPanel.hidden = true;
+      status("Ya puedes ingresar con tu nueva contraseña.");
+      savePasswordButton.disabled = false;
+    });
+  }
   
 async function loadMessages() {
   if (!currentUser || !messagesBox) return;
