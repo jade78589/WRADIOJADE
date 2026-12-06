@@ -222,16 +222,31 @@
             Iniciar sesión
           </button>
         </div>
-
+        
 <button class="btn btn-outline" type="button" id="jade-recover">
   Olvidé mi contraseña
 </button>
 
-<div id="jade-recovery-panel" hidden style="margin-top:15px;">
-  <label for="jade-new-password">Nueva contraseña</label>
-  <input id="jade-new-password" type="password" minlength="8"
+
+
+
+
+
+         
+           
+
+        <p id="jade-auth-status" role="status" aria-live="polite">
+          Completa tus datos para continuar.
+        </p>
+        
+<div id="jade-recovery-panel" hidden style="margin-top:18px;padding:15px;border:1px solid var(--line);border-radius:10px;">
+  <strong>🔐 Crear nueva contraseña</strong>
+
+  <input id="jade-new-password" type="password"
+    minlength="8"
     placeholder="Escribe tu nueva contraseña"
-    style="display:block;width:100%;padding:12px;margin:8px 0;">
+    autocomplete="new-password"
+    style="display:block;width:100%;padding:12px;margin:12px 0;">
 
   <button class="btn btn-primary" type="button" id="jade-save-password">
     Guardar nueva contraseña
@@ -240,26 +255,7 @@
   <p id="jade-recovery-status" role="status"></p>
 </div>
 
-          <button class="btn btn-outline" type="button" id="jade-recover">
-            Olvidé mi contraseña
-          </button>
-
-        <p id="jade-auth-status" role="status" aria-live="polite">
-          Completa tus datos para continuar.
-        </p>
-        
-        <div id="jade-recovery-panel" hidden style="margin-top:18px;padding:15px;border:1px solid var(--line);border-radius:10px;">
-          <strong>🔐 Crear nueva contraseña</strong>
-          <input id="jade-new-password" type="password"
-                 minlength="8"
-                 placeholder="Escribe tu nueva contraseña"
-                 autocomplete="new-password"
-                 style="display:block;width:100%;padding:12px;margin:12px 0;">
-          <button class="btn btn-primary" type="button" id="jade-save-password">
-            Guardar nueva contraseña
-          </button>
-          <p id="jade-recovery-status" role="status"></p>
-        </div>
+      
 
       </div>
 
@@ -330,7 +326,7 @@
     </div>
   </div>
 </section>
-+
+
     <section id="programacion">
       <div class="section-kicker">Acompañándote cada día</div>
       <h2>Nuestra <span>Programación</span></h2>
