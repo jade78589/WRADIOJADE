@@ -649,23 +649,7 @@ async function loadMessages() {
     });
   }
 
-    data.forEach((msg) => {
-      const item = document.createElement("div");
-      item.style.cssText =
-        "padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;";
-
-      const heading = document.createElement("div");
-      heading.style.cssText = "color:var(--gold);font-weight:bold;";
-      heading.textContent = msg.nickname + " · " +
-        new Date(msg.created_at).toLocaleString("es-CO");
-
-      const body = document.createElement("div");
-      body.style.cssText = "margin-top:5px;white-space:pre-wrap;";
-      body.textContent = msg.content;
-
-      item.append(heading, body);
-      messagesBox.appendChild(item);
-    });
+    
 
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
