@@ -658,7 +658,11 @@ async function loadMessages() {
 
   async function showChat(user) {
     currentUser = user;
-
+    if (recoveryPanel && !recoveryPanel.hidden) {
+      authPanel.hidden = false;
+      chatPanel.hidden = true;
+      return;
+    }
     const { data, error } = await client
       .from("chat_profiles")
       .select("id,nickname,avatar_url")
