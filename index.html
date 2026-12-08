@@ -585,9 +585,7 @@ async function loadMessages() {
         return;
       }
 
-      con
-        st file = avatarFileInput.files[0];
-
+             const file = avatarFileInput.files[0]; 
       if (!file) {
         avatarStatus.textContent = "Primero selecciona una fotografía.";
         return;
