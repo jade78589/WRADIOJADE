@@ -509,6 +509,7 @@ if (!window.supabase) {
     });
   }
   
+
 async function loadMessages() {
   if (!currentUser || !messagesBox) return;
 
@@ -528,14 +529,22 @@ async function loadMessages() {
 
   messagesBox.replaceChildren();
 
-  if (!data || data.length === 0) {
-    messagesBox.appendChild(
-      safeText("p", "¡Sé la primera persona en saludar! 💙")
-    );
+  const now = Date.now();
+
+  const recentMessages = (data || []).filter(msg => {
+    const messageTime = new Date(msg.created_at).getTime();
+    return Number.isFinite(messageTime) &&
+      now - messageTime < 10000 &&
+      now >= messageTime;
+  });
+
+  if (recentMessages.length === 0) {
     return;
   }
 
-  const userIds = [...new Set(data.map(msg => msg.user_id))];
+  const userIds = [
+    ...new Set(recentMessages.map(msg => msg.user_id))
+  ];
 
   const { data: profiles, error: profileError } = await client
     .from("chat_profiles")
@@ -549,8 +558,9 @@ async function loadMessages() {
     avatarMap[profile.id] = profile.avatar_url;
   });
 
-  data.forEach((msg) => {
+  recentMessages.forEach(msg => {
     const item = document.createElement("div");
+
     item.style.cssText =
       "display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;";
 
@@ -572,19 +582,33 @@ async function loadMessages() {
     contentBox.style.cssText = "min-width:0;flex:1;";
 
     const heading = document.createElement("div");
-    heading.style.cssText = "color:var(--gold);font-weight:bold;";
+    heading.style.cssText =
+      "color:var(--gold);font-weight:bold;";
+
     heading.textContent = msg.nickname + " · " +
       new Date(msg.created_at).toLocaleString("es-CO");
 
     const body = document.createElement("div");
-    body.style.cssText = "margin-top:5px;white-space:pre-wrap;";
+    body.style.cssText =
+      "margin-top:5px;white-space:pre-wrap;";
+
     body.textContent = msg.content;
 
     contentBox.append(heading, body);
     item.append(avatar, contentBox);
     messagesBox.appendChild(item);
+
+    const elapsed = Date.now() -
+      new Date(msg.created_at).getTime();
+
+    const remaining = Math.max(0, 10000 - elapsed);
+
+    setTimeout(() => {
+      item.remove();
+    }, remaining);
   });
 }
+
 
   if (avatarUploadButton) {
     avatarUploadButton.addEventListener("click", async () => {
