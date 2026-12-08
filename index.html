@@ -466,9 +466,14 @@ if (!window.supabase) {
   }
 
 
-  client.auth.onAuthStateChange((event, session) => {
+ client.auth.onAuthStateChange((event, session) => {
+    console.log("EVENTO SUPABASE:", event);
+
     if (event === "PASSWORD_RECOVERY") {
+      authPanel.hidden = false;
+      chatPanel.hidden = true;
       recoveryPanel.hidden = false;
+
       status("Escribe tu nueva contraseña para recuperar tu cuenta.");
     }
   });
