@@ -397,7 +397,10 @@
 (() => {
   const SUPABASE_URL = "https://tanomhhqizkbyssehhar.supabase.co";
   const SUPABASE_KEY = "sb_publishable_O1d6CJ7XH25wKBIcay2LRQ_-G46CR8p";
-
+if (!window.supabase) {
+  alert("No se pudo cargar la conexión de Supabase. Revisa tu conexión a internet.");
+  return;
+}
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const nicknameInput = document.getElementById("jade-nickname");
