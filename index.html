@@ -623,7 +623,7 @@ async function loadMessages() {
 
       if (uploadError) {
         console.error(uploadError);
-        avatarStatus.textContent = "No se pudo subir la foto. Intenta nuevamente.";
+        avatarStatus.textContent = "Error al subir: " + uploadError.message;
         avatarUploadButton.disabled = false;
         return;
       }
