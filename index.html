@@ -1156,15 +1156,45 @@ if (error) {
   `;
 
   (data.gifs || []).forEach(gif => {
-    const img = document.createElement("img");
-    img.src = gif.url;
-    img.alt = gif.title || "GIF";
-    img.loading = "lazy";
-    img.style.cssText =
-      "width:110px;height:90px;object-fit:cover;border-radius:9px;cursor:pointer;border:1px solid #a77be0;";
+  const img = document.createElement("img");
+  img.src = gif.url;
+  img.alt = gif.title || "GIF";
+  img.loading = "lazy";
 
-    gifPanel.appendChild(img);
+  img.style.cssText =
+    "width:110px;height:90px;object-fit:cover;border-radius:9px;cursor:pointer;border:1px solid #a77be0;";
+
+  img.title = "Pulsa para enviar este GIF";
+
+  img.addEventListener("click", async () => {
+    if (!currentUser || !currentProfile) {
+      status("Inicia sesión para enviar GIF.");
+      return;
+    }
+
+    img.style.opacity = "0.5";
+
+    const { error } = await client.from("chat_messages").insert({
+      user_id: currentUser.id,
+      nickname: currentProfile.nickname,
+      content: "",
+      gif_url: gif.url
+    });
+
+    img.style.opacity = "1";
+
+    if (error) {
+      console.error("Error al enviar GIF:", error);
+      status("No se pudo enviar el GIF.");
+      return;
+    }
+
+    status("¡GIF enviado! 💜");
+    gifPanel.style.display = "none";
   });
+
+  gifPanel.appendChild(img);
+});
 }
   const emojiPanel = document.getElementById("jade-emoji-panel");
 
