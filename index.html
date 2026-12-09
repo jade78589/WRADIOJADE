@@ -1142,13 +1142,12 @@ welcome.style.fontWeight = "normal";
 console.log("RESPUESTA DE GIPHY:", data, error);
 
 if (error) {
-  if (error) {
-    console.error("Error al cargar GIF:", error);
-    gifPanel.innerHTML = `
-      <p style="color:#ffaaaa;">No se pudieron cargar los GIF.</p>
-    `;
-    return;
-  }
+  console.error("Error al cargar GIF:", error);
+  gifPanel.innerHTML = `
+    <p style="color:#ffaaaa;">No se pudieron cargar los GIF.</p>
+  `;
+  return;
+}
 
   gifPanel.innerHTML = `
     <strong style="width:100%;color:#d5baff;">
