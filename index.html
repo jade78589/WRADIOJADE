@@ -534,7 +534,7 @@ async function loadMessages() {
   const recentMessages = (data || []).filter(msg => {
     const messageTime = new Date(msg.created_at).getTime();
     return Number.isFinite(messageTime) &&
-      now - messageTime < 10000 &&
+      now - messageTime < 20000 &&
       now >= messageTime;
   });
 
@@ -601,7 +601,7 @@ async function loadMessages() {
     const elapsed = Date.now() -
       new Date(msg.created_at).getTime();
 
-    const remaining = Math.max(0, 10000 - elapsed);
+    const remaining = Math.max(0, 20000 - elapsed);
 
     setTimeout(() => {
       item.remove();
