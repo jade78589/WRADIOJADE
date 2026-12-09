@@ -876,7 +876,7 @@ async function loadMessages() {
     if (!content) return;
 
     messageInput.disabled = true;
-
+messageForm.querySelector('button[type="submit"]').disabled = true;
     const { error } = await client.from("chat_messages").insert({
       user_id: currentUser.id,
       nickname: currentProfile.nickname,
@@ -884,7 +884,7 @@ async function loadMessages() {
     });
 
     messageInput.disabled = false;
-
+messageForm.querySelector('button[type="submit"]').disabled = false;
     if (error) {
       status("No se pudo enviar el mensaje. Intenta nuevamente.");
       console.error(error);
