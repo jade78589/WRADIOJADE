@@ -316,13 +316,34 @@
           </div>
         </div>
 
-        <div style="margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:15px;min-height:220px;">
-          <strong style="color:var(--blue-light);">💬 Mensajes públicos</strong>
-          <div id="jade-messages" aria-live="polite" style="margin-top:15px;height:320px;overflow-y:scroll;padding-right:6px;">
-            Conectaremos aquí los mensajes reales.
-          </div>
-        </div>
+      
+<div style="margin-top:18px;
+            border:1px solid #594276;
+            border-radius:12px;
+            padding:15px;
+            min-height:220px;
+            background:linear-gradient(145deg,#100d18,#1b1425);
+            box-shadow:0 0 12px rgba(155,110,210,0.12);">
 
+  <strong style="color:#c9a9f5;font-size:16px;">
+    💬 Mensajes públicos
+  </strong>
+
+  <div id="jade-messages"
+       aria-live="polite"
+       style="margin-top:15px;
+              height:320px;
+              overflow-y:scroll;
+              overflow-x:hidden;
+              padding:8px;
+              border-radius:9px;
+              background:#0c0a12;
+              border:1px solid #30243e;">
+    Conectaremos aquí los mensajes reales.
+  </div>
+
+</div>
+ 
       
 <div style="margin-top:14px;">
   <div id="jade-emoji-panel" style="display:none;flex-wrap:wrap;gap:8px;padding:10px;margin-bottom:8px;background:#21152b;border-radius:10px;">
@@ -584,11 +605,12 @@ async function loadMessages() {
     avatarMap[profile.id] = profile.avatar_url;
   });
 
-  recentMessages.forEach(msg => {
+
+recentMessages.forEach(msg => {
     const item = document.createElement("div");
 
     item.style.cssText =
-      "display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;";
+      "display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid #30243e;overflow-wrap:anywhere;";
 
     const avatar = document.createElement("img");
     const avatarPath = avatarMap[msg.user_id];
@@ -602,27 +624,34 @@ async function loadMessages() {
 
     avatar.alt = "Foto de " + msg.nickname;
     avatar.style.cssText =
-      "width:42px;height:42px;border-radius:50%;object-fit:cover;background:#21152b;flex-shrink:0;";
+      "width:46px;height:46px;border-radius:50%;object-fit:cover;background:#21152b;flex-shrink:0;border:2px solid #9b79c8;";
 
     const contentBox = document.createElement("div");
     contentBox.style.cssText = "min-width:0;flex:1;";
 
     const heading = document.createElement("div");
     heading.style.cssText =
-      "color:var(--gold);font-weight:bold;";
+      "color:#c9a9f5;font-weight:bold;font-size:14px;";
 
-    heading.textContent = msg.nickname + " · " +
+    heading.textContent = msg.nickname;
+
+    const time = document.createElement("div");
+    time.style.cssText =
+      "color:#92869f;font-size:10px;margin-top:2px;";
+
+    time.textContent =
       new Date(msg.created_at).toLocaleString("es-CO");
 
     const body = document.createElement("div");
     body.style.cssText =
-      "margin-top:5px;white-space:pre-wrap;";
+      "margin-top:7px;color:#f1edf5;font-size:14px;line-height:1.5;white-space:pre-wrap;";
 
     body.textContent = msg.content;
 
-    contentBox.append(heading, body);
+    contentBox.append(heading, time, body);
     item.append(avatar, contentBox);
     messagesBox.appendChild(item);
+
   });
 
   messagesBox.scrollTop = messagesBox.scrollHeight;
