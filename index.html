@@ -891,8 +891,7 @@ async function loadMessages() {
       return;
     }
 
-    messageInput.value = "";
-    await loadMessages();
+   messageInput.value = ""; 
   });
 
   client.auth.getSession().then(({ data, error }) => {
