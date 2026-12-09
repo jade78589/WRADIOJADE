@@ -1124,78 +1124,154 @@ welcome.style.fontWeight = "normal";
   const emojiToggle = document.getElementById("jade-emoji-toggle");
   const gifToggle = document.getElementById("jade-gif-toggle");
   const gifPanel = document.getElementById("jade-gif-panel");
-  async function loadGifs(search = "love hearts") {
-    console.log("ENTRÓ A CARGAR LOS GIF");
+
+async function loadGifs(search = "funny") {
   gifPanel.innerHTML = `
-    <strong style="width:100%;color:#d5baff;">
-      💜 GALERÍA DE GIF
-    </strong>
-    <p style="color:#d5baff;">Cargando GIF animados...</p>
+    <div style="width:100%;display:flex;flex-direction:column;gap:12px;">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:#e5c5ff;font-size:17px;">
+          💜 GALERÍA DE GIFS
+        </strong>
+        <span style="color:#d5baff;">WRADIO JADE</span>
+      </div>
+
+      <div style="display:flex;gap:7px;">
+        <input id="jade-gif-search"
+          type="text"
+          placeholder="Buscar GIFs..."
+          style="flex:1;min-width:0;padding:10px;border-radius:9px;border:1px solid #b77bea;background:#241334;color:white;">
+        <button id="jade-gif-search-btn" type="button"
+          style="padding:9px 14px;border:0;border-radius:9px;background:#a64de0;color:white;cursor:pointer;font-size:18px;">
+          🔍
+        </button>
+      </div>
+
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        ${[
+          ["😂 Risas","funny"],
+          ["❤️ Amor","love"],
+          ["😘 Besos","kisses"],
+          ["💃 Baile","dancing"],
+          ["🎉 Fiesta","party"],
+          ["🐱 Animales","cute animals"],
+          ["🌹 Flores","flowers"],
+          ["💙 Amistad","friendship"],
+          ["🎂 Cumpleaños","happy birthday"],
+          ["🎵 Música","music"]
+        ].map(([label, value]) => `
+          <button type="button"
+            class="jade-gif-category"
+            data-search="${value}"
+            style="padding:7px 10px;border:1px solid #a77be0;border-radius:15px;background:#39204f;color:#f1dfff;cursor:pointer;">
+            ${label}
+          </button>
+        `).join("")}
+      </div>
+
+      <div id="jade-gif-results"
+        style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;">
+        <p style="color:#d5baff;">Cargando GIFs...</p>
+      </div>
+    </div>
   `;
 
-  const { data, error } = await client.functions.invoke(
-    "giphy-search",
-    { body: { q: search } }
-  );
+  const searchInput = gifPanel.querySelector("#jade-gif-search");
+  const searchButton = gifPanel.querySelector("#jade-gif-search-btn");
+  const results = gifPanel.querySelector("#jade-gif-results");
 
+  async function searchGifs(term) {
+    if (!term.trim()) return;
 
-console.log("RESPUESTA DE GIPHY:", data, error);
+    results.innerHTML =
+      '<p style="color:#d5baff;">Buscando GIFs...</p>';
 
-if (error) {
-  console.error("Error al cargar GIF:", error);
-  gifPanel.innerHTML = `
-    <p style="color:#ffaaaa;">No se pudieron cargar los GIF.</p>
-  `;
-  return;
-}
+    const { data, error } = await client.functions.invoke(
+      "giphy-search",
+      { body: { q: term.trim() } }
+    );
 
-  gifPanel.innerHTML = `
-    <strong style="width:100%;color:#d5baff;">
-      💜 GALERÍA DE GIF
-    </strong>
-  `;
-
-  (data.gifs || []).forEach(gif => {
-  const img = document.createElement("img");
-  img.src = gif.url;
-  img.alt = gif.title || "GIF";
-  img.loading = "lazy";
-
-  img.style.cssText =
-    "width:110px;height:90px;object-fit:cover;border-radius:9px;cursor:pointer;border:1px solid #a77be0;";
-
-  img.title = "Pulsa para enviar este GIF";
-
-  img.addEventListener("click", async () => {
-    if (!currentUser || !currentProfile) {
-      status("Inicia sesión para enviar GIF.");
-      return;
-    }
-
-    img.style.opacity = "0.5";
-
-    const { error } = await client.from("chat_messages").insert({
-      user_id: currentUser.id,
-      nickname: currentProfile.nickname,
-      content: "",
-      gif_url: gif.url
-    });
-
-    img.style.opacity = "1";
+    console.log("RESPUESTA DE GIPHY:", data, error);
 
     if (error) {
-      console.error("Error al enviar GIF:", error);
-      status("No se pudo enviar el GIF.");
+      console.error("Error al cargar GIF:", error);
+      results.innerHTML =
+        '<p style="color:#ffaaaa;">No se pudieron cargar los GIFs.</p>';
       return;
     }
 
-    status("¡GIF enviado! 💜");
-    gifPanel.style.display = "none";
+    results.innerHTML = "";
+
+    (data?.gifs || []).forEach(gif => {
+      const img = document.createElement("img");
+
+      img.src = gif.url;
+      img.alt = gif.title || "GIF";
+      img.loading = "lazy";
+
+      img.style.cssText =
+        "width:100%;height:105px;object-fit:cover;border-radius:9px;cursor:pointer;border:1px solid #a77be0;";
+
+      img.title = "Pulsa para enviar este GIF";
+
+      img.addEventListener("click", async () => {
+        if (!currentUser || !currentProfile) {
+          status("Inicia sesión para enviar GIF.");
+          return;
+        }
+
+        img.style.opacity = "0.5";
+
+        const { error } = await client.from("chat_messages").insert({
+          user_id: currentUser.id,
+          nickname: currentProfile.nickname,
+          content: "",
+          gif_url: gif.url
+        });
+
+        img.style.opacity = "1";
+
+        if (error) {
+          console.error("Error al enviar GIF:", error);
+          status("No se pudo enviar el GIF.");
+          return;
+        }
+
+        status("¡GIF enviado! 💜");
+        gifPanel.style.display = "none";
+      });
+
+      results.appendChild(img);
+    });
+
+    if (!data?.gifs?.length) {
+      results.innerHTML =
+        '<p style="color:#d5baff;">No encontramos GIFs. Prueba otra búsqueda.</p>';
+    }
+  }
+
+  searchButton.addEventListener("click", () => {
+    searchGifs(searchInput.value);
   });
 
-  gifPanel.appendChild(img);
-});
+  searchInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      searchGifs(searchInput.value);
+    }
+  });
+
+  gifPanel.querySelectorAll(".jade-gif-category").forEach(button => {
+    button.addEventListener("click", () => {
+      searchInput.value = button.dataset.search;
+      searchGifs(button.dataset.search);
+    });
+  });
+
+  searchInput.value = search;
+  searchGifs(search);
 }
+
   const emojiPanel = document.getElementById("jade-emoji-panel");
 
   emojiToggle.addEventListener("click", () => {
