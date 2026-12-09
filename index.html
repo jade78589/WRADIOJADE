@@ -947,7 +947,10 @@ recentMessages.forEach(msg => {
     currentProfile = data;
     authPanel.hidden = true;
     chatPanel.hidden = false;
-    welcome.textContent = "💙 Bienvenido/a, " + data.nickname;
+   welcome.textContent = "💜 Bienvenid@, " + data.nickname;
+welcome.style.color = "#c9c5d2";
+welcome.style.fontSize = "13px";
+welcome.style.fontWeight = "normal";
 
     if (data.avatar_url) {
       avatarPreview.src = data.avatar_url.startsWith("http")
