@@ -361,14 +361,51 @@
     <button type="button" class="jade-emoji">👏</button>
   </div>
 
-  <form id="jade-message-form" style="display:flex;gap:8px;flex-wrap:wrap;">
-    <button id="jade-emoji-toggle" type="button" class="btn">😊</button>
-    <input id="jade-message-input" type="text" maxlength="2000"
-      placeholder="Escribe tu mensaje…"
-      aria-label="Mensaje público"
-      style="flex:1;min-width:180px;padding:12px;">
-    <button class="btn btn-primary" type="submit">Enviar 💙</button>
-  </form>
+ 
+<form id="jade-message-form"
+      style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+
+  <button id="jade-emoji-toggle"
+          type="button"
+          class="btn"
+          style="background:#21152f;
+                 color:#d5baff;
+                 border:1px solid #a77be0;
+                 border-radius:50%;
+                 width:46px;
+                 height:46px;
+                 font-size:22px;">
+    😊
+  </button>
+
+  <input id="jade-message-input"
+         type="text"
+         maxlength="2000"
+         placeholder="Escribe tu mensaje…"
+         aria-label="Mensaje público"
+         style="flex:1;
+                min-width:180px;
+                padding:13px 16px;
+                background:#0c0a12;
+                color:#ffffff;
+                border:1px solid #a77be0;
+                border-radius:25px;
+                outline:none;">
+
+  <button class="btn btn-primary"
+          type="submit"
+          style="background:linear-gradient(135deg,#a64bea,#5b1b9e);
+                 color:#ffffff;
+                 border:1px solid #d5baff;
+                 border-radius:25px;
+                 padding:12px 24px;
+                 font-weight:bold;
+                 box-shadow:0 0 10px rgba(166,75,234,0.35);">
+    Enviar 💜
+  </button>
+
+</form>
+
 </div>
  
 
