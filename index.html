@@ -767,7 +767,7 @@ async function loadMessages() {
 
   const { data, error } = await client
     .from("chat_messages")
-    .select("id,user_id,nickname,content,created_at")
+    .select("id,user_id,nickname,content,gif_url,created_at")
     .gte("created_at", chatStartedAt)
     .order("created_at", { ascending: false })
     .limit(6);
@@ -847,6 +847,15 @@ recentMessages.forEach(msg => {
     body.textContent = msg.content;
 
     contentBox.append(heading, time, body);
+  if (msg.gif_url) {
+  const gif = document.createElement("img");
+  gif.src = msg.gif_url;
+  gif.alt = "GIF animado";
+  gif.loading = "lazy";
+  gif.style.cssText =
+    "display:block;max-width:220px;width:100%;height:auto;border-radius:10px;margin-top:8px;border:1px solid #594276;";
+  contentBox.appendChild(gif);
+}
     item.append(avatar, contentBox);
     messagesBox.appendChild(item);
 
