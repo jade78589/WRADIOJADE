@@ -1124,6 +1124,44 @@ welcome.style.fontWeight = "normal";
   const emojiToggle = document.getElementById("jade-emoji-toggle");
   const gifToggle = document.getElementById("jade-gif-toggle");
   const gifPanel = document.getElementById("jade-gif-panel");
+  async function loadGifs(search = "love hearts") {
+  gifPanel.innerHTML = `
+    <strong style="width:100%;color:#d5baff;">
+      💜 GALERÍA DE GIF
+    </strong>
+    <p style="color:#d5baff;">Cargando GIF animados...</p>
+  `;
+
+  const { data, error } = await client.functions.invoke(
+    "giphy-search",
+    { body: { q: search } }
+  );
+
+  if (error) {
+    console.error("Error al cargar GIF:", error);
+    gifPanel.innerHTML = `
+      <p style="color:#ffaaaa;">No se pudieron cargar los GIF.</p>
+    `;
+    return;
+  }
+
+  gifPanel.innerHTML = `
+    <strong style="width:100%;color:#d5baff;">
+      💜 GALERÍA DE GIF
+    </strong>
+  `;
+
+  (data.gifs || []).forEach(gif => {
+    const img = document.createElement("img");
+    img.src = gif.url;
+    img.alt = gif.title || "GIF";
+    img.loading = "lazy";
+    img.style.cssText =
+      "width:110px;height:90px;object-fit:cover;border-radius:9px;cursor:pointer;border:1px solid #a77be0;";
+
+    gifPanel.appendChild(img);
+  });
+}
   const emojiPanel = document.getElementById("jade-emoji-panel");
 
   emojiToggle.addEventListener("click", () => {
