@@ -1137,10 +1137,7 @@ welcome.style.fontWeight = "normal";
     "giphy-search",
     { body: { q: search } }
   );
-const { data, error } = await client.functions.invoke(
-  "giphy-search",
-  { body: { q: search } }
-);
+
 
 console.log("RESPUESTA DE GIPHY:", data, error);
 
