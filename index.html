@@ -1136,7 +1136,14 @@ welcome.style.fontWeight = "normal";
     "giphy-search",
     { body: { q: search } }
   );
+const { data, error } = await client.functions.invoke(
+  "giphy-search",
+  { body: { q: search } }
+);
 
+console.log("RESPUESTA DE GIPHY:", data, error);
+
+if (error) {
   if (error) {
     console.error("Error al cargar GIF:", error);
     gifPanel.innerHTML = `
@@ -1169,10 +1176,14 @@ welcome.style.fontWeight = "normal";
       emojiPanel.style.display === "none" ? "flex" : "none";
   });
 gifToggle.addEventListener("click", () => {
-  gifPanel.style.display =
-    gifPanel.style.display === "none" ? "flex" : "none";
+  const isOpening = gifPanel.style.display === "none";
 
+  gifPanel.style.display = isOpening ? "flex" : "none";
   emojiPanel.style.display = "none";
+
+  if (isOpening) {
+    loadGifs();
+  }
 });
   emojiPanel.querySelectorAll(".jade-emoji").forEach((button) => {
     button.addEventListener("click", () => {
