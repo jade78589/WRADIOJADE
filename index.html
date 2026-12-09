@@ -130,6 +130,38 @@
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
+ 
+<style>
+#jade-messages {
+  scrollbar-width: thin;
+  scrollbar-color: #b99be8 #21162f;
+}
+
+#jade-messages::-webkit-scrollbar {
+  width: 9px;
+}
+
+#jade-messages::-webkit-scrollbar-track {
+  background: #21162f;
+  border-radius: 10px;
+}
+
+#jade-messages::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #c9a9f5,
+    #8b65b8,
+    #d5d5df
+  );
+  border-radius: 10px;
+  border: 2px solid #21162f;
+}
+
+#jade-messages::-webkit-scrollbar-thumb:hover {
+  background: #d5baff;
+}
+</style>
+ 
 </head>
 <body>
   <div class="topline"><span class="live-dot"></span> WRADIO JADE DE COLOMBIA · Música que nos conecta</div>
