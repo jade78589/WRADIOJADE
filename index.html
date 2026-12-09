@@ -429,7 +429,7 @@ if (!window.supabase) {
   let currentUser = null;
   let currentProfile = null;
   let messageChannel = null;
-
+let chatStartedAt = null;
   function status(text) {
     if (authStatus) authStatus.textContent = text;
   }
@@ -510,14 +510,16 @@ if (!window.supabase) {
   }
   
 
+
 async function loadMessages() {
-  if (!currentUser || !messagesBox) return;
+  if (!currentUser || !messagesBox || !chatStartedAt) return;
 
   const { data, error } = await client
     .from("chat_messages")
     .select("id,user_id,nickname,content,created_at")
-    .order("created_at", { ascending: true })
-    .limit(100);
+    .gte("created_at", chatStartedAt)
+    .order("created_at", { ascending: false })
+    .limit(6);
 
   if (error) {
     messagesBox.replaceChildren(
@@ -529,18 +531,9 @@ async function loadMessages() {
 
   messagesBox.replaceChildren();
 
-  const now = Date.now();
+  if (!data || data.length === 0) return;
 
-  const recentMessages = (data || []).filter(msg => {
-    const messageTime = new Date(msg.created_at).getTime();
-    return Number.isFinite(messageTime) &&
-      now - messageTime < 20000 &&
-      now >= messageTime;
-  });
-
-  if (recentMessages.length === 0) {
-    return;
-  }
+  const recentMessages = data.reverse();
 
   const userIds = [
     ...new Set(recentMessages.map(msg => msg.user_id))
@@ -554,6 +547,7 @@ async function loadMessages() {
   if (profileError) console.error(profileError);
 
   const avatarMap = {};
+
   (profiles || []).forEach(profile => {
     avatarMap[profile.id] = profile.avatar_url;
   });
@@ -597,17 +591,11 @@ async function loadMessages() {
     contentBox.append(heading, body);
     item.append(avatar, contentBox);
     messagesBox.appendChild(item);
-
-    const elapsed = Date.now() -
-      new Date(msg.created_at).getTime();
-
-    const remaining = Math.max(0, 20000 - elapsed);
-
-    setTimeout(() => {
-      item.remove();
-    }, remaining);
   });
+
+  messagesBox.scrollTop = messagesBox.scrollHeight;
 }
+
 
 
   if (avatarUploadButton) {
@@ -687,6 +675,7 @@ async function loadMessages() {
 
   async function showChat(user) {
     currentUser = user;
+    chatStartedAt = new Date().toISOString();
     if (recoveryPanel && !recoveryPanel.hidden) {
       authPanel.hidden = false;
       chatPanel.hidden = true;
