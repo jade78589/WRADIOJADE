@@ -131,6 +131,7 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
  
+
 <style>
 #jade-messages {
   scrollbar-width: thin;
@@ -160,7 +161,31 @@
 #jade-messages::-webkit-scrollbar-thumb:hover {
   background: #d5baff;
 }
+
+/* BOTONES REDONDOS DE EMOJIS */
+.jade-emoji {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #a77be0;
+  background: #21152f;
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.jade-emoji:hover {
+  background: #59347d;
+  border-color: #e0c5ff;
+  box-shadow: 0 0 10px #a66bea;
+  transform: scale(1.10);
+}
 </style>
+
  
 </head>
 <body>
