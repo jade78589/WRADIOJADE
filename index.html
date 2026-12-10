@@ -1056,7 +1056,8 @@ welcome.style.fontWeight = "normal";
     }
 
     messageChannel = client
-  .channel("jade-public-chat")
+ 
+.channel("jade-public-chat")
   .on(
     "postgres_changes",
     {
@@ -1064,13 +1065,26 @@ welcome.style.fontWeight = "normal";
       schema: "public",
       table: "chat_messages"
     },
-    (payload) => {
+    () => {
+      loadMessages();
+    }
+  )
+  .on(
+    "postgres_changes",
+    {
+      event: "*",
+      schema: "public",
+      table: "chat_message_reactions"
+    },
+    () => {
       loadMessages();
     }
   )
   .subscribe((status) => {
     console.log("Estado del chat:", status);
   });
+  }
+
   }
 
   document.getElementById("jade-register").addEventListener("click", async () => {
