@@ -532,6 +532,33 @@
 </div>
 
  
+</div>
+
+<button id="jade-gif-side-toggle"
+        type="button"
+        aria-label="Abrir o cerrar galería de GIFs"
+        style="display:flex;
+               position:fixed;
+               right:0;
+               top:45%;
+               z-index:100000;
+               width:32px;
+               height:65px;
+               align-items:center;
+               justify-content:center;
+               background:linear-gradient(145deg,#a64bea,#5b1b9e);
+               color:white;
+               border:1px solid #e5c5ff;
+               border-right:0;
+               border-radius:12px 0 0 12px;
+               font-size:25px;
+               cursor:pointer;
+               box-shadow:0 0 12px #a64bea;">
+  ›
+</button>
+
+<form id="jade-message-form"
+
 <form id="jade-message-form"
       style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
 
@@ -1281,16 +1308,30 @@ async function loadGifs(search = "funny") {
     emojiPanel.style.display =
       emojiPanel.style.display === "none" ? "flex" : "none";
   });
-gifToggle.addEventListener("click", () => {
+
+const gifSideToggle = document.getElementById("jade-gif-side-toggle");
+
+function toggleGifPanel() {
   const isOpening = gifPanel.style.display === "none";
 
   gifPanel.style.display = isOpening ? "flex" : "none";
   emojiPanel.style.display = "none";
 
+  if (gifSideToggle) {
+    gifSideToggle.textContent = isOpening ? "‹" : "›";
+  }
+
   if (isOpening) {
     loadGifs();
   }
-});
+}
+
+gifToggle.addEventListener("click", toggleGifPanel);
+
+if (gifSideToggle) {
+  gifSideToggle.addEventListener("click", toggleGifPanel);
+}
+
   emojiPanel.querySelectorAll(".jade-emoji").forEach((button) => {
     button.addEventListener("click", () => {
       const emoji = button.textContent;
