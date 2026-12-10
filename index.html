@@ -926,7 +926,67 @@ recentMessages.forEach(msg => {
     "display:block;max-width:220px;width:100%;height:auto;border-radius:10px;margin-top:8px;border:1px solid #594276;";
   contentBox.appendChild(gif);
 }
-    item.append(avatar, contentBox);
+ 
+    const reactionBar = document.createElement("div");
+
+    reactionBar.style.cssText =
+      "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;";
+
+    ["❤️", "😂", "😍", "😘", "👏", "🔥"].forEach(emoji => {
+      const matching = reactionList.filter(r =>
+        r.message_id === msg.id && r.emoji === emoji
+      );
+
+      const count = matching.length;
+      const alreadyReacted = matching.some(r =>
+        r.user_id === currentUser.id
+      );
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = emoji + (count > 0 ? " " + count : "");
+
+      button.style.cssText =
+        "padding:5px 9px;border-radius:16px;border:1px solid " +
+        (alreadyReacted ? "#d5baff" : "#594276") +
+        ";background:" +
+        (alreadyReacted ? "#5b347a" : "#21152f") +
+        ";color:white;cursor:pointer;font-size:13px;";
+
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+
+        if (alreadyReacted) {
+          const { error } = await client
+            .from("chat_message_reactions")
+            .delete()
+            .eq("message_id", msg.id)
+            .eq("user_id", currentUser.id)
+            .eq("emoji", emoji);
+
+          if (error) console.error("Error al quitar reacción:", error);
+        } else {
+          const { error } = await client
+            .from("chat_message_reactions")
+            .insert({
+              message_id: msg.id,
+              user_id: currentUser.id,
+              emoji: emoji
+            });
+
+          if (error) console.error("Error al guardar reacción:", error);
+        }
+
+        await loadMessages();
+      });
+
+      reactionBar.appendChild(button);
+    });
+
+    contentBox.appendChild(reactionBar);
+ 
+ item.append(avatar, contentBox); 
+  
     messagesBox.appendChild(item);
 
   });
