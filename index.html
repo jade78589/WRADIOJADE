@@ -1164,7 +1164,18 @@ async function loadGifs(search = "funny") {
         <strong style="color:#e5c5ff;font-size:17px;">
           💜 GALERÍA DE GIFS
         </strong>
-        <span style="color:#d5baff;">WRADIO JADE</span>
+        <button id="jade-gif-close"
+        type="button"
+        style="background:#5b1b9e;
+               color:white;
+               border:1px solid #e5c5ff;
+               border-radius:50%;
+               width:28px;
+               height:28px;
+               font-size:18px;
+               cursor:pointer;">
+  ×
+</button>
       </div>
 
       <div style="display:flex;gap:7px;">
@@ -1318,6 +1329,15 @@ if (gifSideToggle) {
 
 const gifSideToggle = document.getElementById("jade-gif-side-toggle");
 
+function closeGifPanel() {
+  gifPanel.style.display = "none";
+
+  if (gifSideToggle) {
+    gifSideToggle.style.display = "flex";
+    gifSideToggle.textContent = "›";
+  }
+}
+
 function toggleGifPanel() {
   const isOpening = gifPanel.style.display === "none";
 
@@ -1325,6 +1345,7 @@ function toggleGifPanel() {
   emojiPanel.style.display = "none";
 
   if (gifSideToggle) {
+    gifSideToggle.style.display = isOpening ? "none" : "flex";
     gifSideToggle.textContent = isOpening ? "‹" : "›";
   }
 
@@ -1332,6 +1353,12 @@ function toggleGifPanel() {
     loadGifs();
   }
 }
+
+gifPanel.addEventListener("click", (event) => {
+  if (event.target.id === "jade-gif-close") {
+    closeGifPanel();
+  }
+});
 
 gifToggle.addEventListener("click", toggleGifPanel);
 
