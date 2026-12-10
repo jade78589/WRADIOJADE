@@ -1267,8 +1267,14 @@ async function loadGifs(search = "funny") {
           return;
         }
 
-        status("¡GIF enviado! 💜");
-        gifPanel.style.display = "none";
+       
+status("¡GIF enviado! 💜");
+gifPanel.style.display = "none";
+
+if (gifSideToggle) {
+  gifSideToggle.textContent = "›";
+}
+ 
       });
 
       results.appendChild(img);
