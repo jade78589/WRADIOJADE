@@ -863,7 +863,16 @@ async function loadMessages() {
   (profiles || []).forEach(profile => {
     avatarMap[profile.id] = profile.avatar_url;
   });
+  const { data: reactions, error: reactionsError } = await client
+    .from("chat_message_reactions")
+    .select("message_id,user_id,emoji")
+    .in("message_id", recentMessages.map(msg => msg.id));
 
+  if (reactionsError) {
+    console.error("Error al cargar reacciones:", reactionsError);
+  }
+
+  const reactionList = reactions || [];
 
 recentMessages.forEach(msg => {
     const item = document.createElement("div");
