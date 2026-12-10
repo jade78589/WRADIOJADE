@@ -1199,28 +1199,7 @@ async function loadGifs(search = "funny") {
         </button>
       </div>
 
-      <div style="display:flex;gap:7px;flex-wrap:wrap;">
-        ${[
-          ["😂 Risas","funny"],
-          ["❤️ Amor","love"],
-          ["😘 Besos","kisses"],
-          ["💃 Baile","dancing"],
-          ["🎉 Fiesta","party"],
-          ["🐱 Animales","cute animals"],
-          ["🌹 Flores","flowers"],
-          ["💙 Amistad","friendship"],
-          ["🎂 Cumpleaños","happy birthday"],
-          ["🎵 Música","music"]
-        ].map(([label, value]) => `
-          <button type="button"
-            class="jade-gif-category"
-            data-search="${value}"
-            style="padding:7px 10px;border:1px solid #a77be0;border-radius:15px;background:#39204f;color:#f1dfff;cursor:pointer;">
-            ${label}
-          </button>
-        `).join("")}
-      </div>
-
+      
       <div id="jade-gif-results"
         style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;">
         <p style="color:#d5baff;">Cargando GIFs...</p>
