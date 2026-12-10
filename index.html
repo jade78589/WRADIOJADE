@@ -1338,6 +1338,23 @@ if (gifSideToggle) {
   gifSideToggle.addEventListener("click", toggleGifPanel);
 }
 
+if (gifSideToggle) {
+  gifSideToggle.addEventListener("click", toggleGifPanel);
+}
+
+// Cerrar galería al pulsar la casilla de mensajes
+messageInput.addEventListener("focus", () => {
+  if (gifPanel.style.display !== "none") {
+    gifPanel.style.display = "none";
+
+    if (gifSideToggle) {
+      gifSideToggle.textContent = "›";
+    }
+  }
+});
+
+  emojiPanel.querySelectorAll(".jade-emoji").forEach((button) => {
+
   emojiPanel.querySelectorAll(".jade-emoji").forEach((button) => {
     button.addEventListener("click", () => {
       const emoji = button.textContent;
