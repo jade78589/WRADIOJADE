@@ -1160,18 +1160,8 @@ recentMessages.forEach(msg => {
       }
     });
 
-    // BOTÓN DE TRES PUNTOS
-    const menuToggle = document.createElement("button");
-
-    menuToggle.type = "button";
-    menuToggle.textContent = "⋮";
-    menuToggle.title = "Opciones del mensaje";
-
-    menuToggle.style.cssText =
-      "position:absolute;right:2px;top:2px;background:transparent;" +
-      "border:0;color:#e5b5ff;font-size:23px;cursor:pointer;";
-
-    // ABRIR Y CERRAR MENÚ
+  
+    // ABRIR Y CERRAR MENÚ AL HACER CLIC
     function openMessageMenu() {
       reactionPicker.style.display = "none";
 
@@ -1179,13 +1169,11 @@ recentMessages.forEach(msg => {
         contextMenu.style.display === "block" ? "none" : "block";
     }
 
-    menuToggle.addEventListener("click", (event) => {
+    // AL HACER CLIC EN EL TEXTO O EMOJI DEL MENSAJE
+    body.addEventListener("click", (event) => {
       event.stopPropagation();
       openMessageMenu();
     });
-
-    // AL HACER CLIC EN EL MENSAJE
-    body.addEventListener("click", openMessageMenu);
 
     // AL HACER CLIC EN EL GIF
     contentBox.querySelectorAll("img").forEach(img => {
@@ -1195,6 +1183,30 @@ recentMessages.forEach(msg => {
         event.stopPropagation();
         openMessageMenu();
       });
+    });
+
+    // EVITAR QUE SE CIERRE AL TOCAR EL MENÚ
+    contextMenu.addEventListener("click", event => {
+      event.stopPropagation();
+    });
+
+    reactionPicker.addEventListener("click", event => {
+      event.stopPropagation();
+    });
+
+    contentBox.style.position = "relative";
+
+    // MOSTRAR MENÚ, EMOJIS Y REACCIONES SIN TRES PUNTOS
+    contentBox.append(
+      contextMenu,
+      reactionPicker,
+      reactionBar
+    );
+
+    item.append(avatar, contentBox);
+
+    messagesBox.appendChild(item);
+
     });
 
     // EVITAR QUE SE CIERRE AL TOCAR EL MENÚ
