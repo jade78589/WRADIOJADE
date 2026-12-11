@@ -917,14 +917,27 @@ recentMessages.forEach(msg => {
     body.textContent = msg.content;
 
     contentBox.append(heading, time, body);
-  if (msg.gif_url) {
+ 
+if (msg.gif_url) {
   const gif = document.createElement("img");
   gif.src = msg.gif_url;
   gif.alt = "GIF animado";
   gif.loading = "lazy";
   gif.style.cssText =
-    "display:block;max-width:220px;width:100%;height:auto;border-radius:10px;margin-top:8px;border:1px solid #594276;";
-  contentBox.appendChild(gif);
+    "display:block;max-width:150px;width:auto;height:auto;border-radius:10px;margin-top:8px;border:1px solid #594276;cursor:zoom-in;";
+
+  gif.addEventListener("click", (event) => {
+    if (event.button !== 0) return;
+    event.stopPropagation();
+    window.open(msg.gif_url, "_blank");
+  });
+
+  gif.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    openMessageMenu();
+  });
+
 }
  
 
@@ -1165,19 +1178,36 @@ reactionPicker.style.cssText =
     });
 
   
-    // ABRIR Y CERRAR MENÚ AL HACER CLIC
-    function openMessageMenu() {
-      reactionPicker.style.display = "none";
+   
+// ABRIR EL MENÚ CON CLIC DERECHO
+function openMessageMenu() {
+  reactionPicker.style.display = "none";
+  contextMenu.style.display = "block";
+}
 
-      contextMenu.style.display =
-        contextMenu.style.display === "block" ? "none" : "block";
-    }
+// CERRAR EL MENÚ
+function closeMessageMenu() {
+  contextMenu.style.display = "none";
+  reactionPicker.style.display = "none";
+}
 
-    // AL HACER CLIC EN EL TEXTO O EMOJI DEL MENSAJE
-    body.addEventListener("click", (event) => {
-      event.stopPropagation();
-      openMessageMenu();
-    });
+// CLIC DERECHO EN EL TEXTO O EMOJI
+body.addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  openMessageMenu();
+});
+
+// CLIC DERECHO EN EL GIF
+contentBox.querySelectorAll("img").forEach(img => {
+  img.style.cursor = "zoom-in";
+
+  img.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    openMessageMenu();
+  });
+});
 
     // AL HACER CLIC EN EL GIF
     contentBox.querySelectorAll("img").forEach(img => {
