@@ -919,6 +919,7 @@ recentMessages.forEach(msg => {
     contentBox.append(heading, time, body);
  
 
+
 if (msg.gif_url) {
   const gif = document.createElement("img");
   gif.src = msg.gif_url;
@@ -948,14 +949,7 @@ if (msg.gif_url) {
   contentBox.appendChild(gif);
 }
 
-  gif.addEventListener("contextmenu", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    openMessageMenu();
-  });
 
-}
- 
 
     // BARRA DE REACCIONES
     const reactionBar = document.createElement("div");
