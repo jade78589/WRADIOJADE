@@ -939,7 +939,7 @@ recentMessages.forEach(msg => {
 
     
 contextMenu.style.cssText =
-      "display:none;position:absolute;left:8px;top:8px;z-index:1000;" +
+      "display:none;position:absolute;left:230px;top:8px;z-index:1000;" +
       "min-width:145px;padding:8px;background:#e99be9;" +
       "border:1px solid #bd70ce;border-radius:9px;" +
       "box-shadow:0 3px 12px #0006;color:#24152c;";
@@ -955,11 +955,13 @@ contextMenu.style.cssText =
     // VENTANA DE EMOJIS PARA REACCIONAR
     const reactionPicker = document.createElement("div");
 
-    reactionPicker.style.cssText =
-      "display:none;position:absolute;right:5px;top:35px;z-index:1001;" +
+   
+reactionPicker.style.cssText =
+      "display:none;position:absolute;left:230px;top:8px;z-index:1001;" +
       "background:#f0b1ed;padding:10px;border:1px solid #bd70ce;" +
       "border-radius:10px;box-shadow:0 3px 12px #0006;" +
-      "display:none;gap:9px;flex-wrap:wrap;width:190px;";
+      "gap:9px;flex-wrap:wrap;width:190px;";
+
 
     const reactionTitle = document.createElement("div");
     reactionTitle.textContent = "Elige tu reacción";
