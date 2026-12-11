@@ -1209,30 +1209,7 @@ recentMessages.forEach(msg => {
 
     });
 
-    // EVITAR QUE SE CIERRE AL TOCAR EL MENÚ
-    contextMenu.addEventListener("click", event => {
-      event.stopPropagation();
-    });
-
-    reactionPicker.addEventListener("click", event => {
-      event.stopPropagation();
-    });
-
-    contentBox.style.position = "relative";
-
-    contentBox.append(
-      menuToggle,
-      contextMenu,
-      reactionPicker,
-      reactionBar
-    );
-
- 
- item.append(avatar, contentBox); 
   
-    messagesBox.appendChild(item);
-
-  });
 
   messagesBox.scrollTop = messagesBox.scrollHeight;
 }
@@ -1450,7 +1427,7 @@ welcome.style.fontWeight = "normal";
   });
 
   document.getElementById("jade-login").addEventListener("click", async () => {
-   status("EL BOTÓN DE INICIO DE SESIÓN SÍ RESPONDE."); 
+   
     const email = emailInput.value.trim();
     const password = passwordInput.value;
 
