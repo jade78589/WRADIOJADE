@@ -1314,7 +1314,9 @@ body.addEventListener("contextmenu", (event) => {
 
       avatarStatus.textContent = "¡Tu fotografía quedó guardada! 💙";
 
-      await loadMessages();
+      a
+        
+      wait loadMessages();
 
       avatarUploadButton.disabled = false;
     });
@@ -1327,11 +1329,9 @@ body.addEventListener("contextmenu", (event) => {
   async function showChat(user) {
     currentUser = user;
     chatStartedAt = new Date().toISOString();
-    if (recoveryPanel && !recoveryPanel.hidden) {
-      authPanel.hidden = false;
-      chatPanel.hidden = true;
-      return;
-    }
+   if (recoveryPanel) {
+  recoveryPanel.hidden = true;
+}
     const { data, error } = await client
       .from("chat_profiles")
       .select("id,nickname,avatar_url")
