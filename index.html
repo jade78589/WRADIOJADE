@@ -918,19 +918,35 @@ recentMessages.forEach(msg => {
 
     contentBox.append(heading, time, body);
  
+
 if (msg.gif_url) {
   const gif = document.createElement("img");
   gif.src = msg.gif_url;
   gif.alt = "GIF animado";
   gif.loading = "lazy";
-  gif.style.cssText =
-    "display:block;max-width:150px;width:auto;height:auto;border-radius:10px;margin-top:8px;border:1px solid #594276;cursor:zoom-in;";
 
+  gif.style.cssText =
+    "display:block;width:auto;max-width:120px;max-height:100px;" +
+    "height:auto;object-fit:contain;border-radius:10px;" +
+    "margin-top:8px;border:1px solid #594276;cursor:zoom-in;";
+
+  // CLIC IZQUIERDO: ABRIR GIF COMPLETO
   gif.addEventListener("click", (event) => {
-    if (event.button !== 0) return;
+    event.preventDefault();
     event.stopPropagation();
     window.open(msg.gif_url, "_blank");
   });
+
+  // CLIC DERECHO: ABRIR OPCIONES
+  gif.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    openMessageMenu();
+  });
+
+  // AGREGAR EL GIF AL MENSAJE
+  contentBox.appendChild(gif);
+}
 
   gif.addEventListener("contextmenu", (event) => {
     event.preventDefault();
@@ -1198,26 +1214,9 @@ body.addEventListener("contextmenu", (event) => {
   openMessageMenu();
 });
 
-// CLIC DERECHO EN EL GIF
-contentBox.querySelectorAll("img").forEach(img => {
-  img.style.cursor = "zoom-in";
 
-  img.addEventListener("contextmenu", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    openMessageMenu();
-  });
-});
 
-    // AL HACER CLIC EN EL GIF
-    contentBox.querySelectorAll("img").forEach(img => {
-      img.style.cursor = "pointer";
-
-      img.addEventListener("click", (event) => {
-        event.stopPropagation();
-        openMessageMenu();
-      });
-    });
+    
 
     // EVITAR QUE SE CIERRE AL TOCAR EL MENÚ
     contextMenu.addEventListener("click", event => {
