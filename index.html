@@ -931,12 +931,7 @@ if (msg.gif_url) {
     "height:auto;object-fit:contain;border-radius:10px;" +
     "margin-top:8px;border:1px solid #594276;cursor:zoom-in;";
 
-  // CLIC IZQUIERDO: ABRIR GIF COMPLETO
-  gif.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    window.open(msg.gif_url, "_blank");
-  });
+ 
 
   // CLIC DERECHO: ABRIR OPCIONES
   gif.addEventListener("contextmenu", (event) => {
