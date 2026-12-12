@@ -1650,7 +1650,11 @@ if (gifSideToggle) {
     emojiPanel.style.display =
       emojiPanel.style.display === "none" ? "flex" : "none";
   });
-
+emojiPanel.querySelectorAll(".jade-emoji").forEach((button) => {
+  button.addEventListener("click", () => {
+    emojiPanel.style.display = "none";
+  });
+});
 const gifSideToggle = document.getElementById("jade-gif-side-toggle");
 
 function closeGifPanel() {
