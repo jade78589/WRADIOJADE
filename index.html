@@ -1590,7 +1590,7 @@ async function loadGifs(search = "funny") {
         }
 
         img.style.opacity = "0.5";
-
+img.style.pointerEvents = "none";
         const { error } = await client.from("chat_messages").insert({
           user_id: currentUser.id,
           nickname: currentProfile.nickname,
@@ -1599,7 +1599,7 @@ async function loadGifs(search = "funny") {
         });
 
         img.style.opacity = "1";
-
+img.style.pointerEvents = "auto";
         if (error) {
           console.error("Error al enviar GIF:", error);
           status("No se pudo enviar el GIF.");
