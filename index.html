@@ -1129,6 +1129,17 @@ reactionPicker.style.cssText =
       reactionPicker.style.display = "flex";
     });
 
+// CERRAR VENTANITAS AL HACER CLIC FUERA
+document.addEventListener("click", (event) => {
+  if (
+    !reactionPicker.contains(event.target) &&
+    !contextMenu.contains(event.target)
+  ) {
+    reactionPicker.style.display = "none";
+    contextMenu.style.display = "none";
+  }
+});
+
     // CITAR
     addMenuOption("❞  Citar", () => {
       const quotedText = msg.content || "[GIF]";
