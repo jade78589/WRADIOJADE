@@ -543,6 +543,7 @@
 
 </div>
 
+
 <!-- BOTÓN LATERAL -->
 <button id="jade-gif-side-toggle"
         type="button"
@@ -566,7 +567,6 @@
                box-shadow:0 0 12px #a64bea;">
   ›
 </button>
-
 <!-- FORMULARIO DE MENSAJES -->
 <form id="jade-message-form"
       style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
@@ -651,16 +651,20 @@
     Elige una persona para comenzar una conversación privada.
   </p>
 
-  <select id="jade-private-user"
-          style="width:100%;
-                 padding:12px;
-                 margin-top:10px;
-                 background:#0c0a12;
-                 color:#ffffff;
-                 border:1px solid #a77be0;
-                 border-radius:9px;">
-    <option value="">Cargando usuarios...</option>
-  </select>
+ <!-- LISTA VISUAL DE USUARIOS -->
+<div id="jade-private-users"
+     style="display:flex;
+            flex-direction:column;
+            gap:8px;
+            margin-top:10px;
+            max-height:260px;
+            overflow-y:auto;">
+</div>
+
+<!-- SELECT OCULTO PARA CONSERVAR LA CONEXIÓN ACTUAL -->
+<select id="jade-private-user" hidden>
+  <option value="">Selecciona una persona...</option>
+</select>
 
   <div id="jade-private-messages"
        style="height:220px;
@@ -1401,31 +1405,88 @@ body.addEventListener("contextmenu", (event) => {
     
 
    
-  // CARGAR USUARIOS PARA MENSAJES PRIVADOS
+   // CARGAR USUARIOS PARA MENSAJES PRIVADOS
   async function loadPrivateUsers() {
     if (!currentUser || !privateUserSelect) return;
 
+    const usersBox = document.getElementById("jade-private-users");
+
     const { data, error } = await client
       .from("chat_profiles")
-      .select("id,nickname")
+      .select("id,nickname,avatar_url")
       .neq("id", currentUser.id)
       .order("nickname", { ascending: true });
 
     if (error) {
       console.error("Error al cargar usuarios privados:", error);
-      privateUserSelect.innerHTML =
-        '<option value="">No se pudieron cargar los usuarios</option>';
+      if (usersBox) {
+        usersBox.textContent = "No se pudieron cargar los usuarios.";
+      }
       return;
     }
 
     privateUserSelect.innerHTML =
       '<option value="">Selecciona una persona...</option>';
 
-    (data || []).forEach(profile => {
+    if (usersBox) usersBox.replaceChildren();
+
+    if (!data || data.length === 0) {
+      if (usersBox) {
+        usersBox.textContent = "Todavía no hay otros usuarios registrados.";
+      }
+      return;
+    }
+
+    data.forEach(profile => {
       const option = document.createElement("option");
       option.value = profile.id;
       option.textContent = profile.nickname;
       privateUserSelect.appendChild(option);
+
+      if (!usersBox) return;
+
+      const card = document.createElement("div");
+      card.style.cssText =
+        "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;background:#21152f;border:1px solid #594276;border-radius:10px;";
+
+      const person = document.createElement("div");
+      person.style.cssText =
+        "display:flex;align-items:center;gap:8px;min-width:0;";
+
+      if (profile.avatar_url) {
+        const avatar = document.createElement("img");
+        avatar.src = profile.avatar_url;
+        avatar.alt = "";
+        avatar.style.cssText =
+          "width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid #c9a9f5;";
+        person.appendChild(avatar);
+      } else {
+        const avatar = document.createElement("div");
+        avatar.textContent = (profile.nickname || "?").charAt(0).toUpperCase();
+        avatar.style.cssText =
+          "width:36px;height:36px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#5b1b9e;color:white;font-weight:bold;";
+        person.appendChild(avatar);
+      }
+
+      const nickname = document.createElement("strong");
+      nickname.textContent = profile.nickname;
+      nickname.style.cssText =
+        "color:#ffffff;font-size:13px;overflow:hidden;text-overflow:ellipsis;";
+      person.appendChild(nickname);
+
+      const chatButton = document.createElement("button");
+      chatButton.type = "button";
+      chatButton.textContent = "Private Chat";
+      chatButton.style.cssText =
+        "padding:7px 9px;background:linear-gradient(135deg,#a64bea,#5b1b9e);color:white;border:1px solid #d5baff;border-radius:18px;font-size:11px;font-weight:bold;cursor:pointer;flex-shrink:0;";
+
+      chatButton.addEventListener("click", async () => {
+        privateUserSelect.value = profile.id;
+        privateUserSelect.dispatchEvent(new Event("change"));
+      });
+
+      card.append(person, chatButton);
+      usersBox.appendChild(card);
     });
   }
     // CARGAR CONVERSACIÓN PRIVADA
