@@ -643,68 +643,126 @@
             border-radius:12px;
             box-shadow:0 0 12px rgba(155,110,210,0.15);">
 
-  <strong style="color:#d5baff;font-size:16px;">
-    💌 Mensajes privados
-  </strong>
 
-  <p style="color:#c9c5d2;font-size:13px;margin-top:6px;">
-    Elige una persona para comenzar una conversación privada.
-  </p>
+<div style="display:grid;
+            grid-template-columns:minmax(160px, 220px) minmax(0,1fr);
+            gap:12px;">
 
- <!-- LISTA VISUAL DE USUARIOS -->
-<div id="jade-private-users"
-     style="display:flex;
-            flex-direction:column;
-            gap:8px;
-            margin-top:10px;
-            max-height:260px;
-            overflow-y:auto;">
-</div>
+  <!-- PANEL DE USUARIOS -->
+  <div style="background:#170f22;
+              border:1px solid #604078;
+              border-radius:12px;
+              padding:12px;
+              min-width:0;">
 
-<!-- SELECT OCULTO PARA CONSERVAR LA CONEXIÓN ACTUAL -->
-<select id="jade-private-user" hidden>
-  <option value="">Selecciona una persona...</option>
-</select>
+    <strong style="color:#e4c9ff;font-size:16px;">
+      💜 CONTACTOS
+    </strong>
 
-  <div id="jade-private-messages"
-       style="height:220px;
-              overflow-y:auto;
-              margin-top:12px;
-              padding:10px;
-              background:#0c0a12;
-              border:1px solid #30243e;
-              border-radius:9px;
-              color:#ffffff;">
-    Selecciona un usuario para ver la conversación.
+    <div style="display:flex;gap:6px;margin-top:12px;">
+      <button type="button"
+              style="flex:1;padding:8px;background:#7136a1;color:white;border:0;border-radius:8px;">
+        SALA
+      </button>
+      <button type="button"
+              style="flex:1;padding:8px;background:#30213f;color:#e5c5ff;border:1px solid #8054a9;border-radius:8px;">
+        AMIGOS
+      </button>
+    </div>
+
+    <p style="color:#c9b6df;font-size:12px;margin:13px 0 5px;">
+      USUARIOS DISPONIBLES
+    </p>
+
+    <div id="jade-private-users"
+         style="display:flex;
+                flex-direction:column;
+                gap:8px;
+                max-height:300px;
+                overflow-y:auto;">
+    </div>
+
+    <select id="jade-private-user" hidden>
+      <option value="">Selecciona una persona...</option>
+    </select>
+
   </div>
 
-  <form id="jade-private-form"
-        style="display:flex;gap:8px;margin-top:10px;">
+  <!-- PANEL DE CONVERSACIONES -->
+  <div style="background:#170f22;
+              border:1px solid #604078;
+              border-radius:12px;
+              padding:12px;
+              min-width:0;">
 
-    <input id="jade-private-input"
-           type="text"
-           maxlength="2000"
-           placeholder="Escribe un mensaje privado..."
-           autocomplete="off"
-           style="flex:1;
-                  min-width:0;
-                  padding:12px;
+    <strong style="color:#e4c9ff;font-size:16px;">
+      💬 CONVERSACIONES PRIVADAS
+    </strong>
+
+    <div id="jade-private-tabs"
+         style="display:flex;
+                flex-wrap:wrap;
+                gap:6px;
+                margin-top:12px;
+                min-height:35px;">
+    </div>
+
+    <div id="jade-private-window"
+         style="margin-top:10px;">
+
+      <div id="jade-private-window-title"
+           style="padding:10px;
+                  background:#291638;
+                  border:1px solid #704a91;
+                  border-radius:9px;
+                  color:#e8d4ff;
+                  font-weight:bold;">
+        💌 Selecciona un amigo para conversar
+      </div>
+
+      <div id="jade-private-messages"
+           style="height:220px;
+                  overflow-y:auto;
+                  margin-top:10px;
+                  padding:10px;
                   background:#0c0a12;
-                  color:#ffffff;
-                  border:1px solid #a77be0;
-                  border-radius:22px;">
+                  border:1px solid #30243e;
+                  border-radius:9px;
+                  color:#ffffff;">
+        Selecciona un usuario para ver la conversación.
+      </div>
 
-    <button type="submit"
-            style="padding:10px 16px;
-                   background:linear-gradient(135deg,#a64bea,#5b1b9e);
-                   color:white;
-                   border:1px solid #d5baff;
-                   border-radius:22px;
-                   font-weight:bold;">
-      Enviar 💜
-    </button>
+      <form id="jade-private-form"
+            style="display:flex;gap:8px;margin-top:10px;">
 
-  </form>
+        <input id="jade-private-input"
+               type="text"
+               maxlength="2000"
+               placeholder="Escribe un mensaje privado..."
+               autocomplete="off"
+               style="flex:1;
+                      min-width:0;
+                      padding:12px;
+                      background:#0c0a12;
+                      color:#ffffff;
+                      border:1px solid #a77be0;
+                      border-radius:22px;">
+
+        <button type="submit"
+                style="padding:10px 16px;
+                       background:linear-gradient(135deg,#a64bea,#5b1b9e);
+                       color:white;
+                       border:1px solid #d5baff;
+                       border-radius:22px;
+                       font-weight:bold;">
+          Enviar 💜
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>
+
 </div>
         
         
