@@ -1463,190 +1463,355 @@ body.addEventListener("contextmenu", (event) => {
     
 
    
-   // CARGAR USUARIOS PARA MENSAJES PRIVADOS
-  async function loadPrivateUsers() {
-    if (!currentUser || !privateUserSelect) return;
+ // SISTEMA DE HASTA 5 CONVERSACIONES PRIVADAS
 
-    const usersBox = document.getElementById("jade-private-users");
+const privateTabsBox = document.getElementById("jade-private-tabs");
+const privateWindow = document.getElementById("jade-private-window");
+const privateWindowTitle = document.getElementById("jade-private-window-title");
 
-    const { data, error } = await client
-      .from("chat_profiles")
-      .select("id,nickname,avatar_url")
-      .neq("id", currentUser.id)
-      .order("nickname", { ascending: true });
+let openPrivateTabs = [];
+let privateWindowTitleText = null;
 
-    if (error) {
-      console.error("Error al cargar usuarios privados:", error);
-      if (usersBox) {
-        usersBox.textContent = "No se pudieron cargar los usuarios.";
-      }
-      return;
-    }
+// PREPARAR EL ENCABEZADO DE LA VENTANA
+if (privateWindowTitle) {
+  privateWindowTitle.style.display = "flex";
+  privateWindowTitle.style.alignItems = "center";
+  privateWindowTitle.style.justifyContent = "space-between";
+  privateWindowTitle.style.gap = "8px";
 
-    privateUserSelect.innerHTML =
-      '<option value="">Selecciona una persona...</option>';
+  privateWindowTitle.replaceChildren();
 
-    if (usersBox) usersBox.replaceChildren();
+  privateWindowTitleText = document.createElement("span");
+  privateWindowTitleText.textContent = "💌 Selecciona un amigo para conversar";
 
-    if (!data || data.length === 0) {
-      if (usersBox) {
-        usersBox.textContent = "Todavía no hay otros usuarios registrados.";
-      }
-      return;
-    }
+  const minimizeButton = document.createElement("button");
+  minimizeButton.type = "button";
+  minimizeButton.textContent = "—";
+  minimizeButton.title = "Ocultar ventana";
+  minimizeButton.style.cssText =
+    "background:#5b1b9e;color:white;border:1px solid #d5baff;" +
+    "border-radius:6px;padding:3px 10px;font-size:17px;cursor:pointer;";
 
-    data.forEach(profile => {
-      const option = document.createElement("option");
-      option.value = profile.id;
-      option.textContent = profile.nickname;
-      privateUserSelect.appendChild(option);
+  minimizeButton.addEventListener("click", () => {
+    privateWindow.style.display = "none";
+  });
 
-      if (!usersBox) return;
+  privateWindowTitle.append(privateWindowTitleText, minimizeButton);
+}
 
-      const card = document.createElement("div");
-      card.style.cssText =
-        "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;background:#21152f;border:1px solid #594276;border-radius:10px;";
+if (privateWindow) {
+  privateWindow.style.display = "none";
+}
 
-      const person = document.createElement("div");
-      person.style.cssText =
-        "display:flex;align-items:center;gap:8px;min-width:0;";
+// DIBUJAR LAS PESTAÑAS
+function renderPrivateTabs() {
+  if (!privateTabsBox) return;
 
-      if (profile.avatar_url) {
-        const avatar = document.createElement("img");
-        avatar.src = profile.avatar_url;
-        avatar.alt = "";
-        avatar.style.cssText =
-          "width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid #c9a9f5;";
-        person.appendChild(avatar);
-      } else {
-        const avatar = document.createElement("div");
-        avatar.textContent = (profile.nickname || "?").charAt(0).toUpperCase();
-        avatar.style.cssText =
-          "width:36px;height:36px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#5b1b9e;color:white;font-weight:bold;";
-        person.appendChild(avatar);
-      }
+  privateTabsBox.replaceChildren();
 
-      const nickname = document.createElement("strong");
-      nickname.textContent = profile.nickname;
-      nickname.style.cssText =
-        "color:#ffffff;font-size:13px;overflow:hidden;text-overflow:ellipsis;";
-      person.appendChild(nickname);
+  openPrivateTabs.forEach(profile => {
+    const tab = document.createElement("div");
 
-      const chatButton = document.createElement("button");
-      chatButton.type = "button";
-      chatButton.textContent = "Private Chat";
-      chatButton.style.cssText =
-        "padding:7px 9px;background:linear-gradient(135deg,#a64bea,#5b1b9e);color:white;border:1px solid #d5baff;border-radius:18px;font-size:11px;font-weight:bold;cursor:pointer;flex-shrink:0;";
+    tab.style.cssText =
+      "display:flex;align-items:center;gap:4px;padding:4px 6px;" +
+      "background:" +
+      (selectedPrivateUser === profile.id ? "#7136a1" : "#30213f") +
+      ";border:1px solid #a77be0;border-radius:9px;";
 
-      chatButton.addEventListener("click", async () => {
-        privateUserSelect.value = profile.id;
-        privateUserSelect.dispatchEvent(new Event("change"));
-      });
+    const openButton = document.createElement("button");
+    openButton.type = "button";
+    openButton.textContent = profile.nickname;
+    openButton.style.cssText =
+      "background:transparent;color:white;border:0;" +
+      "padding:5px;cursor:pointer;font-size:12px;";
 
-      card.append(person, chatButton);
-      usersBox.appendChild(card);
-    });
-  }
-    // CARGAR CONVERSACIÓN PRIVADA
-  async function loadPrivateMessages() {
-    if (!currentUser || !selectedPrivateUser || !privateMessagesBox) return;
-
-    const { data, error } = await client
-      .from("chat_private_messages")
-      .select("id,sender_id,recipient_id,content,created_at")
-      .or(
-        `and(sender_id.eq.${currentUser.id},recipient_id.eq.${selectedPrivateUser}),and(sender_id.eq.${selectedPrivateUser},recipient_id.eq.${currentUser.id})`
-      )
-      .order("created_at", { ascending: true });
-
-    if (error) {
-      console.error("Error al cargar mensajes privados:", error);
-      privateMessagesBox.textContent = "No se pudieron cargar los mensajes.";
-      return;
-    }
-
-    privateMessagesBox.replaceChildren();
-
-    if (!data || data.length === 0) {
-      privateMessagesBox.textContent = "Todavía no hay mensajes. ¡Saluda! 💜";
-      return;
-    }
-
-    data.forEach(msg => {
-      const item = document.createElement("div");
-      item.style.cssText =
-        "margin:8px 0;padding:9px 12px;border-radius:10px;background:#21152f;color:#fff;";
-
-      const author = document.createElement("strong");
-      author.style.color = "#d5baff";
-      author.textContent =
-        msg.sender_id === currentUser.id ? "Tú: " : "Mensaje: ";
-
-      const content = document.createElement("span");
-      content.textContent = msg.content;
-
-      item.append(author, content);
-      privateMessagesBox.appendChild(item);
+    openButton.addEventListener("click", () => {
+      selectPrivateTab(profile.id);
     });
 
-    privateMessagesBox.scrollTop = privateMessagesBox.scrollHeight;
-  }
-    // ABRIR CONVERSACIÓN AL ELEGIR UN USUARIO
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.textContent = "×";
+    closeButton.title = "Cerrar esta conversación";
+    closeButton.style.cssText =
+      "background:#51245f;color:white;border:0;border-radius:50%;" +
+      "width:22px;height:22px;cursor:pointer;font-size:16px;";
+
+    closeButton.addEventListener("click", () => {
+      closePrivateTab(profile.id);
+    });
+
+    tab.append(openButton, closeButton);
+    privateTabsBox.appendChild(tab);
+  });
+}
+
+// SELECCIONAR UNA PESTAÑA
+async function selectPrivateTab(userId) {
+  const profile = openPrivateTabs.find(item => item.id === userId);
+
+  if (!profile) return;
+
+  selectedPrivateUser = userId;
+
   if (privateUserSelect) {
-    privateUserSelect.addEventListener("change", async () => {
-      selectedPrivateUser = privateUserSelect.value || null;
+    privateUserSelect.value = userId;
+  }
 
-      if (!selectedPrivateUser) {
+  if (privateWindow) {
+    privateWindow.style.display = "block";
+  }
+
+  if (privateWindowTitleText) {
+    privateWindowTitleText.textContent = "💌 Conversando con " + profile.nickname;
+  }
+
+  renderPrivateTabs();
+
+  await loadPrivateMessages(userId);
+}
+
+// CERRAR UNA PESTAÑA
+function closePrivateTab(userId) {
+  openPrivateTabs = openPrivateTabs.filter(item => item.id !== userId);
+
+  if (selectedPrivateUser === userId) {
+    selectedPrivateUser = null;
+
+    if (openPrivateTabs.length > 0) {
+      const nextProfile = openPrivateTabs[openPrivateTabs.length - 1];
+      selectPrivateTab(nextProfile.id);
+    } else {
+      if (privateWindow) privateWindow.style.display = "none";
+
+      if (privateMessagesBox) {
         privateMessagesBox.textContent =
           "Selecciona un usuario para ver la conversación.";
-        return;
       }
-
-      await loadPrivateMessages();
-    });
+    }
   }
-    // ENVIAR MENSAJES PRIVADOS
-  if (privateMessageForm) {
-    privateMessageForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
 
-      if (!currentUser || !selectedPrivateUser) {
-        alert("Primero selecciona una persona para conversar.");
-        return;
-      }
+  renderPrivateTabs();
+}
 
-      const content = privateMessageInput.value.trim();
+// ABRIR UNA CONVERSACIÓN
+async function openPrivateConversation(profile) {
+  const existing = openPrivateTabs.find(item => item.id === profile.id);
 
-      if (!content) return;
+  if (existing) {
+    await selectPrivateTab(profile.id);
+    return;
+  }
 
-      const sendButton = privateMessageForm.querySelector(
-        'button[type="submit"]'
-      );
+  if (openPrivateTabs.length >= 5) {
+    alert("Puedes tener hasta 5 conversaciones privadas abiertas.");
+    return;
+  }
 
-      if (sendButton) sendButton.disabled = true;
+  openPrivateTabs.push({
+    id: profile.id,
+    nickname: profile.nickname
+  });
 
-      const { error } = await client
-        .from("chat_private_messages")
-        .insert({
-          sender_id: currentUser.id,
-          recipient_id: selectedPrivateUser,
-          content: content
-        });
+  await selectPrivateTab(profile.id);
+}
 
-      if (error) {
-        console.error("Error al enviar mensaje privado:", error);
-        alert("No se pudo enviar el mensaje privado.");
-        if (sendButton) sendButton.disabled = false;
-        return;
-      }
+// CARGAR USUARIOS
+async function loadPrivateUsers() {
+  if (!currentUser || !privateUserSelect) return;
 
-      privateMessageInput.value = "";
+  const usersBox = document.getElementById("jade-private-users");
 
-      await loadPrivateMessages();
+  const { data, error } = await client
+    .from("chat_profiles")
+    .select("id,nickname,avatar_url")
+    .neq("id", currentUser.id)
+    .order("nickname", { ascending: true });
+
+  if (error) {
+    console.error("Error al cargar usuarios privados:", error);
+
+    if (usersBox) {
+      usersBox.textContent = "No se pudieron cargar los usuarios.";
+    }
+
+    return;
+  }
+
+  privateUserSelect.innerHTML =
+    '<option value="">Selecciona una persona...</option>';
+
+  if (usersBox) usersBox.replaceChildren();
+
+  if (!data || data.length === 0) {
+    if (usersBox) {
+      usersBox.textContent = "Todavía no hay otros usuarios registrados.";
+    }
+
+    return;
+  }
+
+  data.forEach(profile => {
+    const option = document.createElement("option");
+    option.value = profile.id;
+    option.textContent = profile.nickname;
+    privateUserSelect.appendChild(option);
+
+    if (!usersBox) return;
+
+    const card = document.createElement("div");
+
+    card.style.cssText =
+      "display:flex;align-items:center;justify-content:space-between;" +
+      "gap:8px;padding:8px;background:#21152f;" +
+      "border:1px solid #594276;border-radius:10px;";
+
+    const person = document.createElement("div");
+
+    person.style.cssText =
+      "display:flex;align-items:center;gap:8px;min-width:0;";
+
+    if (profile.avatar_url) {
+      const avatar = document.createElement("img");
+      avatar.src = profile.avatar_url;
+      avatar.alt = "";
+      avatar.style.cssText =
+        "width:36px;height:36px;border-radius:50%;" +
+        "object-fit:cover;border:1px solid #c9a9f5;";
+
+      person.appendChild(avatar);
+    } else {
+      const avatar = document.createElement("div");
+      avatar.textContent =
+        (profile.nickname || "?").charAt(0).toUpperCase();
+
+      avatar.style.cssText =
+        "width:36px;height:36px;flex-shrink:0;border-radius:50%;" +
+        "display:flex;align-items:center;justify-content:center;" +
+        "background:#5b1b9e;color:white;font-weight:bold;";
+
+      person.appendChild(avatar);
+    }
+
+    const nickname = document.createElement("strong");
+    nickname.textContent = profile.nickname;
+    nickname.style.cssText =
+      "color:#ffffff;font-size:13px;overflow:hidden;text-overflow:ellipsis;";
+
+    person.appendChild(nickname);
+
+    const chatButton = document.createElement("button");
+    chatButton.type = "button";
+    chatButton.textContent = "Private Chat";
+
+    chatButton.style.cssText =
+      "padding:7px 9px;background:linear-gradient(135deg,#a64bea,#5b1b9e);" +
+      "color:white;border:1px solid #d5baff;border-radius:18px;" +
+      "font-size:11px;font-weight:bold;cursor:pointer;flex-shrink:0;";
+
+    chatButton.addEventListener("click", async () => {
+      await openPrivateConversation(profile);
+    });
+
+    card.append(person, chatButton);
+    usersBox.appendChild(card);
+  });
+}
+
+// CARGAR MENSAJES DE LA CONVERSACIÓN SELECCIONADA
+async function loadPrivateMessages(userId = selectedPrivateUser) {
+  if (!currentUser || !userId || !privateMessagesBox) return;
+
+  const { data, error } = await client
+    .from("chat_private_messages")
+    .select("id,sender_id,recipient_id,content,created_at")
+    .or(
+      `and(sender_id.eq.${currentUser.id},recipient_id.eq.${userId}),and(sender_id.eq.${userId},recipient_id.eq.${currentUser.id})`
+    )
+    .order("created_at", { ascending: true });
+
+  if (selectedPrivateUser !== userId) return;
+
+  if (error) {
+    console.error("Error al cargar mensajes privados:", error);
+    privateMessagesBox.textContent = "No se pudieron cargar los mensajes.";
+    return;
+  }
+
+  privateMessagesBox.replaceChildren();
+
+  if (!data || data.length === 0) {
+    privateMessagesBox.textContent =
+      "Todavía no hay mensajes. ¡Saluda! 💜";
+    return;
+  }
+
+  data.forEach(msg => {
+    const item = document.createElement("div");
+
+    item.style.cssText =
+      "margin:8px 0;padding:9px 12px;border-radius:10px;" +
+      "background:#21152f;color:#fff;overflow-wrap:anywhere;";
+
+    const author = document.createElement("strong");
+    author.style.color = "#d5baff";
+
+    author.textContent =
+      msg.sender_id === currentUser.id ? "Tú: " : "Mensaje: ";
+
+    const content = document.createElement("span");
+    content.textContent = msg.content;
+
+    item.append(author, content);
+    privateMessagesBox.appendChild(item);
+  });
+
+  privateMessagesBox.scrollTop = privateMessagesBox.scrollHeight;
+}
+
+// ENVIAR MENSAJES PRIVADOS
+if (privateMessageForm) {
+  privateMessageForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!currentUser || !selectedPrivateUser) {
+      alert("Primero abre una conversación privada.");
+      return;
+    }
+
+    const content = privateMessageInput.value.trim();
+
+    if (!content) return;
+
+    const sendButton = privateMessageForm.querySelector(
+      'button[type="submit"]'
+    );
+
+    if (sendButton) sendButton.disabled = true;
+
+    const { error } = await client
+      .from("chat_private_messages")
+      .insert({
+        sender_id: currentUser.id,
+        recipient_id: selectedPrivateUser,
+        content: content
+      });
+
+    if (error) {
+      console.error("Error al enviar mensaje privado:", error);
+      alert("No se pudo enviar el mensaje privado.");
 
       if (sendButton) sendButton.disabled = false;
-    });
-  }
+      return;
+    }
+
+    privateMessageInput.value = "";
+
+    await loadPrivateMessages(selectedPrivateUser);
+
+    if (sendButton) sendButton.disabled = false;
+  });
+}
   async function showChat(user) {
     currentUser = user;
     chatStartedAt = new Date().toISOString();
@@ -1727,42 +1892,56 @@ welcome.style.fontWeight = "normal";
   .subscribe((status) => {
     console.log("Estado del chat:", status);
   });
-      // CANAL DE RECEPCIÓN DE MENSAJES PRIVADOS
-    if (privateMessageChannel) {
-      await client.removeChannel(privateMessageChannel);
+
+// CANAL DE RECEPCIÓN DE MENSAJES PRIVADOS
+if (privateMessageChannel) {
+  await client.removeChannel(privateMessageChannel);
+}
+
+privateMessageChannel = client
+  .channel("jade-private-chat")
+  .on(
+    "postgres_changes",
+    {
+      event: "INSERT",
+      schema: "public",
+      table: "chat_private_messages"
+    },
+    (payload) => {
+      const msg = payload.new;
+
+      if (!currentUser) return;
+
+      const otherUserId =
+        msg.sender_id === currentUser.id
+          ? msg.recipient_id
+          : msg.sender_id;
+
+      if (
+        msg.sender_id !== currentUser.id &&
+        msg.recipient_id !== currentUser.id
+      ) {
+        return;
+      }
+
+      const conversationIsOpen = openPrivateTabs.some(
+        tab => tab.id === otherUserId
+      );
+
+      if (
+        conversationIsOpen &&
+        selectedPrivateUser === otherUserId
+      ) {
+   
+        
+        loadPrivateMessages(otherUserId);
+      }
     }
+  )
+  .subscribe((status) => {
+    console.log("Estado de mensajes privados:", status);
+  });
 
-    privateMessageChannel = client
-      .channel("jade-private-chat")
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "chat_private_messages"
-        },
-        (payload) => {
-          const msg = payload.new;
-
-          if (
-            msg.sender_id === currentUser.id ||
-            msg.recipient_id === currentUser.id
-          ) {
-            if (
-              selectedPrivateUser &&
-              (
-                msg.sender_id === selectedPrivateUser ||
-                msg.recipient_id === selectedPrivateUser
-              )
-            ) {
-              loadPrivateMessages();
-            }
-          }
-        }
-      )
-      .subscribe((status) => {
-        console.log("Estado de mensajes privados:", status);
-      });  
   }
 
   
