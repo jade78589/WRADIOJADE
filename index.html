@@ -459,10 +459,12 @@
       
 
 <div style="margin-top:18px;
-            display:flex;
+            display:grid;
+            grid-template-columns:minmax(0,1fr) 260px;
             gap:14px;
-            align-items:stretch;
-            flex-wrap:wrap;">
+            align-items:start;
+            width:100%;
+            box-sizing:border-box;">
 
   <!-- COLUMNA IZQUIERDA: MENSAJES Y EMOJIS -->
   <div style="flex:1 1 360px;min-width:0;">
@@ -642,7 +644,20 @@
  
 <!-- MENSAJES PRIVADOS WRADIO JADE -->
 <div id="jade-private-panel" hidden
-     style="margin-top:18px;
+     style="position:fixed;
+            right:20px;
+            bottom:65px;
+            z-index:99999;
+            width:min(760px,calc(100vw - 40px));
+            max-height:75vh;
+            overflow-y:auto;
+            box-sizing:border-box;
+            margin:0;
+            padding:15px;
+            background:linear-gradient(145deg,#100d18,#21152f);
+            border:1px solid #b77bea;
+            border-radius:14px;
+            box-shadow:0 0 25px rgba(166,75,234,0.5);">
             padding:15px;
             background:linear-gradient(145deg,#100d18,#21152f);
             border:1px solid #8054a9;
