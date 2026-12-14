@@ -425,6 +425,12 @@
 
       </div>
 
+     <div id="jade-chat-layout"
+     style="display:grid;
+            grid-template-columns:minmax(0,1.35fr) minmax(300px,0.85fr);
+            gap:14px;
+            align-items:start;
+            width:100%;">
       <div id="jade-chat-panel" hidden style="position:relative;">
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <strong id="jade-welcome" style="color:var(--gold);"></strong>
@@ -635,7 +641,7 @@
 </div>
  
 <!-- MENSAJES PRIVADOS WRADIO JADE -->
-<div id="jade-private-panel"
+<div id="jade-private-panel" hidden
      style="margin-top:18px;
             padding:15px;
             background:linear-gradient(145deg,#100d18,#21152f);
@@ -762,7 +768,7 @@
     </div>
   </div>
 </div>
-
+</div>
 </div>
         
         
@@ -1841,6 +1847,7 @@ if (privateMessageForm) {
     await loadPrivateUsers();
     authPanel.hidden = true;
     chatPanel.hidden = false;
+    document.getElementById("jade-private-panel").hidden = false;
    welcome.textContent = "💜 Bienvenid@, " + data.nickname;
 welcome.style.color = "#c9c5d2";
 welcome.style.fontSize = "13px";
@@ -2031,6 +2038,7 @@ privateMessageChannel = client
     currentUser = null;
     currentProfile = null;
     chatPanel.hidden = true;
+    document.getElementById("jade-private-panel").hidden = true;
     authPanel.hidden = false;
     status("Has cerrado sesión. Puedes volver a entrar cuando quieras.");
   });
