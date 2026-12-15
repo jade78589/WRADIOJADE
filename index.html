@@ -483,7 +483,7 @@
       <div id="jade-messages"
            aria-live="polite"
            style="margin-top:15px;
-                  height:320px;
+                 height:430px; 
                   overflow-y:scroll;
                   overflow-x:hidden;
                   padding:8px;
@@ -499,15 +499,21 @@
     <div style="margin-top:14px;">
 
       <div id="jade-emoji-panel"
-           style="display:none;
-                  flex-wrap:wrap;
-                  gap:10px;
-                  padding:14px;
-                  margin-bottom:10px;
-                  background:linear-gradient(145deg,#100b18,#21152f);
-                  border:1px solid #8054a9;
-                  border-radius:12px;
-                  box-shadow:0 0 12px rgba(166,75,234,0.18);">
+          display:none;
+flex-wrap:wrap;
+align-content:flex-start;
+gap:6px;
+max-width:340px;
+max-height:130px;
+overflow-y:auto;
+overflow-x:hidden;
+padding:8px;
+margin-bottom:8px;
+box-sizing:border-box;
+background:linear-gradient(145deg,#100b18,#21152f);
+border:1px solid #8054a9;
+border-radius:12px;
+box-shadow:0 0 12px rgba(166,75,234,0.18);
 
         <button type="button" class="jade-emoji">❤️</button>
         <button type="button" class="jade-emoji">💕</button>
@@ -528,7 +534,11 @@
 
   </div>
 
-  <!-- COLUMNA DERECHA: GALERÍA DE GIFS -->
+<!-- COLUMNA DERECHA: GALERÍA DE GIFS -->
+<div style="position:relative;
+            min-width:0;
+            height:360px;">
+
   <div id="jade-gif-panel"
        style="display:none;
               flex:0 0 260px;
@@ -549,32 +559,34 @@
               box-shadow:0 0 22px rgba(166,75,234,0.45);">
   </div>
 
+  <!-- BOTÓN LATERAL DE GIF -->
+  <button id="jade-gif-side-toggle"
+          type="button"
+          aria-label="Abrir o cerrar galería de GIFs"
+          style="display:flex;
+                 position:absolute;
+                 right:0;
+                 top:50%;
+                 transform:translateY(-50%);
+                 z-index:100;
+                 width:26px;
+                 height:48px;
+                 align-items:center;
+                 justify-content:center;
+                 background:linear-gradient(145deg,#a64bea,#5b1b9e);
+                 color:white;
+                 border:1px solid #e5c5ff;
+                 border-right:0;
+                 border-radius:12px 0 0 12px;
+                 font-size:20px;
+                 cursor:pointer;
+                 box-shadow:0 0 12px #a64bea;">
+    ›
+  </button>
+
 </div>
 
-
-<!-- BOTÓN LATERAL -->
-<button id="jade-gif-side-toggle"
-        type="button"
-        aria-label="Abrir o cerrar galería de GIFs"
-        style="display:flex;
-               position:absolute;
-               right:0;
-               top:50%;
-               z-index:100000;
-               width:26px;
-               height:48px;
-               align-items:center;
-               justify-content:center;
-               background:linear-gradient(145deg,#a64bea,#5b1b9e);
-               color:white;
-               border:1px solid #e5c5ff;
-               border-right:0;
-               border-radius:12px 0 0 12px;
-               font-size:20px;
-               cursor:pointer;
-               box-shadow:0 0 12px #a64bea;">
-  ›
-</button>
+</div>
 <!-- FORMULARIO DE MENSAJES -->
 <form id="jade-message-form"
       style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
@@ -658,7 +670,26 @@
             border:1px solid #8054a9;
             border-radius:12px;
             box-shadow:0 0 12px rgba(155,110,210,0.15);">
+<!-- ENCABEZADO PARA CERRAR TODO EL PANEL PRIVADO -->
+<div style="display:flex;
+            justify-content:flex-end;
+            margin-bottom:8px;">
 
+  <button id="jade-private-close"
+          type="button"
+          title="Cerrar ventana de privados"
+          style="width:30px;
+                 height:30px;
+                 background:#a64bea;
+                 color:white;
+                 border:1px solid #d5baff;
+                 border-radius:50%;
+                 font-size:21px;
+                 cursor:pointer;">
+    ×
+  </button>
+
+</div>
 <div style="display:grid;
             grid-template-columns:175px minmax(0,1fr);
             gap:10px;">
@@ -778,6 +809,20 @@
 </button>
 
       </form>
+      <!-- BOTÓN PARA VOLVER A ABRIR LOS PRIVADOS -->
+<button id="jade-private-open"
+        type="button"
+        hidden
+        style="margin-top:12px;
+               padding:9px 18px;
+               background:linear-gradient(135deg,#a64bea,#5b1b9e);
+               color:white;
+               border:1px solid #d5baff;
+               border-radius:22px;
+               font-weight:bold;
+               cursor:pointer;">
+  💜 ABRIR PRIVADOS
+</button>
     </div>
   </div>
 </div>
@@ -1487,7 +1532,34 @@ body.addEventListener("contextmenu", (event) => {
 const privateTabsBox = document.getElementById("jade-private-tabs");
 const privateWindow = document.getElementById("jade-private-window");
 const privateWindowTitle = document.getElementById("jade-private-window-title");
+// CONTROLAR LA VENTANA COMPLETA DE PRIVADOS
+const privatePanel = document.getElementById("jade-private-panel");
+const privateCloseButton = document.getElementById("jade-private-close");
+const privateOpenButton = document.getElementById("jade-private-open");
 
+// CERRAR TODA LA VENTANA
+if (privatePanel && privateCloseButton && privateOpenButton) {
+
+  privateCloseButton.addEventListener("click", () => {
+    privatePanel.hidden = true;
+    privateOpenButton.hidden = false;
+  });
+
+  // VOLVER A ABRIR LOS PRIVADOS
+  privateOpenButton.addEventListener("click", () => {
+    privatePanel.hidden = false;
+    privateOpenButton.hidden = true;
+  });
+}
+
+// OCULTAR EL BOTÓN PV AL CERRAR SESIÓN
+const privateLogoutButton = document.getElementById("jade-logout");
+
+if (privateLogoutButton && privateOpenButton) {
+  privateLogoutButton.addEventListener("click", () => {
+    privateOpenButton.hidden = true;
+  });
+}
 let openPrivateTabs = [];
 let privateWindowTitleText = null;
 
