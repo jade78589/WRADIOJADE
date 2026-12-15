@@ -1936,7 +1936,8 @@ if (privateMessageForm) {
     await loadPrivateUsers();
     authPanel.hidden = true;
     chatPanel.hidden = false;
-    document.getElementById("jade-private-panel").hidden = false;
+    document.getElementById("jade-private-panel").hidden = true;
+document.getElementById("jade-private-open").hidden = false;
    welcome.textContent = "💜 Bienvenid@, " + data.nickname;
 welcome.style.color = "#c9c5d2";
 welcome.style.fontSize = "13px";
