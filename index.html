@@ -1503,11 +1503,13 @@ if (privateWindowTitle) {
 
   const minimizeButton = document.createElement("button");
   minimizeButton.type = "button";
-  minimizeButton.textContent = "—";
-  minimizeButton.title = "Ocultar ventana";
+  minimizeButton.textContent = "×";
+  minimizeButton.title = "Cerrar ventana sin cerrar la pestaña";
+
   minimizeButton.style.cssText =
-    "background:#5b1b9e;color:white;border:1px solid #d5baff;" +
-    "border-radius:6px;padding:3px 10px;font-size:17px;cursor:pointer;";
+    "background:#a64bea;color:white;border:1px solid #d5baff;" +
+    "border-radius:50%;width:28px;height:28px;" +
+    "font-size:20px;line-height:20px;cursor:pointer;";
 
   minimizeButton.addEventListener("click", () => {
     privateWindow.style.display = "none";
