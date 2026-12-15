@@ -1499,7 +1499,9 @@ if (privateWindowTitle) {
 
   privateWindowTitleText = document.createElement("span");
   privateWindowTitleText.textContent = "💌 Selecciona un amigo para conversar";
-
+privateWindowTitleText.style.cssText =
+  "font-size:15px;white-space:nowrap;" +
+  "overflow:hidden;text-overflow:ellipsis;min-width:0;";
   const minimizeButton = document.createElement("button");
   minimizeButton.type = "button";
   minimizeButton.textContent = "×";
