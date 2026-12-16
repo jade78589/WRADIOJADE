@@ -705,11 +705,20 @@
    <div id="jade-private-users" style="display:none;">
 </div>
 
-    <select id="jade-private-user" hidden>
-      <option value="">Selecciona una persona...</option>
-    </select>
+    </div>
 
-  </div>
+  <select id="jade-private-user"
+          style="width:100%;
+                 max-width:260px;
+                 padding:7px 10px;
+                 margin:5px 0 8px;
+                 background:#21152f;
+                 color:#ffffff;
+                 border:1px solid #a77be0;
+                 border-radius:8px;
+                 font-size:12px;">
+    <option value="">💌 Selecciona una persona...</option>
+  </select>
 
   <!-- PANEL DE CONVERSACIONES -->
  <div style="display:block;width:100%;">
@@ -1794,7 +1803,17 @@ async function loadPrivateUsers() {
 
     renderPrivateTabs();
   }
+privateUserSelect.onchange = async () => {
+  const profile = data.find(
+    item => item.id === privateUserSelect.value
+  );
 
+  if (!profile) return;
+
+  await openPrivateConversation(profile);
+
+  privateUserSelect.value = "";
+};
   data.forEach(profile => {
     const option = document.createElement("option");
     option.value = profile.id;
