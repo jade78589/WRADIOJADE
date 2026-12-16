@@ -1573,12 +1573,12 @@ privateWindowTitleText.style.cssText =
     "font-size:20px;line-height:20px;cursor:pointer;";
 
   minimizeButton.addEventListener("click", () => {
-  minimizeButton.addEventListener("click", () => {
     privateWindow.hidden = true;
     privateWindow.style.display = "none";
-  }); 
+  });
 
   privateWindowTitle.append(privateWindowTitleText, minimizeButton);
+
 }
 
 if (privateWindow) {
