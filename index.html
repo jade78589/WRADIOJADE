@@ -673,17 +673,19 @@
 
            
 
-<div style="display:grid;
-            grid-template-columns:175px minmax(0,1fr);
-            gap:10px;">
+<div style="display:flex;
+            flex-direction:column;
+            gap:6px;
+            width:100%;
+            min-width:0;">
        
 
   <!-- PANEL DE USUARIOS -->
-  <div style="background:#170f22;
-              border:1px solid #604078;
-              border-radius:12px;
-              padding:12px;
-              min-width:0;">
+  <div style="width:100%;
+            min-width:0;
+            padding:0;
+            background:transparent;
+            border:0;">
 
     <strong style="color:#e4c9ff;font-size:16px;">
       💜 CONTACTOS
@@ -719,25 +721,22 @@
   </div>
 
   <!-- PANEL DE CONVERSACIONES -->
-  <div style="background:#170f22;
-              border:1px solid #604078;
-              border-radius:12px;
-              padding:12px;
-              min-width:0;">
+ <div style="display:none;">
 
-    <strong style="color:#e4c9ff;font-size:16px;">
-      💬 CONVERSACIONES PRIVADAS
-    </strong>
+    
 
-    <div id="jade-private-tabs"
-         style="display:flex;
-                flex-wrap:wrap;
-                gap:6px;
-                margin-top:12px;
-                min-height:35px;">
+   <div id="jade-private-tabs"
+     style="display:flex;
+            flex-wrap:wrap;
+            align-items:center;
+            gap:5px;
+            margin:5px 0;
+            min-height:0;
+            width:100%;">
     </div>
 
     <div id="jade-private-window"
+     hidden
      style="margin-top:5px;">
 
       <div id="jade-private-window-title"
@@ -1574,8 +1573,10 @@ privateWindowTitleText.style.cssText =
     "font-size:20px;line-height:20px;cursor:pointer;";
 
   minimizeButton.addEventListener("click", () => {
+  minimizeButton.addEventListener("click", () => {
+    privateWindow.hidden = true;
     privateWindow.style.display = "none";
-  });
+  }); 
 
   privateWindowTitle.append(privateWindowTitleText, minimizeButton);
 }
@@ -1594,9 +1595,12 @@ function renderPrivateTabs() {
   openPrivateTabs.forEach(profile => {
     const tab = document.createElement("div");
 
-    tab.style.cssText =
-      "display:flex;align-items:center;gap:5px;padding:4px 6px;" +
+       tab.style.cssText =
+      "display:flex;align-items:center;gap:3px;padding:2px 5px;" +
+      "min-width:110px;max-width:130px;height:30px;" +
       "background:" +
+      (selectedPrivateUser === profile.id ? "#7136a1" : "#30213f") +
+      ";border:1px solid #a77be0;border-radius:9px;";
       (selectedPrivateUser === profile.id ? "#7136a1" : "#30213f") +
       ";border:1px solid #a77be0;border-radius:9px;";
 
@@ -1651,8 +1655,9 @@ async function selectPrivateTab(userId) {
   }
 
   if (privateWindow) {
-    privateWindow.style.display = "block";
-  }
+  privateWindow.hidden = false;
+  privateWindow.style.display = "block";
+}
 
   if (privateWindowTitleText) {
     privateWindowTitleText.textContent =
@@ -1689,8 +1694,12 @@ function closePrivateTab(userId) {
       const nextProfile = openPrivateTabs[openPrivateTabs.length - 1];
       selectPrivateTab(nextProfile.id);
     } else {
-      if (privateWindow) privateWindow.style.display = "none";
-
+      if (privateWindow) {
+  privateWindow.hidden = true;
+ if (privateWindow) {
+  privateWindow.hidden = true;
+  privateWindow.style.display = "none";
+}
       if (privateMessagesBox) {
         privateMessagesBox.textContent =
           "Selecciona un usuario para ver la conversación.";
