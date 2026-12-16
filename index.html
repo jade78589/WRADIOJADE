@@ -658,7 +658,7 @@
 <!-- MENSAJES PRIVADOS WRADIO JADE -->
 <div id="jade-private-panel" hidden
      
-<div id="jade-private-panel" hidden
+
      style="position:relative;
             width:100%;
             max-height:none;
@@ -681,11 +681,7 @@
        
 
   <!-- PANEL DE USUARIOS -->
-  <div style="width:100%;
-            min-width:0;
-            padding:0;
-            background:transparent;
-            border:0;">
+ <div style="display:none;">
 
     <strong style="color:#e4c9ff;font-size:16px;">
       💜 CONTACTOS
@@ -706,13 +702,8 @@
       USUARIOS DISPONIBLES
     </p>
 
-    <div id="jade-private-users"
-         style="display:flex;
-                flex-direction:column;
-                gap:8px;
-                max-height:85px;
-                overflow-y:auto;">
-    </div>
+   <div id="jade-private-users" style="display:none;">
+</div>
 
     <select id="jade-private-user" hidden>
       <option value="">Selecciona una persona...</option>
@@ -721,7 +712,7 @@
   </div>
 
   <!-- PANEL DE CONVERSACIONES -->
- <div style="display:none;">
+ <div style="display:block;width:100%;">
 
     
 
@@ -1811,6 +1802,7 @@ async function loadPrivateUsers() {
     privateUserSelect.appendChild(option);
 
     if (!usersBox) return;
+continue;
 
     const card = document.createElement("div");
 
