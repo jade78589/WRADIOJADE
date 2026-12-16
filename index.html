@@ -657,9 +657,20 @@
  
 <!-- MENSAJES PRIVADOS WRADIO JADE -->
 <div id="jade-private-panel" hidden
-     style="position:fixed;
-            right:15px;
-            bottom:55px;
+     
+<div id="jade-private-panel" hidden
+     style="position:relative;
+            width:100%;
+            max-height:none;
+            overflow:visible;
+            box-sizing:border-box;
+            margin:14px 0 0;
+            padding:10px;
+            background:transparent;
+            border:0;
+            border-radius:0;
+            box-shadow:none;">
+
             z-index:99999;
             width:min(570px,calc(100vw - 30px));
             max-height:55vh;
@@ -671,26 +682,7 @@
             border:1px solid #8054a9;
             border-radius:12px;
             box-shadow:0 0 12px rgba(155,110,210,0.15);">
-<!-- ENCABEZADO PARA CERRAR TODO EL PANEL PRIVADO -->
-<div style="display:flex;
-            justify-content:flex-end;
-            margin-bottom:8px;">
 
-  <button id="jade-private-close"
-          type="button"
-          title="Cerrar ventana de privados"
-          style="width:30px;
-                 height:30px;
-                 background:#a64bea;
-                 color:white;
-                 border:1px solid #d5baff;
-                 border-radius:50%;
-                 font-size:21px;
-                 cursor:pointer;">
-    ×
-  </button>
-
-</div>
 <div style="display:grid;
             grid-template-columns:175px minmax(0,1fr);
             gap:10px;">
@@ -2006,8 +1998,8 @@ if (privateMessageForm) {
     await loadPrivateUsers();
     authPanel.hidden = true;
     chatPanel.hidden = false;
-    document.getElementById("jade-private-panel").hidden = true;
-document.getElementById("jade-private-open").hidden = false;
+    document.getElementById("jade-private-panel").hidden = false;
+document.getElementById("jade-private-open").hidden = true;
    welcome.textContent = "💜 Bienvenid@, " + data.nickname;
 welcome.style.color = "#c9c5d2";
 welcome.style.fontSize = "13px";
