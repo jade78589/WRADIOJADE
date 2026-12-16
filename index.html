@@ -1603,6 +1603,7 @@ if (privateWindow) {
 }
 
 // DIBUJAR LAS PESTAÑAS
+
 function renderPrivateTabs() {
   if (!privateTabsBox) return;
 
@@ -1612,7 +1613,7 @@ function renderPrivateTabs() {
     const tab = document.createElement("div");
 
     tab.style.cssText =
-      "display:flex;align-items:center;gap:4px;padding:4px 6px;" +
+      "display:flex;align-items:center;gap:5px;padding:4px 6px;" +
       "background:" +
       (selectedPrivateUser === profile.id ? "#7136a1" : "#30213f") +
       ";border:1px solid #a77be0;border-radius:9px;";
@@ -1628,6 +1629,15 @@ function renderPrivateTabs() {
       selectPrivateTab(profile.id);
     });
 
+    const unread = profile.unreadCount || 0;
+
+    const messageBadge = document.createElement("span");
+    messageBadge.textContent = unread > 0 ? "💬 " + unread : "";
+    messageBadge.style.cssText =
+      "background:#f06acb;color:white;border-radius:12px;" +
+      "padding:2px 6px;font-size:11px;font-weight:bold;" +
+      (unread > 0 ? "" : "display:none;");
+
     const closeButton = document.createElement("button");
     closeButton.type = "button";
     closeButton.textContent = "×";
@@ -1640,12 +1650,13 @@ function renderPrivateTabs() {
       closePrivateTab(profile.id);
     });
 
-    tab.append(openButton, closeButton);
+    tab.append(openButton, messageBadge, closeButton);
     privateTabsBox.appendChild(tab);
   });
 }
 
 // SELECCIONAR UNA PESTAÑA
+
 async function selectPrivateTab(userId) {
   const profile = openPrivateTabs.find(item => item.id === userId);
 
@@ -1662,13 +1673,28 @@ async function selectPrivateTab(userId) {
   }
 
   if (privateWindowTitleText) {
-    privateWindowTitleText.textContent = "💌 Conversando con " + profile.nickname;
+    privateWindowTitleText.textContent =
+      "💌 Conversando con " + profile.nickname;
+  }
+
+  const { error } = await client
+    .from("chat_private_messages")
+    .update({ is_read: true })
+    .eq("sender_id", userId)
+    .eq("recipient_id", currentUser.id)
+    .eq("is_read", false);
+
+  if (error) {
+    console.error("Error al marcar mensajes como leídos:", error);
+    profile.unreadCount = 0;
+renderPrivateTabs();
   }
 
   renderPrivateTabs();
 
   await loadPrivateMessages(userId);
 }
+
 
 // CERRAR UNA PESTAÑA
 function closePrivateTab(userId) {
@@ -1748,6 +1774,46 @@ async function loadPrivateUsers() {
     }
 
     return;
+  }
+
+  // RECUPERAR MENSAJES PRIVADOS PENDIENTES
+  const { data: unreadMessages, error: unreadError } = await client
+    .from("chat_private_messages")
+    .select("sender_id")
+    .eq("recipient_id", currentUser.id)
+    .eq("is_read", false);
+
+  if (unreadError) {
+    console.error("Error al recuperar mensajes pendientes:", unreadError);
+  } else {
+    const unreadCounts = {};
+
+    unreadMessages.forEach(msg => {
+      unreadCounts[msg.sender_id] =
+        (unreadCounts[msg.sender_id] || 0) + 1;
+    });
+
+    Object.entries(unreadCounts).forEach(([senderId, count]) => {
+      const profile = data.find(item => item.id === senderId);
+
+      if (!profile) return;
+
+      const existing = openPrivateTabs.find(
+        item => item.id === senderId
+      );
+
+      if (existing) {
+        existing.unreadCount = count;
+      } else if (openPrivateTabs.length < 5) {
+        openPrivateTabs.push({
+          id: profile.id,
+          nickname: profile.nickname,
+          unreadCount: count
+        });
+      }
+    });
+
+    renderPrivateTabs();
   }
 
   data.forEach(profile => {
@@ -1994,6 +2060,8 @@ welcome.style.fontWeight = "normal";
     console.log("Estado del chat:", status);
   });
 
+
+
 // CANAL DE RECEPCIÓN DE MENSAJES PRIVADOS
 if (privateMessageChannel) {
   await client.removeChannel(privateMessageChannel);
@@ -2008,40 +2076,79 @@ privateMessageChannel = client
       schema: "public",
       table: "chat_private_messages"
     },
-    (payload) => {
+    async (payload) => {
       const msg = payload.new;
 
       if (!currentUser) return;
 
-      const otherUserId =
-        msg.sender_id === currentUser.id
-          ? msg.recipient_id
-          : msg.sender_id;
+      // Solo contar mensajes que recibimos
+      if (msg.recipient_id !== currentUser.id) return;
 
-      if (
-        msg.sender_id !== currentUser.id &&
-        msg.recipient_id !== currentUser.id
-      ) {
+      const otherUserId = msg.sender_id;
+      const privatePanel = document.getElementById("jade-private-panel");
+
+      // Comprobar si estamos viendo esta conversación
+      const conversationVisible =
+        selectedPrivateUser === otherUserId &&
+        privateWindow &&
+        privateWindow.style.display !== "none" &&
+        privatePanel &&
+        !privatePanel.hidden;
+
+      if (conversationVisible) {
+        const { error } = await client
+          .from("chat_private_messages")
+          .update({ is_read: true })
+          .eq("id", msg.id)
+          .eq("recipient_id", currentUser.id);
+
+        if (error) {
+          console.error("Error al marcar mensaje leído:", error);
+        }
+
+        await loadPrivateMessages(otherUserId);
         return;
       }
 
-      const conversationIsOpen = openPrivateTabs.some(
-        tab => tab.id === otherUserId
+      // Buscar la pestaña de quien nos escribió
+      let tab = openPrivateTabs.find(
+        item => item.id === otherUserId
       );
 
-      if (
-        conversationIsOpen &&
-        selectedPrivateUser === otherUserId
-      ) {
-   
-        
-        loadPrivateMessages(otherUserId);
+      // Si no existe, crear una pestaña nueva
+      if (!tab && openPrivateTabs.length < 5) {
+        const { data: senderProfile, error: senderError } = await client
+          .from("chat_profiles")
+          .select("id,nickname")
+          .eq("id", otherUserId)
+          .maybeSingle();
+
+        if (senderError) {
+          console.error("Error al buscar remitente:", senderError);
+        }
+
+        if (senderProfile) {
+          tab = {
+            id: senderProfile.id,
+            nickname: senderProfile.nickname,
+            unreadCount: 0
+          };
+
+          openPrivateTabs.push(tab);
+        }
+      }
+
+      // Aumentar el contador de mensajes nuevos
+      if (tab) {
+        tab.unreadCount = (tab.unreadCount || 0) + 1;
+        renderPrivateTabs();
       }
     }
   )
   .subscribe((status) => {
     console.log("Estado de mensajes privados:", status);
   });
+
 
   }
 
