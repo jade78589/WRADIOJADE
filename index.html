@@ -1563,25 +1563,25 @@ privateWindowTitleText.style.cssText =
   "font-size:15px;white-space:nowrap;" +
   "overflow:hidden;text-overflow:ellipsis;min-width:0;";
   const minimizeButton = document.createElement("button");
-  minimizeButton.type = "button";
-  minimizeButton.textContent = "×";
-  minimizeButton.title = "Cerrar ventana sin cerrar la pestaña";
+minimizeButton.type = "button";
+minimizeButton.textContent = "×";
+minimizeButton.title = "Cerrar ventana sin cerrar la pestaña";
 
-  minimizeButton.style.cssText =
-    "background:#a64bea;color:white;border:1px solid #d5baff;" +
-    "border-radius:50%;width:28px;height:28px;" +
-    "font-size:20px;line-height:20px;cursor:pointer;";
+minimizeButton.style.cssText =
+  "background:#a64bea;color:white;border:1px solid #d5baff;" +
+  "border-radius:50%;width:28px;height:28px;" +
+  "font-size:20px;line-height:20px;cursor:pointer;";
 
-  minimizeButton.addEventListener("click", () => {
-    privateWindow.hidden = true;
-    privateWindow.style.display = "none";
-  });
+minimizeButton.addEventListener("click", () => {
+  privateWindow.hidden = true;
+  privateWindow.style.display = "none";
+});
 
-  privateWindowTitle.append(privateWindowTitleText, minimizeButton);
-
+privateWindowTitle.append(privateWindowTitleText, minimizeButton);
 }
 
 if (privateWindow) {
+  privateWindow.hidden = true;
   privateWindow.style.display = "none";
 }
 
@@ -1600,9 +1600,7 @@ function renderPrivateTabs() {
       "min-width:110px;max-width:130px;height:30px;" +
       "background:" +
       (selectedPrivateUser === profile.id ? "#7136a1" : "#30213f") +
-      ";border:1px solid #a77be0;border-radius:9px;";
-      (selectedPrivateUser === profile.id ? "#7136a1" : "#30213f") +
-      ";border:1px solid #a77be0;border-radius:9px;";
+          ";border:1px solid #a77be0;border-radius:9px;";
 
     const openButton = document.createElement("button");
     openButton.type = "button";
@@ -1694,12 +1692,11 @@ function closePrivateTab(userId) {
       const nextProfile = openPrivateTabs[openPrivateTabs.length - 1];
       selectPrivateTab(nextProfile.id);
     } else {
-      if (privateWindow) {
-  privateWindow.hidden = true;
- if (privateWindow) {
-  privateWindow.hidden = true;
-  privateWindow.style.display = "none";
-}
+            if (privateWindow) {
+        privateWindow.hidden = true;
+        privateWindow.style.display = "none";
+      }
+  
       if (privateMessagesBox) {
         privateMessagesBox.textContent =
           "Selecciona un usuario para ver la conversación.";
