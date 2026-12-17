@@ -460,93 +460,125 @@
 
 <div style="margin-top:18px;
             display:grid;
-            grid-template-columns:minmax(0,1fr) 260px;
+            grid-template-columns:minmax(0,2fr) minmax(190px,1fr);
             gap:14px;
             align-items:start;
             width:100%;
             box-sizing:border-box;">
 
-  <!-- COLUMNA IZQUIERDA: MENSAJES Y EMOJIS -->
-  <div style="flex:1 1 360px;min-width:0;">
+ 
+<!-- COLUMNA IZQUIERDA: MENSAJES Y EMOJIS -->
+<div style="flex:2;min-width:0;">
 
-    <div style="border:1px solid #594276;
-                border-radius:12px;
-                padding:15px;
-                min-height:220px;
-                background:linear-gradient(145deg,#100d18,#1b1425);
-                box-shadow:0 0 12px rgba(155,110,210,0.12);">
+  <div style="border:1px solid #594276;
+              border-radius:12px;
+              padding:15px;
+              min-height:220px;
+              background:linear-gradient(145deg,#100d18,#1b1425);
+              box-shadow:0 0 12px rgba(155,110,210,0.12);">
 
-      <strong style="color:#c9a9f5;font-size:16px;">
-        💬 Mensajes públicos
-      </strong>
+    <strong style="color:#c9a9f5;font-size:16px;">
+      💬 Mensajes públicos
+    </strong>
 
-      <div id="jade-messages"
-           aria-live="polite"
-           style="margin-top:15px;
-                 height:430px; 
-                  overflow-y:scroll;
-                  overflow-x:hidden;
-                  padding:8px;
-                  border-radius:9px;
-                  background:#0c0a12;
-                  border:1px solid #30243e;">
-        Conectaremos aquí los mensajes reales.
-      </div>
-
-    </div>
-
-    <!-- PANEL DE EMOJIS -->
-    <div style="margin-top:14px;">
-
-<div id="jade-emoji-panel"
-     style="display:none;
-            flex-wrap:wrap;
-            align-content:flex-start;
-            gap:6px;
-            width:100%;
-            max-width:340px;
-            max-height:130px;
-            overflow-y:auto;
-            overflow-x:hidden;
-            padding:8px;
-            margin-bottom:8px;
-            box-sizing:border-box;
-            background:linear-gradient(145deg,#100b18,#21152f);
-            border:1px solid #8054a9;
-            border-radius:12px;
-            box-shadow:0 0 12px rgba(166,75,234,0.18);">
-
-        <button type="button" class="jade-emoji">❤️</button>
-        <button type="button" class="jade-emoji">💕</button>
-        <button type="button" class="jade-emoji">💜</button>
-        <button type="button" class="jade-emoji">😍</button>
-        <button type="button" class="jade-emoji">😘</button>
-        <button type="button" class="jade-emoji">😂</button>
-        <button type="button" class="jade-emoji">🥰</button>
-        <button type="button" class="jade-emoji">🎵</button>
-        <button type="button" class="jade-emoji">🎧</button>
-        <button type="button" class="jade-emoji">🎉</button>
-        <button type="button" class="jade-emoji">🔥</button>
-        <button type="button" class="jade-emoji">👏</button>
-
-      </div>
-
+    <div id="jade-messages"
+         aria-live="polite"
+         style="margin-top:15px;
+                height:430px;
+                overflow-y:scroll;
+                overflow-x:hidden;
+                padding:8px;
+                border-radius:9px;
+                background:#0c0a12;
+                border:1px solid #30243e;">
+      Conectaremos aquí los mensajes reales.
     </div>
 
   </div>
 
-<!-- COLUMNA DERECHA: GALERÍA DE GIFS -->
+  <!-- PANEL DE EMOJIS -->
+  <div style="margin-top:14px;">
+
+    <div id="jade-emoji-panel"
+         style="display:none;
+                flex-wrap:wrap;
+                align-content:flex-start;
+                gap:6px;
+                width:100%;
+                max-width:340px;
+                max-height:130px;
+                overflow-y:auto;
+                overflow-x:hidden;
+                padding:8px;
+                margin-bottom:8px;
+                box-sizing:border-box;
+                background:linear-gradient(145deg,#100b18,#21152f);
+                border:1px solid #8054a9;
+                border-radius:12px;
+                box-shadow:0 0 12px rgba(166,75,234,0.18);">
+
+      <button type="button" class="jade-emoji">❤️</button>
+      <button type="button" class="jade-emoji">💕</button>
+      <button type="button" class="jade-emoji">💜</button>
+      <button type="button" class="jade-emoji">😍</button>
+      <button type="button" class="jade-emoji">😘</button>
+      <button type="button" class="jade-emoji">😂</button>
+      <button type="button" class="jade-emoji">🥰</button>
+      <button type="button" class="jade-emoji">🎵</button>
+      <button type="button" class="jade-emoji">🎧</button>
+      <button type="button" class="jade-emoji">🎉</button>
+      <button type="button" class="jade-emoji">🔥</button>
+      <button type="button" class="jade-emoji">👏</button>
+
+    </div>
+  </div>
+</div>
+
+<!-- COLUMNA DERECHA: USUARIOS Y GIFS -->
 <div style="position:relative;
+            flex:1;
             min-width:0;
             height:360px;">
 
+  <!-- PANEL DE USUARIOS CONECTADOS -->
+  <div id="jade-online-users-panel"
+       style="width:100%;
+              min-width:0;
+              height:360px;
+              padding:14px;
+              box-sizing:border-box;
+              background:linear-gradient(145deg,#100d18,#1b1425);
+              border:1px solid #594276;
+              border-radius:12px;
+              box-shadow:0 0 12px rgba(155,110,210,0.12);">
+
+    <strong style="display:block;
+                   color:#c9a9f5;
+                   font-size:15px;
+                   margin-bottom:12px;">
+      🟢 USUARIOS CONECTADOS
+    </strong>
+
+    <div id="jade-online-users"
+         style="display:flex;
+                flex-direction:column;
+                gap:9px;
+                max-height:300px;
+                overflow-y:auto;">
+    </div>
+
+  </div>
+
+  <!-- GALERÍA LATERAL DE GIFS -->
   <div id="jade-gif-panel"
        style="display:none;
-              flex:0 0 260px;
+              position:absolute;
+              top:0;
+              right:0;
+              z-index:99;
               width:260px;
-              max-width:260px;
+              max-width:100%;
               height:360px;
-              max-height:360px;
               overflow-y:auto;
               overflow-x:hidden;
               flex-direction:column;
@@ -560,7 +592,7 @@
               box-shadow:0 0 22px rgba(166,75,234,0.45);">
   </div>
 
-  <!-- BOTÓN LATERAL DE GIF -->
+  <!-- FLECHA LATERAL PARA ABRIR Y CERRAR GIFS -->
   <button id="jade-gif-side-toggle"
           type="button"
           aria-label="Abrir o cerrar galería de GIFs"
@@ -588,9 +620,14 @@
 </div>
 
 </div>
+
 <!-- FORMULARIO DE MENSAJES -->
 <form id="jade-message-form"
-      style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      style="display:flex;
+             gap:10px;
+             flex-wrap:wrap;
+             align-items:center;
+             margin-top:12px;">
 
   <button id="jade-emoji-toggle"
           type="button"
@@ -601,7 +638,7 @@
                  border-radius:50%;
                  width:46px;
                  height:46px;
-                 font-size:22px;">
+                 font-size:18px;">
     😊
   </button>
 
@@ -621,7 +658,7 @@
   </button>
 
   <input id="jade-message-input"
-                 type="text"
+         type="text"
          name="jade-chat-message"
          autocomplete="off"
          autocorrect="off"
@@ -651,6 +688,7 @@
   </button>
 
 </form>
+
 
 
 </div>
@@ -2440,9 +2478,7 @@ if (gifSideToggle) {
   gifSideToggle.addEventListener("click", toggleGifPanel);
 }
 
-if (gifSideToggle) {
-  gifSideToggle.addEventListener("click", toggleGifPanel);
-}
+
 
 // Cerrar galería al pulsar la casilla de mensajes
 messageInput.addEventListener("focus", () => {
