@@ -1612,6 +1612,7 @@ minimizeButton.addEventListener("click", () => {
   privateWindow.hidden = true;
   privateWindow.style.display = "none";
   privateOpenButton.hidden = false;
+  privateOpenButton.style.display = "inline-block";
 });
 
 privateWindowTitle.append(privateWindowTitleText, minimizeButton);
@@ -2042,7 +2043,9 @@ if (privateMessageForm) {
     await loadPrivateUsers();
     authPanel.hidden = true;
     chatPanel.hidden = false;
-    document.getElementById("jade-private-panel").hidden = false;
+    docume
+      
+    nt.getElementById("jade-private-panel").hidden = false;
 document.getElementById("jade-private-open").hidden = true;
    welcome.textContent = "💜 Bienvenid@, " + data.nickname;
 welcome.style.color = "#c9c5d2";
