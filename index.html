@@ -1561,18 +1561,16 @@ if (chatPanel && privateOpenButton) {
   chatPanel.appendChild(privateOpenButton);
 }
 // CERRAR TODA LA VENTANA
-if (privatePanel && privateCloseButton && privateOpenButton) {
+if (privatePanel && privateOpenButton) {
 
-  privateCloseButton.addEventListener("click", () => {
-    privatePanel.hidden = true;
-    privateOpenButton.hidden = false;
-  });
+ 
 
   // VOLVER A ABRIR LOS PRIVADOS
-  privateOpenButton.addEventListener("click", () => {
-    privatePanel.hidden = false;
-    privateOpenButton.hidden = true;
-  });
+ privateOpenButton.addEventListener("click", () => {
+  privateWindow.hidden = false;
+  privateWindow.style.display = "block";
+  privateOpenButton.hidden = true;
+});
 }
 
 // OCULTAR EL BOTÓN PV AL CERRAR SESIÓN
@@ -1613,6 +1611,7 @@ minimizeButton.style.cssText =
 minimizeButton.addEventListener("click", () => {
   privateWindow.hidden = true;
   privateWindow.style.display = "none";
+  privateOpenButton.hidden = false;
 });
 
 privateWindowTitle.append(privateWindowTitleText, minimizeButton);
