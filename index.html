@@ -1730,10 +1730,17 @@ function closePrivateTab(userId) {
       const nextProfile = openPrivateTabs[openPrivateTabs.length - 1];
       selectPrivateTab(nextProfile.id);
     } else {
-            if (privateWindow) {
-        privateWindow.hidden = true;
-        privateWindow.style.display = "none";
-      }
+           if (privateWindow) {
+  privateWindow.hidden = true;
+  privateWindow.style.display = "none";
+  privateOpenButton.hidden = false;
+privateOpenButton.style.display = "inline-block";           
+}
+
+if (privateOpenButton) {
+  privateOpenButton.hidden = false;
+  privateOpenButton.style.display = "inline-block";
+} 
   
       if (privateMessagesBox) {
         privateMessagesBox.textContent =
@@ -2043,9 +2050,8 @@ if (privateMessageForm) {
     await loadPrivateUsers();
     authPanel.hidden = true;
     chatPanel.hidden = false;
-    docume
-      
-    nt.getElementById("jade-private-panel").hidden = false;
+        document.getElementById("jade-private-panel").hidden = false;
+    
 document.getElementById("jade-private-open").hidden = true;
    welcome.textContent = "💜 Bienvenid@, " + data.nickname;
 welcome.style.color = "#c9c5d2";
