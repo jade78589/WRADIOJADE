@@ -1552,11 +1552,7 @@ body.addEventListener("contextmenu", (event) => {
 const privateTabsBox = document.getElementById("jade-private-tabs");
 const privateWindow = document.getElementById("jade-private-window");
 const privateWindowTitle = document.getElementById("jade-private-window-title");
-// COLOCAR LAS PESTAÑAS PRIVADAS DEBAJO DEL CHAT PUBLICO
-if (messageForm && privateTabsBox && privateWindow) {
-  messageForm.insertAdjacentElement("afterend", privateTabsBox);
-  privateTabsBox.insertAdjacentElement("afterend", privateWindow);
-}
+
 // CONTROL DE PRIVADOS WRADIO JADE
 const privatePanel = document.getElementById("jade-private-panel");
 const privateCloseButton = document.getElementById("jade-private-close");
@@ -2469,7 +2465,10 @@ function toggleGifPanel() {
 
   if (gifSideToggle) {
     gifSideToggle.style.display = isOpening ? "none" : "flex";
-    gifSideToggle.textContent = isOpening ? "‹" : "›";
+  
+  
+
+  emojiPanel.queryS  gifSideToggle.textContent = isOpening ? "‹" : "›";
   }
 
   if (isOpening) {
@@ -2501,10 +2500,7 @@ messageInput.addEventListener("focus", () => {
     }
   }
 });
-
-  
-
-  emojiPanel.querySelectorAll(".jade-emoji").forEach((button) => {
+emojiPanel.querySelectorAll(".jade-emoji").forEach((button) => {
     button.addEventListener("click", () => {
       const emoji = button.textContent;
       const start = messageInput.selectionStart;
