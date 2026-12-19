@@ -1552,13 +1552,20 @@ body.addEventListener("contextmenu", (event) => {
 const privateTabsBox = document.getElementById("jade-private-tabs");
 const privateWindow = document.getElementById("jade-private-window");
 const privateWindowTitle = document.getElementById("jade-private-window-title");
-// CONTROLAR LA VENTANA COMPLETA DE PRIVADOS
+// COLOCAR LAS PESTAÑAS PRIVADAS DEBAJO DEL CHAT PUBLICO
+if (messageForm && privateTabsBox && privateWindow) {
+  messageForm.insertAdjacentElement("afterend", privateTabsBox);
+  privateTabsBox.insertAdjacentElement("afterend", privateWindow);
+}
+// CONTROL DE PRIVADOS WRADIO JADE
 const privatePanel = document.getElementById("jade-private-panel");
 const privateCloseButton = document.getElementById("jade-private-close");
 const privateOpenButton = document.getElementById("jade-private-open");
-// COLOCAR EL BOTÓN FUERA DE LA VENTANA PRIVADA
-if (chatPanel && privateOpenButton) {
-  chatPanel.appendChild(privateOpenButton);
+
+// EL BOTÓN ABRIR PRIVADOS YA NO SE UTILIZA
+if (privateOpenButton) {
+  privateOpenButton.hidden = true;
+  privateOpenButton.style.display = "none";
 }
 // CERRAR TODA LA VENTANA
 if (privatePanel && privateOpenButton) {
@@ -1611,10 +1618,7 @@ minimizeButton.style.cssText =
 minimizeButton.addEventListener("click", () => {
   privateWindow.hidden = true;
   privateWindow.style.display = "none";
-  privateOpenButton.hidden = false;
-  privateOpenButton.style.display = "inline-block";
 });
-
 privateWindowTitle.append(privateWindowTitleText, minimizeButton);
 }
 
@@ -1731,16 +1735,15 @@ function closePrivateTab(userId) {
       selectPrivateTab(nextProfile.id);
     } else {
            if (privateWindow) {
-  privateWindow.hidden = true;
-  privateWindow.style.display = "none";
-  privateOpenButton.hidden = false;
-privateOpenButton.style.display = "inline-block";           
+ if (privateOpenButton) {
+  privateOpenButton.hidden = true;
+  privateOpenButton.style.display = "none";
 }
 
 if (privateOpenButton) {
-  privateOpenButton.hidden = false;
-  privateOpenButton.style.display = "inline-block";
-} 
+  privateOpenButton.hidden = true;
+  privateOpenButton.style.display = "none";
+}
   
       if (privateMessagesBox) {
         privateMessagesBox.textContent =
