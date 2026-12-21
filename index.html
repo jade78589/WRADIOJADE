@@ -688,7 +688,16 @@
   </button>
 
 </form>
-
+<!-- PESTAÑAS DE MENSAJES PRIVADOS -->
+<div id="jade-private-tabs"
+     style="display:flex;
+            flex-wrap:wrap;
+            align-items:center;
+            gap:5px;
+            margin:5px 0;
+            min-height:0;
+            width:100%;">
+</div>
 
 
 </div>
@@ -763,15 +772,7 @@
 
     
 
-   <div id="jade-private-tabs"
-     style="display:flex;
-            flex-wrap:wrap;
-            align-items:center;
-            gap:5px;
-            margin:5px 0;
-            min-height:0;
-            width:100%;">
-    </div>
+ 
 
     <div id="jade-private-window"
      hidden
@@ -1645,7 +1646,6 @@ function renderPrivateTabs() {
     openButton.textContent = profile.nickname;
     openButton.style.cssText =
       "background:transparent;color:white;border:0;" +
-      "padding:5px;cursor:pointer;font-size:12px;";
 
     openButton.addEventListener("click", () => {
       selectPrivateTab(profile.id);
@@ -1655,7 +1655,8 @@ function renderPrivateTabs() {
 
     const messageBadge = document.createElement("span");
     messageBadge.textContent = unread > 0 ? "💬 " + unread : "";
-    messageBadge.style.cssText =
+    messageB      "padding:5px;cursor:pointer;font-size:12px;";
+adge.style.cssText =
       "background:#f06acb;color:white;border-radius:12px;" +
       "padding:2px 6px;font-size:11px;font-weight:bold;" +
       (unread > 0 ? "" : "display:none;");
@@ -2046,9 +2047,10 @@ if (privateMessageForm) {
     await loadPrivateUsers();
     authPanel.hidden = true;
     chatPanel.hidden = false;
-        document.getElementById("jade-private-panel").hidden = false;
-    
+       document.getElementById("jade-private-panel").hidden = false;
 document.getElementById("jade-private-open").hidden = true;
+
+document.getElementById("jade-private-user").hidden = true;
    welcome.textContent = "💜 Bienvenid@, " + data.nickname;
 welcome.style.color = "#c9c5d2";
 welcome.style.fontSize = "13px";
@@ -2132,9 +2134,8 @@ privateMessageChannel = client
       const conversationVisible =
         selectedPrivateUser === otherUserId &&
         privateWindow &&
-        privateWindow.style.display !== "none" &&
-        privatePanel &&
-        !privatePanel.hidden;
+        !privateWindow.hidden &&
+        privateWindow.style.display !== "none";
 
       if (conversationVisible) {
         const { error } = await client
