@@ -1983,6 +1983,8 @@ if (privateMessageForm) {
     event.preventDefault();
 
     if (!currentUser || !selectedPrivateUser) {
+   
+      
       alert("Primero abre una conversación privada.");
       return;
     }
@@ -2326,7 +2328,9 @@ async function loadGifs(search = "funny") {
       </div>
 
       
-      <div id="jade-gif-results"
+      <
+      
+           <div id="jade-gif-results"
         style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;">
         <p style="color:#d5baff;">Cargando GIFs...</p>
       </div>
@@ -2407,7 +2411,7 @@ if (gifSideToggle) {
       results.appendChild(img);
     });
 
-    if (!data?.gifs?.length) {
+   if  (!data?.gifs?.length) {
       results.innerHTML =
         '<p style="color:#d5baff;">No encontramos GIFs. Prueba otra búsqueda.</p>';
     }
