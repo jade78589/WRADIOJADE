@@ -2465,11 +2465,13 @@ function toggleGifPanel() {
 
   if (gifSideToggle) {
     gifSideToggle.style.display = isOpening ? "none" : "flex";
-  
-  
-
-  emojiPanel.queryS  gifSideToggle.textContent = isOpening ? "‹" : "›";
+    gifSideToggle.textContent = isOpening ? "‹" : "›";
   }
+
+  if (isOpening) {
+    loadGifs();
+  }
+}
 
   if (isOpening) {
     loadGifs();
