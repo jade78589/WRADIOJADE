@@ -1720,7 +1720,8 @@ renderPrivateTabs();
 
 
 // CERRAR UNA PESTAÑA
-function closePrivateTab(userId) {
+
+  function closePrivateTab(userId) {
   openPrivateTabs = openPrivateTabs.filter(item => item.id !== userId);
 
   if (selectedPrivateUser === userId) {
@@ -1730,17 +1731,11 @@ function closePrivateTab(userId) {
       const nextProfile = openPrivateTabs[openPrivateTabs.length - 1];
       selectPrivateTab(nextProfile.id);
     } else {
-           if (privateWindow) {
- if (privateOpenButton) {
-  privateOpenButton.hidden = true;
-  privateOpenButton.style.display = "none";
-}
+      if (privateWindow) {
+        privateWindow.hidden = true;
+        privateWindow.style.display = "none";
+      }
 
-if (privateOpenButton) {
-  privateOpenButton.hidden = true;
-  privateOpenButton.style.display = "none";
-}
-  
       if (privateMessagesBox) {
         privateMessagesBox.textContent =
           "Selecciona un usuario para ver la conversación.";
