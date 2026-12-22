@@ -692,157 +692,90 @@
 
 
 </div>
- 
 <!-- MENSAJES PRIVADOS WRADIO JADE -->
 <div id="jade-private-panel" hidden
-     
+     style="width:100%;
+            margin:8px 0 0;
+            padding:8px;
+            background:#100b18;
+            border:1px solid #70449b;
+            border-radius:10px;
+            box-sizing:border-box;">
 
-     style="position:relative;
-            width:100%;
-            max-height:none;
-            overflow:visible;
-            box-sizing:border-box;
-            margin:14px 0 0;
-            padding:10px;
-            background:transparent;
-            border:0;
-            border-radius:0;
-            box-shadow:none;">
+  <!-- PESTAÑAS SALA Y CONVERSACIONES -->
+  <div id="jade-private-tabs"
+       style="display:flex;
+              flex-wrap:wrap;
+              align-items:center;
+              gap:5px;
+              width:100%;
+              min-height:30px;">
+  </div>
 
-           
+  <!-- VENTANA DE CONVERSACIÓN -->
+  <div id="jade-private-window"
+       hidden
+       style="width:100%;margin-top:8px;">
 
-<div style="display:flex;
-            flex-direction:column;
-            gap:6px;
-            width:100%;
-            min-width:0;">
-       
-
-  <!-- PANEL DE USUARIOS -->
- <div style="display:none;">
-
-    <strong style="color:#e4c9ff;font-size:16px;">
-      💜 CONTACTOS
-    </strong>
-
-    <div style="display:flex;gap:6px;margin-top:12px;">
-      <button type="button"
-              style="flex:1;padding:8px;background:#7136a1;color:white;border:0;border-radius:8px;">
-        SALA
-      </button>
-      <button type="button"
-              style="flex:1;padding:8px;background:#30213f;color:#e5c5ff;border:1px solid #8054a9;border-radius:8px;">
-        AMIGOS
-      </button>
+    <div id="jade-private-window-title"
+         style="padding:8px;
+                background:#291638;
+                border:1px solid #704a91;
+                border-radius:8px;
+                color:#e8d4ff;
+                font-weight:bold;">
     </div>
 
-    <p style="color:#c9b6df;font-size:12px;margin:13px 0 5px;">
-      USUARIOS DISPONIBLES
-    </p>
-
-   <div id="jade-private-users" style="display:none;">
-</div>
-
+    <div id="jade-private-messages"
+         style="height:180px;
+                overflow-y:auto;
+                margin-top:8px;
+                padding:10px;
+                background:#0c0a12;
+                border:1px solid #30243e;
+                border-radius:8px;
+                color:white;">
     </div>
 
-  <select id="jade-private-user"
-          style="width:100%;
-                 max-width:260px;
-                 padding:7px 10px;
-                 margin:5px 0 8px;
-                 background:#21152f;
-                 color:#ffffff;
-                 border:1px solid #a77be0;
-                 border-radius:8px;
-                 font-size:12px;">
-    <option value="">💌 Selecciona una persona...</option>
-  </select>
+    <form id="jade-private-form"
+          style="display:flex;gap:8px;margin-top:8px;">
 
-  <!-- PANEL DE CONVERSACIONES -->
- <div style="display:block;width:100%;">
-
-    
-
-   <div id="jade-private-tabs"
-     style="display:flex;
-            flex-wrap:wrap;
-            align-items:center;
-            gap:5px;
-            margin:5px 0;
-            min-height:0;
-            width:100%;">
-    </div>
-
-    <div id="jade-private-window"
-     hidden
-     style="margin-top:5px;">
-
-      <div id="jade-private-window-title"
-           style="padding:5px;
-                  background:#291638;
-                  border:1px solid #704a91;
-                  border-radius:9px;
-                  color:#e8d4ff;
-                  font-weight:bold;">
-        💌 Selecciona un amigo para conversar
-      </div>
-
-      <div id="jade-private-messages"
-           style="height:65px;
-                  overflow-y:auto;
-                  margin-top:10px;
-                  padding:10px;
-                  background:#0c0a12;
-                  border:1px solid #30243e;
-                  border-radius:9px;
-                  color:#ffffff;">
-        Selecciona un usuario para ver la conversación.
-      </div>
-
-      <form id="jade-private-form"
-            style="display:flex;gap:8px;margin-top:10px;">
-
-       <input id="jade-private-input"
-       type="text"
-       maxlength="2000"
-       placeholder="Mensaje privado..."
-       autocomplete="off"
-       style="flex:1;
-              min-width:0;
-              padding:9px 12px;
-              font-size:13px;
-              background:#0c0a12;
-              color:#ffffff;
-              border:1px solid #a77be0;
-              border-radius:22px;">
+      <input id="jade-private-input"
+             type="text"
+             maxlength="2000"
+             placeholder="Escribe tu mensaje privado..."
+             autocomplete="off"
+             style="flex:1;
+                    min-width:0;
+                    padding:10px 12px;
+                    background:#0c0a12;
+                    color:white;
+                    border:1px solid #a77be0;
+                    border-radius:22px;">
 
       <button type="submit"
-        style="padding:7px 11px;
-               background:linear-gradient(135deg,#a64bea,#5b1b9e);
-               color:white;
-               border:1px solid #d5baff;
-               border-radius:22px;
-               font-size:12px;
-               font-weight:bold;
-               white-space:nowrap;">
-  Enviar 💜
-</button>
+              style="padding:9px 15px;
+                     background:linear-gradient(135deg,#a64bea,#5b1b9e);
+                     color:white;
+                     border:1px solid #d5baff;
+                     border-radius:22px;
+                     font-weight:bold;">
+        Enviar 💜
+      </button>
+    </form>
+  </div>
 
-      </form>
-      <!-- BOTÓN PARA VOLVER A ABRIR LOS PRIVADOS -->
-<button id="jade-private-open"
-        type="button"
-        hidden
-        style="margin-top:12px;
-               padding:9px 18px;
-               background:linear-gradient(135deg,#a64bea,#5b1b9e);
-               color:white;
-               border:1px solid #d5baff;
-               border-radius:22px;
-               font-weight:bold;
-               cursor:pointer;">
-  💜 ABRIR PRIVADOS
-</button>
+  <!-- ELEMENTOS ANTIGUOS: SE CONSERVAN OCULTOS HASTA AJUSTAR EL JAVASCRIPT -->
+  <div hidden>
+    <select id="jade-private-user">
+      <option value="">Selecciona una persona...</option>
+    </select>
+    <div id="jade-private-users"></div>
+    <button id="jade-private-open" type="button" hidden></button>
+  </div>
+
+</div> 
+
     </div>
   </div>
 </div>
@@ -1546,106 +1479,76 @@ body.addEventListener("contextmenu", (event) => {
 
     
 
-   
- // SISTEMA DE HASTA 5 CONVERSACIONES PRIVADAS
+
+// SISTEMA DE HASTA 5 CONVERSACIONES PRIVADAS
 
 const privateTabsBox = document.getElementById("jade-private-tabs");
 const privateWindow = document.getElementById("jade-private-window");
 const privateWindowTitle = document.getElementById("jade-private-window-title");
-
-// CONTROL DE PRIVADOS WRADIO JADE
 const privatePanel = document.getElementById("jade-private-panel");
-const privateCloseButton = document.getElementById("jade-private-close");
-const privateOpenButton = document.getElementById("jade-private-open");
 
-// EL BOTÓN ABRIR PRIVADOS YA NO SE UTILIZA
-if (privateOpenButton) {
-  privateOpenButton.hidden = true;
-  privateOpenButton.style.display = "none";
-}
-// CERRAR TODA LA VENTANA
-if (privatePanel && privateOpenButton) {
-
- 
-
-  // VOLVER A ABRIR LOS PRIVADOS
- privateOpenButton.addEventListener("click", () => {
-  privateWindow.hidden = false;
-  privateWindow.style.display = "block";
-  privateOpenButton.hidden = true;
-});
-}
-
-// OCULTAR EL BOTÓN PV AL CERRAR SESIÓN
-const privateLogoutButton = document.getElementById("jade-logout");
-
-if (privateLogoutButton && privateOpenButton) {
-  privateLogoutButton.addEventListener("click", () => {
-    privateOpenButton.hidden = true;
-  });
-}
 let openPrivateTabs = [];
-let privateWindowTitleText = null;
 
-// PREPARAR EL ENCABEZADO DE LA VENTANA
-if (privateWindowTitle) {
-  privateWindowTitle.style.display = "flex";
-  privateWindowTitle.style.alignItems = "center";
-  privateWindowTitle.style.justifyContent = "space-between";
-  privateWindowTitle.style.gap = "8px";
-
-  privateWindowTitle.replaceChildren();
-
-  privateWindowTitleText = document.createElement("span");
-  privateWindowTitleText.textContent = "💌 Selecciona un amigo para conversar";
-privateWindowTitleText.style.cssText =
-  "font-size:15px;white-space:nowrap;" +
-  "overflow:hidden;text-overflow:ellipsis;min-width:0;";
-  const minimizeButton = document.createElement("button");
-minimizeButton.type = "button";
-minimizeButton.textContent = "×";
-minimizeButton.title = "Cerrar ventana sin cerrar la pestaña";
-
-minimizeButton.style.cssText =
-  "background:#a64bea;color:white;border:1px solid #d5baff;" +
-  "border-radius:50%;width:28px;height:28px;" +
-  "font-size:20px;line-height:20px;cursor:pointer;";
-
-minimizeButton.addEventListener("click", () => {
-  privateWindow.hidden = true;
-  privateWindow.style.display = "none";
-});
-privateWindowTitle.append(privateWindowTitleText, minimizeButton);
-}
-
+// INICIAR LA VENTANA PRIVADA OCULTA
 if (privateWindow) {
   privateWindow.hidden = true;
   privateWindow.style.display = "none";
 }
 
-// DIBUJAR LAS PESTAÑAS
+// PESTAÑA SALA
+function selectSala() {
+  selectedPrivateUser = null;
 
+  if (privateWindow) {
+    privateWindow.hidden = true;
+    privateWindow.style.display = "none";
+  }
+
+  if (privateMessagesBox) {
+    privateMessagesBox.replaceChildren();
+  }
+
+  renderPrivateTabs();
+}
+
+// DIBUJAR PESTAÑAS
 function renderPrivateTabs() {
   if (!privateTabsBox) return;
 
   privateTabsBox.replaceChildren();
 
+  // PESTAÑA FIJA SALA
+  const salaButton = document.createElement("button");
+  salaButton.type = "button";
+  salaButton.textContent = "🏠 SALA";
+
+  salaButton.style.cssText =
+    "padding:6px 12px;background:" +
+    (!selectedPrivateUser ? "#7136a1" : "#30213f") +
+    ";color:white;border:1px solid #a77be0;" +
+    "border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;";
+
+  salaButton.addEventListener("click", selectSala);
+  privateTabsBox.appendChild(salaButton);
+
+  // PESTAÑAS DE CONVERSACIONES
   openPrivateTabs.forEach(profile => {
     const tab = document.createElement("div");
 
-       tab.style.cssText =
-      "display:flex;align-items:center;gap:3px;padding:2px 5px;" +
-      "min-width:110px;max-width:130px;height:30px;" +
+    tab.style.cssText =
+      "display:flex;align-items:center;gap:4px;padding:3px 5px;" +
+      "min-width:0;max-width:150px;height:30px;" +
       "background:" +
       (selectedPrivateUser === profile.id ? "#7136a1" : "#30213f") +
-          ";border:1px solid #a77be0;border-radius:9px;";
+      ";border:1px solid #a77be0;border-radius:8px;";
 
     const openButton = document.createElement("button");
     openButton.type = "button";
     openButton.textContent = profile.nickname;
     openButton.style.cssText =
       "background:transparent;color:white;border:0;" +
-      "padding:5px;cursor:pointer;font-size:12px;";
+      "padding:4px;cursor:pointer;font-size:12px;" +
+      "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
 
     openButton.addEventListener("click", () => {
       selectPrivateTab(profile.id);
@@ -1653,36 +1556,34 @@ function renderPrivateTabs() {
 
     const unread = profile.unreadCount || 0;
 
-    const messageBadge = document.createElement("span");
-    messageBadge.textContent = unread > 0 ? "💬 " + unread : "";
-    messageBadge.style.cssText =
-      "background:#f06acb;color:white;border-radius:12px;" +
+    const badge = document.createElement("span");
+    badge.textContent = unread > 0 ? String(unread) : "";
+    badge.style.cssText =
+      "background:#e94eb8;color:white;border-radius:12px;" +
       "padding:2px 6px;font-size:11px;font-weight:bold;" +
       (unread > 0 ? "" : "display:none;");
 
     const closeButton = document.createElement("button");
     closeButton.type = "button";
     closeButton.textContent = "×";
-    closeButton.title = "Cerrar esta conversación";
+    closeButton.title = "Cerrar conversación";
     closeButton.style.cssText =
       "background:#51245f;color:white;border:0;border-radius:50%;" +
-      "width:22px;height:22px;cursor:pointer;font-size:16px;";
+      "width:21px;height:21px;cursor:pointer;font-size:15px;";
 
     closeButton.addEventListener("click", () => {
       closePrivateTab(profile.id);
     });
 
-    tab.append(openButton, messageBadge, closeButton);
+    tab.append(openButton, badge, closeButton);
     privateTabsBox.appendChild(tab);
   });
 }
 
-// SELECCIONAR UNA PESTAÑA
-
+// SELECCIONAR CONVERSACIÓN
 async function selectPrivateTab(userId) {
   const profile = openPrivateTabs.find(item => item.id === userId);
-
-  if (!profile) return;
+  if (!profile || !currentUser) return;
 
   selectedPrivateUser = userId;
 
@@ -1691,14 +1592,16 @@ async function selectPrivateTab(userId) {
   }
 
   if (privateWindow) {
-  privateWindow.hidden = false;
-  privateWindow.style.display = "block";
-}
+    privateWindow.hidden = false;
+    privateWindow.style.display = "block";
+  }
 
-  if (privateWindowTitleText) {
-    privateWindowTitleText.textContent =
+  if (privateWindowTitle) {
+    privateWindowTitle.textContent =
       "💌 Conversando con " + profile.nickname;
   }
+
+  renderPrivateTabs();
 
   const { error } = await client
     .from("chat_private_messages")
@@ -1709,45 +1612,29 @@ async function selectPrivateTab(userId) {
 
   if (error) {
     console.error("Error al marcar mensajes como leídos:", error);
+  } else {
     profile.unreadCount = 0;
-renderPrivateTabs();
+    renderPrivateTabs();
   }
-
-  renderPrivateTabs();
 
   await loadPrivateMessages(userId);
 }
 
-
-// CERRAR UNA PESTAÑA
-
-  function closePrivateTab(userId) {
+// CERRAR CONVERSACIÓN
+function closePrivateTab(userId) {
   openPrivateTabs = openPrivateTabs.filter(item => item.id !== userId);
 
   if (selectedPrivateUser === userId) {
-    selectedPrivateUser = null;
-
-    if (openPrivateTabs.length > 0) {
-      const nextProfile = openPrivateTabs[openPrivateTabs.length - 1];
-      selectPrivateTab(nextProfile.id);
-    } else {
-      if (privateWindow) {
-        privateWindow.hidden = true;
-        privateWindow.style.display = "none";
-      }
-
-      if (privateMessagesBox) {
-        privateMessagesBox.textContent =
-          "Selecciona un usuario para ver la conversación.";
-      }
-    }
+    selectSala();
+  } else {
+    renderPrivateTabs();
   }
-
-  renderPrivateTabs();
 }
 
-// ABRIR UNA CONVERSACIÓN
+// ABRIR CONVERSACIÓN
 async function openPrivateConversation(profile) {
+  if (!profile || !profile.id || !currentUser) return;
+
   const existing = openPrivateTabs.find(item => item.id === profile.id);
 
   if (existing) {
@@ -1762,7 +1649,8 @@ async function openPrivateConversation(profile) {
 
   openPrivateTabs.push({
     id: profile.id,
-    nickname: profile.nickname
+    nickname: profile.nickname,
+    unreadCount: 0
   });
 
   await selectPrivateTab(profile.id);
@@ -1770,9 +1658,9 @@ async function openPrivateConversation(profile) {
 
 // CARGAR USUARIOS
 async function loadPrivateUsers() {
-  if (!currentUser || !privateUserSelect) return;
+  if (!currentUser) return;
 
-  const usersBox = document.getElementById("jade-private-users");
+  const usersBox = document.getElementById("jade-online-users");
 
   const { data, error } = await client
     .from("chat_profiles")
@@ -1782,16 +1670,13 @@ async function loadPrivateUsers() {
 
   if (error) {
     console.error("Error al cargar usuarios privados:", error);
-
-    if (usersBox) {
-      usersBox.textContent = "No se pudieron cargar los usuarios.";
-    }
-
     return;
   }
 
-  privateUserSelect.innerHTML =
-    '<option value="">Selecciona una persona...</option>';
+  if (privateUserSelect) {
+    privateUserSelect.innerHTML =
+      '<option value="">Selecciona una persona...</option>';
+  }
 
   if (usersBox) usersBox.replaceChildren();
 
@@ -1799,75 +1684,68 @@ async function loadPrivateUsers() {
     if (usersBox) {
       usersBox.textContent = "Todavía no hay otros usuarios registrados.";
     }
-
+    renderPrivateTabs();
     return;
   }
 
-  // RECUPERAR MENSAJES PRIVADOS PENDIENTES
+  // CONTAR MENSAJES SIN LEER
   const { data: unreadMessages, error: unreadError } = await client
     .from("chat_private_messages")
     .select("sender_id")
     .eq("recipient_id", currentUser.id)
     .eq("is_read", false);
 
-  if (unreadError) {
-    console.error("Error al recuperar mensajes pendientes:", unreadError);
-  } else {
-    const unreadCounts = {};
+  const unreadCounts = {};
 
-    unreadMessages.forEach(msg => {
+  if (unreadError) {
+    console.error("Error al consultar mensajes pendientes:", unreadError);
+  } else {
+    (unreadMessages || []).forEach(msg => {
       unreadCounts[msg.sender_id] =
         (unreadCounts[msg.sender_id] || 0) + 1;
     });
-
-    Object.entries(unreadCounts).forEach(([senderId, count]) => {
-      const profile = data.find(item => item.id === senderId);
-
-      if (!profile) return;
-
-      const existing = openPrivateTabs.find(
-        item => item.id === senderId
-      );
-
-      if (existing) {
-        existing.unreadCount = count;
-      } else if (openPrivateTabs.length < 5) {
-        openPrivateTabs.push({
-          id: profile.id,
-          nickname: profile.nickname,
-          unreadCount: count
-        });
-      }
-    });
-
-    renderPrivateTabs();
   }
-privateUserSelect.onchange = async () => {
-  const profile = data.find(
-    item => item.id === privateUserSelect.value
-  );
 
-  if (!profile) return;
+  // ACTUALIZAR PESTAÑAS ABIERTAS
+  openPrivateTabs.forEach(tab => {
+    tab.unreadCount = unreadCounts[tab.id] || 0;
+  });
 
-  await openPrivateConversation(profile);
-
-  privateUserSelect.value = "";
-};
+  // ABRIR PESTAÑAS PARA MENSAJES PENDIENTES
   data.forEach(profile => {
-    const option = document.createElement("option");
-    option.value = profile.id;
-    option.textContent = profile.nickname;
-    privateUserSelect.appendChild(option);
+    const count = unreadCounts[profile.id] || 0;
+    const existing = openPrivateTabs.find(item => item.id === profile.id);
+
+    if (count > 0 && existing) {
+      existing.unreadCount = count;
+    } else if (count > 0 && openPrivateTabs.length < 5) {
+      openPrivateTabs.push({
+        id: profile.id,
+        nickname: profile.nickname,
+        unreadCount: count
+      });
+    }
+  });
+
+  renderPrivateTabs();
+
+  // MOSTRAR USUARIOS EN LA COLUMNA DERECHA
+  data.forEach(profile => {
+    if (privateUserSelect) {
+      const option = document.createElement("option");
+      option.value = profile.id;
+      option.textContent = profile.nickname;
+      privateUserSelect.appendChild(option);
+    }
 
     if (!usersBox) return;
-
 
     const card = document.createElement("div");
 
     card.style.cssText =
       "display:flex;align-items:center;justify-content:space-between;" +
       "gap:8px;padding:8px;background:#21152f;" +
-      "border:1px solid #594276;border-radius:10px;";
+      "border:1px solid #594276;border-radius:10px;margin-bottom:6px;";
 
     const person = document.createElement("div");
 
@@ -1881,32 +1759,28 @@ privateUserSelect.onchange = async () => {
       avatar.style.cssText =
         "width:36px;height:36px;border-radius:50%;" +
         "object-fit:cover;border:1px solid #c9a9f5;";
-
       person.appendChild(avatar);
     } else {
       const avatar = document.createElement("div");
       avatar.textContent =
         (profile.nickname || "?").charAt(0).toUpperCase();
-
       avatar.style.cssText =
         "width:36px;height:36px;flex-shrink:0;border-radius:50%;" +
         "display:flex;align-items:center;justify-content:center;" +
         "background:#5b1b9e;color:white;font-weight:bold;";
-
       person.appendChild(avatar);
     }
 
     const nickname = document.createElement("strong");
     nickname.textContent = profile.nickname;
     nickname.style.cssText =
-      "color:#ffffff;font-size:13px;overflow:hidden;text-overflow:ellipsis;";
+      "color:white;font-size:13px;overflow:hidden;text-overflow:ellipsis;";
 
     person.appendChild(nickname);
 
     const chatButton = document.createElement("button");
     chatButton.type = "button";
-    chatButton.textContent = "Private Chat";
-
+    chatButton.textContent = "💌 Privado";
     chatButton.style.cssText =
       "padding:7px 9px;background:linear-gradient(135deg,#a64bea,#5b1b9e);" +
       "color:white;border:1px solid #d5baff;border-radius:18px;" +
@@ -1921,7 +1795,7 @@ privateUserSelect.onchange = async () => {
   });
 }
 
-// CARGAR MENSAJES DE LA CONVERSACIÓN SELECCIONADA
+// CARGAR MENSAJES PRIVADOS
 async function loadPrivateMessages(userId = selectedPrivateUser) {
   if (!currentUser || !userId || !privateMessagesBox) return;
 
@@ -1958,7 +1832,6 @@ async function loadPrivateMessages(userId = selectedPrivateUser) {
 
     const author = document.createElement("strong");
     author.style.color = "#d5baff";
-
     author.textContent =
       msg.sender_id === currentUser.id ? "Tú: " : "Mensaje: ";
 
@@ -1978,14 +1851,11 @@ if (privateMessageForm) {
     event.preventDefault();
 
     if (!currentUser || !selectedPrivateUser) {
-   
-      
       alert("Primero abre una conversación privada.");
       return;
     }
 
     const content = privateMessageInput.value.trim();
-
     if (!content) return;
 
     const sendButton = privateMessageForm.querySelector(
@@ -2017,6 +1887,7 @@ if (privateMessageForm) {
     if (sendButton) sendButton.disabled = false;
   });
 }
+
   async function showChat(user) {
     currentUser = user;
     chatStartedAt = new Date().toISOString();
@@ -2046,9 +1917,16 @@ if (privateMessageForm) {
     await loadPrivateUsers();
     authPanel.hidden = true;
     chatPanel.hidden = false;
-        document.getElementById("jade-private-panel").hidden = false;
-    
-document.getElementById("jade-private-open").hidden = true;
+        if (privatePanel) {
+  privatePanel.hidden = false;
+}
+
+if (privateWindow) {
+  privateWindow.hidden = true;
+  privateWindow.style.display = "none";
+}
+
+renderPrivateTabs();
    welcome.textContent = "💜 Bienvenid@, " + data.nickname;
 welcome.style.color = "#c9c5d2";
 welcome.style.fontSize = "13px";
@@ -2270,20 +2148,48 @@ privateMessageChannel = client
     await showChat(data.user);
   });
 
-  document.getElementById("jade-logout").addEventListener("click", async () => {
-    if (messageChannel) {
-      await client.removeChannel(messageChannel);
-      messageChannel = null;
-    }
 
-    await client.auth.signOut();
-    currentUser = null;
-    currentProfile = null;
-    chatPanel.hidden = true;
-    document.getElementById("jade-private-panel").hidden = true;
-    authPanel.hidden = false;
-    status("Has cerrado sesión. Puedes volver a entrar cuando quieras.");
-  });
+// CERRAR SESIÓN
+document.getElementById("jade-logout").addEventListener("click", async () => {
+
+  if (messageChannel) {
+    await client.removeChannel(messageChannel);
+    messageChannel = null;
+  }
+
+  if (privateMessageChannel) {
+    await client.removeChannel(privateMessageChannel);
+    privateMessageChannel = null;
+  }
+
+  await client.auth.signOut();
+
+  currentUser = null;
+  currentProfile = null;
+  selectedPrivateUser = null;
+  openPrivateTabs = [];
+
+  if (privateWindow) {
+    privateWindow.hidden = true;
+    privateWindow.style.display = "none";
+  }
+
+  if (privatePanel) {
+    privatePanel.hidden = true;
+  }
+
+  if (privateMessagesBox) {
+    privateMessagesBox.replaceChildren();
+  }
+
+  renderPrivateTabs();
+
+  chatPanel.hidden = true;
+  authPanel.hidden = false;
+
+  status("Has cerrado sesión. Puedes volver a entrar cuando quieras.");
+});
+
 
   const emojiToggle = document.getElementById("jade-emoji-toggle");
   const gifToggle = document.getElementById("jade-gif-toggle");
