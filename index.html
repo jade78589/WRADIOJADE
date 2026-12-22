@@ -1832,8 +1832,18 @@ async function loadPrivateMessages(userId = selectedPrivateUser) {
     author.textContent =
       msg.sender_id === currentUser.id ? "Tú: " : "Mensaje: ";
 
-    const content = document.createElement("span");
-    content.textContent = msg.content;
+        const content = document.createElement("span");
+
+    if (msg.content.startsWith("GIF:")) {
+      const gifImage = document.createElement("img");
+      gifImage.src = msg.content.slice(4);
+      gifImage.alt = "GIF";
+      gifImage.style.cssText =
+        "display:block;max-width:180px;max-height:150px;border-radius:9px;margin-top:5px;";
+      content.appendChild(gifImage);
+    } else {
+      content.textContent = msg.content;
+    }
 
     item.append(author, content);
     privateMessagesBox.appendChild(item);
@@ -2282,12 +2292,31 @@ async function loadGifs(search = "funny") {
 
         img.style.opacity = "0.5";
 img.style.pointerEvents = "none";
-        const { error } = await client.from("chat_messages").insert({
-          user_id: currentUser.id,
-          nickname: currentProfile.nickname,
-          content: "",
-          gif_url: gif.url
-        });
+       let error = null;
+
+if (selectedPrivateUser) {
+  const result = await client
+    .from("chat_private_messages")
+    .insert({
+      sender_id: currentUser.id,
+      recipient_id: selectedPrivateUser,
+      content: "GIF:" + gif.url
+    });
+
+  error = result.error;
+
+} else {
+  const result = await client
+    .from("chat_messages")
+    .insert({
+      user_id: currentUser.id,
+      nickname: currentProfile.nickname,
+      content: "",
+      gif_url: gif.url
+    });
+
+  error = result.error;
+}
 
         img.style.opacity = "1";
 img.style.pointerEvents = "auto";
@@ -2299,6 +2328,9 @@ img.style.pointerEvents = "auto";
 
        
 status("¡GIF enviado! 💜");
+ if (selectedPrivateUser) {
+  await loadPrivateMessages(selectedPrivateUser);
+}       
 gifPanel.style.display = "none";
 
 if (gifSideToggle) {
