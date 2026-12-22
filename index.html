@@ -1772,19 +1772,22 @@ async function loadPrivateUsers() {
 
     person.appendChild(nickname);
 
-    const chatButton = document.createElement("button");
-    chatButton.type = "button";
-    chatButton.textContent = "💌 Privado";
-    chatButton.style.cssText =
-      "padding:7px 9px;background:linear-gradient(135deg,#a64bea,#5b1b9e);" +
-      "color:white;border:1px solid #d5baff;border-radius:18px;" +
-      "font-size:11px;font-weight:bold;cursor:pointer;flex-shrink:0;";
+       card.style.cursor = "pointer";
+    card.setAttribute("role", "button");
+    card.tabIndex = 0;
 
-    chatButton.addEventListener("click", async () => {
+    card.addEventListener("click", async () => {
       await openPrivateConversation(profile);
     });
 
-    card.append(person, chatButton);
+    card.addEventListener("keydown", async (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        await openPrivateConversation(profile);
+      }
+    });
+
+    card.appendChild(person);
     usersBox.appendChild(card);
   });
 }
