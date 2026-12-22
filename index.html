@@ -493,13 +493,95 @@
                 border:1px solid #30243e;">
       Conectaremos aquí los mensajes reales.
     </div>
+ <!-- MENSAJES PRIVADOS WRADIO JADE -->
+  
+<div id="jade-private-panel" hidden
+     style="width:100%;
+            margin:8px 0 0;
+            padding:8px;
+            background:#100b18;
+            border:1px solid #70449b;
+            border-radius:10px;
+            box-sizing:border-box;">
 
+  <!-- PESTAÑAS SALA Y CONVERSACIONES -->
+  <div id="jade-private-tabs"
+       style="display:flex;
+              flex-wrap:wrap;
+              align-items:center;
+              gap:5px;
+              width:100%;
+              min-height:30px;">
+  </div>
+
+  <!-- VENTANA DE CONVERSACIÓN -->
+  <div id="jade-private-window"
+       hidden
+       style="width:100%;margin-top:8px;">
+
+    <div id="jade-private-window-title"
+         style="padding:8px;
+                background:#291638;
+                border:1px solid #704a91;
+                border-radius:8px;
+                color:#e8d4ff;
+                font-weight:bold;">
+    </div>
+
+    <div id="jade-private-messages"
+         style="height:180px;
+                overflow-y:auto;
+                margin-top:8px;
+                padding:10px;
+                background:#0c0a12;
+                border:1px solid #30243e;
+                border-radius:8px;
+                color:white;">
+    </div>
+
+    <form id="jade-private-form"
+          style="display:flex;gap:8px;margin-top:8px;">
+
+      <input id="jade-private-input"
+             type="text"
+             maxlength="2000"
+             placeholder="Escribe tu mensaje privado..."
+             autocomplete="off"
+             style="flex:1;
+                    min-width:0;
+                    padding:10px 12px;
+                    background:#0c0a12;
+                    color:white;
+                    border:1px solid #a77be0;
+                    border-radius:22px;">
+
+      <button type="submit"
+              style="padding:9px 15px;
+                     background:linear-gradient(135deg,#a64bea,#5b1b9e);
+                     color:white;
+                     border:1px solid #d5baff;
+                     border-radius:22px;
+                     font-weight:bold;">
+        Enviar 💜
+      </button>
+    </form>
+  </div>
+
+  <!-- ELEMENTOS ANTIGUOS: SE CONSERVAN OCULTOS HASTA AJUSTAR EL JAVASCRIPT -->
+  <div hidden>
+    <select id="jade-private-user">
+      <option value="">Selecciona una persona...</option>
+    </select>
+    <div id="jade-private-users"></div>
+    <button id="jade-private-open" type="button" hidden></button>
+  </div>
+
+</div> 
   </div>
 
   <!-- PANEL DE EMOJIS -->
-  <div style="margin-top:14px;">
-
-    <div id="jade-emoji-panel"
+ <div style="margin-top:14px;">
+<div id="jade-emoji-panel"
          style="display:none;
                 flex-wrap:wrap;
                 align-content:flex-start;
@@ -534,6 +616,10 @@
   </div>
 </div>
 
+
+    
+  
+   
 <!-- COLUMNA DERECHA: USUARIOS Y GIFS -->
 <div style="position:relative;
             flex:1;
@@ -692,99 +778,7 @@
 
 
 </div>
-<!-- MENSAJES PRIVADOS WRADIO JADE -->
-<div id="jade-private-panel" hidden
-     style="width:100%;
-            margin:8px 0 0;
-            padding:8px;
-            background:#100b18;
-            border:1px solid #70449b;
-            border-radius:10px;
-            box-sizing:border-box;">
 
-  <!-- PESTAÑAS SALA Y CONVERSACIONES -->
-  <div id="jade-private-tabs"
-       style="display:flex;
-              flex-wrap:wrap;
-              align-items:center;
-              gap:5px;
-              width:100%;
-              min-height:30px;">
-  </div>
-
-  <!-- VENTANA DE CONVERSACIÓN -->
-  <div id="jade-private-window"
-       hidden
-       style="width:100%;margin-top:8px;">
-
-    <div id="jade-private-window-title"
-         style="padding:8px;
-                background:#291638;
-                border:1px solid #704a91;
-                border-radius:8px;
-                color:#e8d4ff;
-                font-weight:bold;">
-    </div>
-
-    <div id="jade-private-messages"
-         style="height:180px;
-                overflow-y:auto;
-                margin-top:8px;
-                padding:10px;
-                background:#0c0a12;
-                border:1px solid #30243e;
-                border-radius:8px;
-                color:white;">
-    </div>
-
-    <form id="jade-private-form"
-          style="display:flex;gap:8px;margin-top:8px;">
-
-      <input id="jade-private-input"
-             type="text"
-             maxlength="2000"
-             placeholder="Escribe tu mensaje privado..."
-             autocomplete="off"
-             style="flex:1;
-                    min-width:0;
-                    padding:10px 12px;
-                    background:#0c0a12;
-                    color:white;
-                    border:1px solid #a77be0;
-                    border-radius:22px;">
-
-      <button type="submit"
-              style="padding:9px 15px;
-                     background:linear-gradient(135deg,#a64bea,#5b1b9e);
-                     color:white;
-                     border:1px solid #d5baff;
-                     border-radius:22px;
-                     font-weight:bold;">
-        Enviar 💜
-      </button>
-    </form>
-  </div>
-
-  <!-- ELEMENTOS ANTIGUOS: SE CONSERVAN OCULTOS HASTA AJUSTAR EL JAVASCRIPT -->
-  <div hidden>
-    <select id="jade-private-user">
-      <option value="">Selecciona una persona...</option>
-    </select>
-    <div id="jade-private-users"></div>
-    <button id="jade-private-open" type="button" hidden></button>
-  </div>
-
-</div> 
-
-    </div>
-  </div>
-</div>
-</div>
-</div>
-        
-        
-      </div>
-    </div>
   </div>
 </section>
 
