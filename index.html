@@ -2302,6 +2302,7 @@ status("¡GIF enviado! 💜");
 gifPanel.style.display = "none";
 
 if (gifSideToggle) {
+  gifSideToggle.style.display = "flex";
   gifSideToggle.textContent = "›";
 }
  
@@ -2377,7 +2378,7 @@ function toggleGifPanel() {
 }
 
   
-
+gifToggle.addEventListener("click", toggleGifPanel);
 gifPanel.addEventListener("click", (event) => {
   if (event.target.id === "jade-gif-close") {
     closeGifPanel();
