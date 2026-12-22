@@ -894,7 +894,7 @@ if (!window.supabase) {
 let chatStartedAt = null;
   // ELEMENTOS DE MENSAJES PRIVADOS
   const privateUserSelect = document.getElementById("jade-private-user");
-  const privateMessagesBox = document.getElementById("jade-private-messages");
+  const privateMessagesBox = messagesBox;
   const privateMessageForm = document.getElementById("jade-private-form");
   const privateMessageInput = document.getElementById("jade-private-input");
 
@@ -1505,7 +1505,7 @@ function selectSala() {
   }
 
   if (privateMessagesBox) {
-    privateMessagesBox.replaceChildren();
+    loadMessages();
   }
 
   renderPrivateTabs();
@@ -1592,7 +1592,8 @@ async function selectPrivateTab(userId) {
   }
 
   if (privateWindow) {
-    privateWindow.hidden = false;
+    privateWindow.hidden = true;
+privateWindow.style.display = "none";
     privateWindow.style.display = "block";
   }
 
@@ -1961,7 +1962,9 @@ welcome.style.fontWeight = "normal";
       table: "chat_messages"
     },
     () => {
-      loadMessages();
+      if (selectedPrivateUser === null) {
+  loadMessages();
+}
     }
   )
   .on(
@@ -2008,9 +2011,8 @@ privateMessageChannel = client
 
       // Comprobar si estamos viendo esta conversación
       const conversationVisible =
+      const conversationVisible =
         selectedPrivateUser === otherUserId &&
-        privateWindow &&
-        privateWindow.style.display !== "none" &&
         privatePanel &&
         !privatePanel.hidden;
 
@@ -2433,12 +2435,32 @@ emojiPanel.querySelectorAll(".jade-emoji").forEach((button) => {
 
     messageInput.disabled = true;
 messageForm.querySelector('button[type="submit"]').disabled = true;
-    const { error } = await client.from("chat_messages").insert({
+    let error = null;
+
+if (selectedPrivateUser) {
+  const result = await client
+    .from("chat_private_messages")
+    .insert({
+      sender_id: currentUser.id,
+      recipient_id: selectedPrivateUser,
+      content
+    });
+
+  error = result.error;
+
+} else {
+  const result = await client
+    .from("chat_messages")
+    .insert({
       user_id: currentUser.id,
       nickname: currentProfile.nickname,
       content
     });
 
+  error = result.error;
+}
+
+  
     messageInput.disabled = false;
 messageForm.querySelector('button[type="submit"]').disabled = false;
     if (error) {
@@ -2448,6 +2470,9 @@ messageForm.querySelector('button[type="submit"]').disabled = false;
     }
 
    messageInput.value = ""; 
+   if (selectedPrivateUser) {
+  await loadPrivateMessages(selectedPrivateUser);
+} 
   });
 
   client.auth.getSession().then(({ data, error }) => {
