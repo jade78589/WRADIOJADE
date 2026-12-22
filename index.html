@@ -1792,6 +1792,7 @@ async function loadPrivateUsers() {
   });
 }
 
+
 // CARGAR MENSAJES PRIVADOS
 async function loadPrivateMessages(userId = selectedPrivateUser) {
   if (!currentUser || !userId || !privateMessagesBox) return;
@@ -1820,6 +1821,20 @@ async function loadPrivateMessages(userId = selectedPrivateUser) {
     return;
   }
 
+  // CARGAR REACCIONES DE LOS MENSAJES PRIVADOS
+  const messageIds = data.map(msg => msg.id);
+
+  const { data: reactions, error: reactionsError } = await client
+    .from("chat_private_message_reactions")
+    .select("private_message_id,user_id,emoji")
+    .in("private_message_id", messageIds);
+
+  if (reactionsError) {
+    console.error("Error al cargar reacciones privadas:", reactionsError);
+  }
+
+  if (selectedPrivateUser !== userId) return;
+
   data.forEach(msg => {
     const item = document.createElement("div");
 
@@ -1832,7 +1847,7 @@ async function loadPrivateMessages(userId = selectedPrivateUser) {
     author.textContent =
       msg.sender_id === currentUser.id ? "Tú: " : "Mensaje: ";
 
-        const content = document.createElement("span");
+    const content = document.createElement("span");
 
     if (msg.content.startsWith("GIF:")) {
       const gifImage = document.createElement("img");
@@ -1846,11 +1861,107 @@ async function loadPrivateMessages(userId = selectedPrivateUser) {
     }
 
     item.append(author, content);
+
+    // CUADRITO PARA ABRIR LAS REACCIONES
+    const reactionArea = document.createElement("div");
+    reactionArea.style.cssText =
+      "display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px;";
+
+    const reactionToggle = document.createElement("button");
+    reactionToggle.type = "button";
+    reactionToggle.textContent = "☺";
+    reactionToggle.title = "Reaccionar";
+    reactionToggle.style.cssText =
+      "background:#38234d;color:#fff;border:1px solid #8055a5;" +
+      "border-radius:6px;padding:3px 9px;cursor:pointer;font-size:16px;";
+
+    const picker = document.createElement("div");
+    picker.style.cssText =
+      "display:none;align-items:center;gap:5px;padding:5px;" +
+      "background:#160f20;border:1px solid #8055a5;border-radius:8px;";
+
+    const emojis = ["❤️", "😂", "😍", "😘", "👏", "🔥"];
+
+    reactionToggle.addEventListener("click", () => {
+      picker.style.display =
+        picker.style.display === "none" ? "flex" : "none";
+    });
+
+    emojis.forEach(emoji => {
+      const emojiButton = document.createElement("button");
+      emojiButton.type = "button";
+      emojiButton.textContent = emoji;
+      emojiButton.style.cssText =
+        "background:transparent;border:0;padding:3px;cursor:pointer;font-size:18px;";
+
+      emojiButton.addEventListener("click", async () => {
+        const existing = (reactions || []).find(r =>
+          r.private_message_id === msg.id &&
+          r.user_id === currentUser.id &&
+          r.emoji === emoji
+        );
+
+        let result;
+
+        if (existing) {
+          result = await client
+            .from("chat_private_message_reactions")
+            .delete()
+            .eq("private_message_id", msg.id)
+            .eq("user_id", currentUser.id)
+            .eq("emoji", emoji);
+        } else {
+          result = await client
+            .from("chat_private_message_reactions")
+            .insert({
+              private_message_id: msg.id,
+              user_id: currentUser.id,
+              emoji: emoji
+            });
+        }
+
+        if (result.error) {
+          console.error("Error al guardar reacción privada:", result.error);
+          alert("No se pudo guardar la reacción.");
+          return;
+        }
+
+        await loadPrivateMessages(userId);
+      });
+
+      picker.appendChild(emojiButton);
+    });
+
+    reactionArea.append(reactionToggle, picker);
+
+    // MOSTRAR REACCIONES Y SUS CANTIDADES
+    const messageReactions = (reactions || []).filter(
+      r => r.private_message_id === msg.id
+    );
+
+    const counts = {};
+
+    messageReactions.forEach(r => {
+      counts[r.emoji] = (counts[r.emoji] || 0) + 1;
+    });
+
+    Object.entries(counts).forEach(([emoji, count]) => {
+      const reactionCount = document.createElement("span");
+      reactionCount.textContent = emoji + " " + count;
+      reactionCount.title = "Reacciones";
+      reactionCount.style.cssText =
+        "background:#38234d;border:1px solid #8055a5;" +
+        "border-radius:12px;padding:2px 7px;font-size:12px;";
+      reactionArea.appendChild(reactionCount);
+    });
+
+    item.appendChild(reactionArea);
     privateMessagesBox.appendChild(item);
   });
 
   privateMessagesBox.scrollTop = privateMessagesBox.scrollHeight;
 }
+
 
 // ENVIAR MENSAJES PRIVADOS
 if (privateMessageForm) {
