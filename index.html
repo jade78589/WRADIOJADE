@@ -1724,7 +1724,7 @@ async function loadPrivateUsers() {
   });
 
   renderPrivateTabs();
-
+if (usersBox) usersBox.replaceChildren();
   // MOSTRAR USUARIOS EN LA COLUMNA DERECHA
   data.forEach(profile => {
     if (privateUserSelect) {
