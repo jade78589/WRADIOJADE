@@ -885,6 +885,8 @@ if (!window.supabase) {
   let currentProfile = null;
   let messageChannel = null;
   let privateMessageChannel = null;
+  let presenceChannel = null;
+let onlineUserIds = new Set();
 let chatStartedAt = null;
   // ELEMENTOS DE MENSAJES PRIVADOS
   const privateUserSelect = document.getElementById("jade-private-user");
@@ -1752,7 +1754,8 @@ async function loadPrivateUsers() {
       avatar.alt = "";
       avatar.style.cssText =
         "width:36px;height:36px;border-radius:50%;" +
-        "object-fit:cover;border:1px solid #c9a9f5;";
+       "object-fit:cover;" +
+`border:3px solid ${onlineUserIds.has(profile.id) ? "#22c55e" : "#ef4444"};`; 
       person.appendChild(avatar);
     } else {
       const avatar = document.createElement("div");
@@ -2032,6 +2035,37 @@ if (privateMessageForm) {
     }
 
     currentProfile = data;
+    // PRESENCIA DE USUARIOS CONECTADOS
+if (presenceChannel) {
+  await client.removeChannel(presenceChannel);
+}
+
+onlineUserIds = new Set();
+
+presenceChannel = client
+  .channel("jade-online-users", {
+    config: {
+      presence: {
+        key: currentUser.id
+      }
+    }
+  })
+  .on("presence", { event: "sync" }, async () => {
+    const state = presenceChannel.presenceState();
+
+    onlineUserIds = new Set(
+      Object.values(state).flat().map(user => user.user_id)
+    );
+
+    await loadPrivateUsers();
+  })
+  .subscribe(async (status) => {
+    if (status === "SUBSCRIBED") {
+      await presenceChannel.track({
+        user_id: currentUser.id
+      });
+    }
+  });
     await loadPrivateUsers();
     authPanel.hidden = true;
     chatPanel.hidden = false;
