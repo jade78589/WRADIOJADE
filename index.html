@@ -429,7 +429,7 @@
      style="display:grid;
             grid-template-columns:minmax(0,1fr);
             gap:14px;
-            align-items:start;
+            align-items:stretch;
             width:100%;">
       <div id="jade-chat-panel" hidden style="position:relative;">
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
@@ -624,13 +624,13 @@
 <div style="position:relative;
             flex:1;
             min-width:0;
-            height:520px;">
+            height:100%;
 
 <!-- PANEL DE USUARIOS CONECTADOS -->
 <div id="jade-online-users-panel"
      style="width:100%;
             min-width:0;
-            height:360px;
+            height:calc(100% - 40px);
             padding:14px;
             box-sizing:border-box;
             background:linear-gradient(145deg,#100d18,#1b1425);
