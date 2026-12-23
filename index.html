@@ -1659,7 +1659,7 @@ async function loadPrivateUsers() {
   const { data, error } = await client
     .from("chat_profiles")
     .select("id,nickname,avatar_url")
-    .neq("id", currentUser.id)
+    
     .order("nickname", { ascending: true });
 
   if (error) {
