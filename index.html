@@ -1748,7 +1748,7 @@ async function loadPrivateUsers() {
 
     if (profile.avatar_url) {
       const avatar = document.createElement("img");
-      avatar.src = profile.avatar_url;
+     avatar.src = client.storage.from("jade-avatars").getPublicUrl(profile.avatar_url).data.publicUrl; 
       avatar.alt = "";
       avatar.style.cssText =
         "width:36px;height:36px;border-radius:50%;" +
