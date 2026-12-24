@@ -2016,11 +2016,12 @@ async function loadPrivateMessages(userId = selectedPrivateUser) {
   const { data, error } = await client
     .from("chat_private_messages")
     .select("id,sender_id,recipient_id,content,created_at")
-    .or(
-      `and(sender_id.eq.${currentUser.id},recipient_id.eq.${userId}),and(sender_id.eq.${userId},recipient_id.eq.${currentUser.id})`
-    )
-    
-    .order("created_at", { ascending: true });
+   .or(
+  `and(sender_id.eq.${currentUser.id},recipient_id.eq.${userId}),and(sender_id.eq.${userId},recipient_id.eq.${currentUser.id})`
+)
+.gte("created_at", chatStartedAt)
+.order("created_at", { ascending: false })
+.limit(6);
 
   if (selectedPrivateUser !== userId) return;
 
@@ -2051,7 +2052,7 @@ async function loadPrivateMessages(userId = selectedPrivateUser) {
   }
 
   if (selectedPrivateUser !== userId) return;
-
+data.reverse();
   data.forEach(msg => {
     const item = document.createElement("div");
 
