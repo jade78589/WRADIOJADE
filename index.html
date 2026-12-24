@@ -1888,42 +1888,100 @@ const myRole = roleMap[currentUser.id] || "guest";
           "background:#38234d;color:white;border:1px solid #8055a5;" +
           "border-radius:6px;padding:4px 7px;cursor:pointer;";
 
-        manageButton.addEventListener("click", async (event) => {
-          event.stopPropagation();
+       manageButton.addEventListener("click", async (event) => {
+  event.stopPropagation();
 
-          const newRole = prompt(
-            "Escribe el nuevo rango para " + profile.nickname +
-            ":\nowner\nmoderator\nmember\nguest\nbanned"
-          );
+  const modal = document.createElement("div");
+  modal.style.cssText =
+    "position:fixed;inset:0;background:#0009;z-index:99999;" +
+    "display:flex;align-items:center;justify-content:center;padding:12px;";
 
-          if (!newRole) return;
+  const panel = document.createElement("div");
+  panel.style.cssText =
+    "background:#21152f;color:white;padding:16px;width:210px;" +
+    "max-width:90%;border:1px solid #8055a5;border-radius:12px;" +
+    "box-shadow:0 0 18px #000;";
 
-          const allowedRoles = [
-            "owner", "moderator", "member", "guest", "banned"
-          ];
+  const heading = document.createElement("div");
+  heading.textContent = "RANGO";
+  heading.style.cssText =
+    "font-weight:bold;text-align:center;margin-bottom:12px;";
 
-          const selectedRole = newRole.trim().toLowerCase();
+  panel.appendChild(heading);
 
-          if (!allowedRoles.includes(selectedRole)) {
-            alert("Ese rango no es válido.");
-            return;
-          }
+  const options = [
+    ["owner", "OWNER"],
+    ["moderator", "MODERATOR"],
+    ["member", "MEMBER"],
+    ["guest", "GUEST"],
+    ["banned", "BANNED"]
+  ];
 
-          const { error } = await client.rpc("jade_change_user_role", {
-            p_target_user_id: profile.id,
-            p_new_role: selectedRole
-          });
+  let selectedRole = role;
 
-          if (error) {
-            console.error(error);
-            alert("No se pudo cambiar el rango: " + error.message);
-            return;
-          }
+  options.forEach(([value, label]) => {
+    const line = document.createElement("label");
+    line.style.cssText =
+      "display:flex;align-items:center;gap:9px;" +
+      "padding:5px 2px;font-size:13px;cursor:pointer;";
 
-          alert("Rango actualizado correctamente.");
-          await loadPrivateUsers();
-          await loadMessages();
-        });
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "jade-new-role";
+    radio.value = value;
+    radio.checked = role === value;
+
+    radio.addEventListener("change", () => {
+      selectedRole = value;
+    });
+
+    line.append(radio, document.createTextNode(label));
+    panel.appendChild(line);
+  });
+
+  const buttons = document.createElement("div");
+  buttons.style.cssText =
+    "display:flex;gap:8px;margin-top:14px;";
+
+  const accept = document.createElement("button");
+  accept.textContent = "ACEPTAR";
+  accept.style.cssText =
+    "flex:1;background:#652b91;color:white;border:0;" +
+    "border-radius:6px;padding:8px;cursor:pointer;";
+
+  const cancel = document.createElement("button");
+  cancel.textContent = "CANCELAR";
+  cancel.style.cssText =
+    "flex:1;background:#51465d;color:white;border:0;" +
+    "border-radius:6px;padding:8px;cursor:pointer;";
+
+  cancel.addEventListener("click", () => modal.remove());
+
+  accept.addEventListener("click", async () => {
+    accept.disabled = true;
+
+    const { error } = await client.rpc("jade_change_user_role", {
+      p_target_user_id: profile.id,
+      p_new_role: selectedRole
+    });
+
+    if (error) {
+      console.error(error);
+      modal.remove();
+      alert("No se pudo cambiar el rango: " + error.message);
+      return;
+    }
+
+    modal.remove();
+    await loadPrivateUsers();
+    await loadMessages();
+  });
+
+  buttons.append(accept, cancel);
+  panel.appendChild(buttons);
+  modal.appendChild(panel);
+  document.body.appendChild(modal);
+});
 
         person.appendChild(manageButton);
       }
