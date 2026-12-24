@@ -1837,7 +1837,7 @@ if (usersBox) usersBox.replaceChildren();
     nickname.style.cssText =
       "color:white;font-size:13px;overflow:hidden;text-overflow:ellipsis;";
     const role = roleMap[profile.id] || "guest";
-
+const myRole = roleMap[currentUser.id] || "guest";
     const roleNames = {
       main_owner: "MAIN OWNER",
       owner: "OWNER",
@@ -1874,7 +1874,12 @@ if (usersBox) usersBox.replaceChildren();
       role === "member" ||
       role === "moderator"
     ) {
-      if (currentUser.id === "51cc30aa-4ca0-4e26-bf70-1037ec547512") {
+      if (
+  myRole === "main_owner" ||
+  (myRole === "owner" &&
+    ["moderator", "member", "guest"].includes(role)) ||
+  (myRole === "moderator" && role === "guest")
+) {
         const manageButton = document.createElement("button");
         manageButton.type = "button";
         manageButton.textContent = "⚙️";
