@@ -2033,11 +2033,10 @@ async function loadPrivateMessages(userId = selectedPrivateUser) {
 
   privateMessagesBox.replaceChildren();
 
-  if (!data || data.length === 0) {
-    privateMessagesBox.textContent =
-      "Todavía no hay mensajes. ¡Saluda! 💜";
-    return;
-  }
+ if (!data || data.length === 0) {
+  privateMessagesBox.replaceChildren();
+  return;
+}
 
   // CARGAR REACCIONES DE LOS MENSAJES PRIVADOS
   const messageIds = data.map(msg => msg.id);
