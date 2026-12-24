@@ -2297,7 +2297,7 @@ presenceChannel = client
     onlineUserIds = newOnlineUserIds;
     await loadPrivateUsers();
   })
-  })
+  
   .subscribe(async (status) => {
     if (status === "SUBSCRIBED") {
       await presenceChannel.track({
