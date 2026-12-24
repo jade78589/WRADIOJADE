@@ -367,7 +367,11 @@
           placeholder="Tu apodo"
           autocomplete="nickname"
           style="display:block;width:100%;padding:12px;margin:8px 0 15px;">
-
+<button class="btn btn-primary" type="button" id="jade-visitor"
+        style="width:100%;margin-bottom:18px;">
+  ENTRAR COMO VISITANTE 💜
+</button>
+        <div style="display:none;">
         <label for="jade-email">Correo electrónico</label>
         <input id="jade-email" type="email"
           placeholder="Tu correo electrónico"
@@ -392,7 +396,7 @@
 <button class="btn btn-outline" type="button" id="jade-recover">
   Olvidé mi contraseña
 </button>
-
+</div>
 
 
 
@@ -2226,7 +2230,49 @@ privateMessageChannel = client
   }
 
   
+  document.getElementById("jade-visitor").addEventListener("click", async () => {
+    const nickname = nicknameInput.value.trim();
 
+    if (nickname.length < 2 || nickname.length > 24) {
+      status("Tu apodo debe tener entre 2 y 24 caracteres.");
+      return;
+    }
+
+    const visitorButton = document.getElementById("jade-visitor");
+    visitorButton.disabled = true;
+    status("Entrando como visitante…");
+
+    try {
+      const { data, error } = await client.auth.signInAnonymously();
+
+      if (error || !data.user) {
+        status("No se pudo entrar como visitante: " + (error?.message || "Intenta nuevamente."));
+        return;
+      }
+
+      const { error: profileError } = await client
+        .from("chat_profiles")
+        .insert({
+          id: data.user.id,
+          nickname,
+          avatar_url: null
+        });
+
+      if (profileError) {
+        await client.auth.signOut();
+        status("No se pudo guardar tu apodo: " + profileError.message);
+        return;
+      }
+
+      status("¡Bienvenido! Entrando al chat…");
+      await showChat(data.user);
+
+    } catch (error) {
+      status("Ocurrió un error al entrar: " + error.message);
+    } finally {
+      visitorButton.disabled = false;
+    }
+  });
   document.getElementById("jade-register").addEventListener("click", async () => {
     const nickname = nicknameInput.value.trim();
     const email = emailInput.value.trim();
