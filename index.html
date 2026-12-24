@@ -1868,7 +1868,61 @@ if (usersBox) usersBox.replaceChildren();
 
     person.appendChild(pawn);
     person.appendChild(nickname);
+    if (
+      currentUser.id === "51cc30aa-4ca0-4e26-bf70-1037ec547512" ||
+      role === "guest" ||
+      role === "member" ||
+      role === "moderator"
+    ) {
+      if (currentUser.id === "51cc30aa-4ca0-4e26-bf70-1037ec547512") {
+        const manageButton = document.createElement("button");
+        manageButton.type = "button";
+        manageButton.textContent = "⚙️";
+        manageButton.title = "Administrar rango";
+        manageButton.style.cssText =
+          "background:#38234d;color:white;border:1px solid #8055a5;" +
+          "border-radius:6px;padding:4px 7px;cursor:pointer;";
 
+        manageButton.addEventListener("click", async (event) => {
+          event.stopPropagation();
+
+          const newRole = prompt(
+            "Escribe el nuevo rango para " + profile.nickname +
+            ":\nowner\nmoderator\nmember\nguest\nbanned"
+          );
+
+          if (!newRole) return;
+
+          const allowedRoles = [
+            "owner", "moderator", "member", "guest", "banned"
+          ];
+
+          const selectedRole = newRole.trim().toLowerCase();
+
+          if (!allowedRoles.includes(selectedRole)) {
+            alert("Ese rango no es válido.");
+            return;
+          }
+
+          const { error } = await client.rpc("jade_change_user_role", {
+            p_target_user_id: profile.id,
+            p_new_role: selectedRole
+          });
+
+          if (error) {
+            console.error(error);
+            alert("No se pudo cambiar el rango: " + error.message);
+            return;
+          }
+
+          alert("Rango actualizado correctamente.");
+          await loadPrivateUsers();
+          await loadMessages();
+        });
+
+        person.appendChild(manageButton);
+      }
+    }
        card.style.cursor = "pointer";
     card.setAttribute("role", "button");
     card.tabIndex = 0;
