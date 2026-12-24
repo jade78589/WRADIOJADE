@@ -892,6 +892,8 @@ if (!window.supabase) {
   let privateMessageChannel = null;
   let presenceChannel = null;
 let onlineUserIds = new Set();
+let displayedOnlineUserIds = new Set();
+let offlineRemovalTimers = new Map();
 let chatStartedAt = null;
   // ELEMENTOS DE MENSAJES PRIVADOS
   const privateUserSelect = document.getElementById("jade-private-user");
@@ -1797,7 +1799,7 @@ if (usersBox) usersBox.replaceChildren();
       option.textContent = profile.nickname;
       privateUserSelect.appendChild(option);
     }
-
+    if (!displayedOnlineUserIds.has(profile.id)) return;
     if (!usersBox) return;
 
     const card = document.createElement("div");
@@ -2017,6 +2019,7 @@ async function loadPrivateMessages(userId = selectedPrivateUser) {
     .or(
       `and(sender_id.eq.${currentUser.id},recipient_id.eq.${userId}),and(sender_id.eq.${userId},recipient_id.eq.${currentUser.id})`
     )
+    .gte("created_at", chatStartedAt)
     .order("created_at", { ascending: true });
 
   if (selectedPrivateUser !== userId) return;
@@ -2261,14 +2264,39 @@ presenceChannel = client
       }
     }
   })
-  .on("presence", { event: "sync" }, async () => {
+ .on("presence", { event: "sync" }, async () => {
     const state = presenceChannel.presenceState();
 
-    onlineUserIds = new Set(
+    const newOnlineUserIds = new Set(
       Object.values(state).flat().map(user => user.user_id)
     );
 
+    newOnlineUserIds.forEach(userId => {
+      const timer = offlineRemovalTimers.get(userId);
+
+      if (timer) {
+        clearTimeout(timer);
+        offlineRemovalTimers.delete(userId);
+      }
+
+      displayedOnlineUserIds.add(userId);
+    });
+
+    displayedOnlineUserIds.forEach(userId => {
+      if (!newOnlineUserIds.has(userId) && !offlineRemovalTimers.has(userId)) {
+        const timer = setTimeout(async () => {
+          displayedOnlineUserIds.delete(userId);
+          offlineRemovalTimers.delete(userId);
+          await loadPrivateUsers();
+        }, 3000);
+
+        offlineRemovalTimers.set(userId, timer);
+      }
+    });
+
+    onlineUserIds = newOnlineUserIds;
     await loadPrivateUsers();
+  })
   })
   .subscribe(async (status) => {
     if (status === "SUBSCRIBED") {
