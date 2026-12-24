@@ -1021,6 +1021,20 @@ async function loadMessages() {
   (profiles || []).forEach(profile => {
     avatarMap[profile.id] = profile.avatar_url;
   });
+    const { data: messageRoles, error: messageRolesError } = await client
+    .from("chat_user_roles")
+    .select("user_id,role")
+    .in("user_id", userIds);
+
+  if (messageRolesError) {
+    console.error("Error al cargar rangos de mensajes:", messageRolesError);
+  }
+
+  const messageRoleMap = {};
+
+  (messageRoles || []).forEach(item => {
+    messageRoleMap[item.user_id] = item.role;
+  });
   const { data: reactions, error: reactionsError } = await client
     .from("chat_message_reactions")
     .select("message_id,user_id,emoji")
@@ -1056,10 +1070,43 @@ recentMessages.forEach(msg => {
     contentBox.style.cssText = "min-width:0;flex:1;";
 
     const heading = document.createElement("div");
-    heading.style.cssText =
-      "color:#c9a9f5;font-weight:bold;font-size:14px;";
+       heading.style.cssText =
+      "display:flex;align-items:center;gap:6px;color:#c9a9f5;font-weight:bold;font-size:14px;";
 
-    heading.textContent = msg.nickname;
+    const messageRole = messageRoleMap[msg.user_id] || "guest";
+
+    const messageRoleNames = {
+      main_owner: "MAIN OWNER",
+      owner: "OWNER",
+      moderator: "MODERATOR",
+      member: "MEMBER",
+      guest: "GUEST",
+      banned: "BANNED"
+    };
+
+    const messageRoleColors = {
+      main_owner: "#F28C28",
+      owner: "#8528C7",
+      moderator: "#FFFFFF",
+      member: "#2589E8",
+      guest: "#20A65A",
+      banned: "#F080B8"
+    };
+
+    const messagePawn = document.createElement("span");
+    messagePawn.textContent = "♟";
+    messagePawn.title = messageRoleNames[messageRole] || "GUEST";
+    messagePawn.style.cssText =
+      "font-size:18px;color:" +
+      (messageRoleColors[messageRole] || messageRoleColors.guest) + ";" +
+      (messageRole === "main_owner"
+        ? "text-shadow:0 0 5px #ffb347,0 0 10px #ff8c00;"
+        : "");
+
+    const messageNickname = document.createElement("span");
+    messageNickname.textContent = msg.nickname;
+
+    heading.append(messagePawn, messageNickname);
 
     const time = document.createElement("div");
     time.style.cssText =
