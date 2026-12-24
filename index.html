@@ -1673,7 +1673,19 @@ async function loadPrivateUsers() {
     console.error("Error al cargar usuarios privados:", error);
     return;
   }
+  const { data: rolesData, error: rolesError } = await client
+    .from("chat_user_roles")
+    .select("user_id,role");
 
+  if (rolesError) {
+    console.error("Error al cargar rangos:", rolesError);
+  }
+
+  const roleMap = {};
+
+  (rolesData || []).forEach(item => {
+    roleMap[item.user_id] = item.role;
+  });
   if (privateUserSelect) {
     privateUserSelect.innerHTML =
       '<option value="">Selecciona una persona...</option>';
@@ -1777,7 +1789,37 @@ if (usersBox) usersBox.replaceChildren();
     nickname.textContent = profile.nickname;
     nickname.style.cssText =
       "color:white;font-size:13px;overflow:hidden;text-overflow:ellipsis;";
+    const role = roleMap[profile.id] || "guest";
 
+    const roleNames = {
+      main_owner: "MAIN OWNER",
+      owner: "OWNER",
+      moderator: "MODERATOR",
+      member: "MEMBER",
+      guest: "GUEST",
+      banned: "BANNED"
+    };
+
+    const roleColors = {
+      main_owner: "#F28C28",
+      owner: "#8528C7",
+      moderator: "#FFFFFF",
+      member: "#2589E8",
+      guest: "#20A65A",
+      banned: "#F080B8"
+    };
+
+    const pawn = document.createElement("span");
+    pawn.textContent = "♟";
+    pawn.title = roleNames[role] || "GUEST";
+    pawn.style.cssText =
+      "font-size:19px;flex-shrink:0;color:" +
+      (roleColors[role] || roleColors.guest) + ";" +
+      (role === "main_owner"
+        ? "text-shadow:0 0 5px #ffb347,0 0 10px #ff8c00;"
+        : "");
+
+    person.appendChild(pawn);
     person.appendChild(nickname);
 
        card.style.cursor = "pointer";
