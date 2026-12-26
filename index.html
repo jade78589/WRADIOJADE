@@ -463,7 +463,8 @@
       
 
 <div style="margin-top:18px;
-            display:grid;
+            display:grid;            
+              position:relative;
             grid-template-columns:minmax(0,2fr) minmax(190px,1fr);
             gap:14px;
             align-items:start;
@@ -481,30 +482,7 @@
               min-height:220px;
               background:linear-gradient(145deg,#100d18,#1b1425);
               box-shadow:0 0 12px rgba(155,110,210,0.12);">
-<!-- FLECHA LATERAL PARA ABRIR Y CERRAR GIFS -->
-  <button id="jade-gif-side-toggle"
-          type="button"
-          aria-label="Abrir o cerrar galería de GIFs"
-          style="display:flex;
-                 position:absolute;
-                 right:0;
-                 top:245px;
-                 transform:translateY(-50%);
-                 z-index:100;
-                 width:26px;
-                 height:48px;
-                 align-items:center;
-                 justify-content:center;
-                 background:linear-gradient(145deg,#a64bea,#5b1b9e);
-                 color:white;
-                 border:1px solid #e5c5ff;
-                 border-right:0;
-                 border-radius:12px 0 0 12px;
-                 font-size:20px;
-                 cursor:pointer;
-                 box-shadow:0 0 12px #a64bea;">
-    ›
-  </button>
+
     <strong style="color:#c9a9f5;font-size:16px;">
       💬 Mensajes públicos
     </strong>
@@ -710,7 +688,30 @@
  
 
 </div>
-
+<!-- FLECHA LATERAL PARA ABRIR Y CERRAR GIFS -->
+  <button id="jade-gif-side-toggle"
+          type="button"
+          aria-label="Abrir o cerrar galería de GIFs"
+          style="display:flex;
+                 position:absolute;
+                 right:0;
+                 top:50%;
+                 transform:translateY(-50%);
+                 z-index:100;
+                 width:26px;
+                 height:48px;
+                 align-items:center;
+                 justify-content:center;
+                 background:linear-gradient(145deg,#a64bea,#5b1b9e);
+                 color:white;
+                 border:1px solid #e5c5ff;
+                 border-right:0;
+                 border-radius:12px 0 0 12px;
+                 font-size:20px;
+                 cursor:pointer;
+                 box-shadow:0 0 12px #a64bea;">
+    ›
+  </button>
 </div>
 
 
