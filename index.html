@@ -2942,10 +2942,13 @@ messageForm.querySelector('button[type="submit"]').disabled = false;
       return;
     }
 
-   messageInput.value = ""; 
+    messageInput.value = "";
+
    if (selectedPrivateUser) {
-  await loadPrivateMessages(selectedPrivateUser);
-} 
+     await loadPrivateMessages(selectedPrivateUser);
+   }
+
+   messageInput.focus();
   });
 
   client.auth.getSession().then(({ data, error }) => {
