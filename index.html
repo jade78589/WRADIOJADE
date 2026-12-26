@@ -436,6 +436,30 @@
             align-items:stretch;
             width:100%;">
       <div id="jade-chat-panel" hidden style="position:relative;">
+        <!-- FLECHA LATERAL PARA ABRIR Y CERRAR GIFS -->
+  <button id="jade-gif-side-toggle"
+          type="button"
+          aria-label="Abrir o cerrar galería de GIFs"
+          style="display:flex;
+                 position:absolute;
+                 right:-13px;
+                 top:50%;
+                 transform:translateY(-50%);
+                 z-index:100;
+                 width:26px;
+                 height:48px;
+                 align-items:center;
+                 justify-content:center;
+                 background:linear-gradient(145deg,#a64bea,#5b1b9e);
+                 color:white;
+                 border:1px solid #e5c5ff;
+                 border-right:0;
+                 border-radius:12px 0 0 12px;
+                 font-size:20px;
+                 cursor:pointer;
+                 box-shadow:0 0 12px #a64bea;">
+    ›
+  </button>
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <strong id="jade-welcome" style="color:var(--gold);"></strong>
           <button class="btn btn-outline" type="button" id="jade-logout">
@@ -688,30 +712,7 @@
  
 
 </div>
-<!-- FLECHA LATERAL PARA ABRIR Y CERRAR GIFS -->
-  <button id="jade-gif-side-toggle"
-          type="button"
-          aria-label="Abrir o cerrar galería de GIFs"
-          style="display:flex;
-                 position:absolute;
-                 right:0;
-                 top:50%;
-                 transform:translateY(-50%);
-                 z-index:100;
-                 width:26px;
-                 height:48px;
-                 align-items:center;
-                 justify-content:center;
-                 background:linear-gradient(145deg,#a64bea,#5b1b9e);
-                 color:white;
-                 border:1px solid #e5c5ff;
-                 border-right:0;
-                 border-radius:12px 0 0 12px;
-                 font-size:20px;
-                 cursor:pointer;
-                 box-shadow:0 0 12px #a64bea;">
-    ›
-  </button>
+
 </div>
 
 
