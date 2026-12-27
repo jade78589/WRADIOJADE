@@ -548,8 +548,39 @@
                 background:#594276;
                 border:1px solid #30243e;">
       Conectaremos aquí los mensajes reales.
+     </div>
+
+    <!-- BIENVENIDA PERSONAL DE BICHOTA.BOT -->
+    <div id="jade-welcome-lock"
+         style="margin-top:8px;
+                display:flex;
+                justify-content:flex-end;
+                align-items:center;">
+      <button id="jade-welcome-lock-button"
+              type="button"
+              aria-label="Abrir bienvenida personal"
+              style="background:#291638;
+                     border:1px solid #b58be8;
+                     border-radius:10px;
+                     padding:7px 12px;
+                     color:white;
+                     font-size:20px;
+                     cursor:pointer;">
+        🔓
+      </button>
     </div>
- <!-- MENSAJES PRIVADOS WRADIO JADE -->
+
+    <div id="jade-welcome-lock-message"
+         hidden
+         style="margin-top:8px;
+                padding:12px;
+                background:#291638;
+                border:1px solid #b58be8;
+                border-radius:9px;
+                color:white;">
+    </div>
+
+    <!-- MENSAJES PRIVADOS WRADIO JADE -->
   
 <div id="jade-private-panel" hidden
      style="width:100%;
@@ -941,7 +972,9 @@ let chatStartedAt = null;
   const privateMessagesBox = messagesBox;
   const privateMessageForm = document.getElementById("jade-private-form");
   const privateMessageInput = document.getElementById("jade-private-input");
-
+const welcomeLockButton = document.getElementById("jade-welcome-lock-button");
+const welcomeLockMessage = document.getElementById("jade-welcome-lock-message");
+const welcomeBotId = "23661940-38fd-43a8-a2e9-fe981f4bb42e";
   let selectedPrivateUser = null;
   function status(text) {
     if (authStatus) authStatus.textContent = text;
@@ -2219,7 +2252,44 @@ data.reverse();
 
   privateMessagesBox.scrollTop = privateMessagesBox.scrollHeight;
 }
+// BIENVENIDA PERSONAL EN EL CANDADO
+if (welcomeLockButton) {
+  welcomeLockButton.addEventListener("click", async () => {
+    if (!currentUser) return;
 
+    if (!welcomeLockMessage.hidden) {
+      welcomeLockMessage.hidden = true;
+      return;
+    }
+
+    welcomeLockMessage.hidden = false;
+    welcomeLockMessage.textContent = "Cargando tu bienvenida... 💜";
+
+    const { data, error } = await client
+      .from("chat_private_messages")
+      .select("content,created_at")
+      .eq("sender_id", welcomeBotId)
+      .eq("recipient_id", currentUser.id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Error al cargar bienvenida:", error);
+      welcomeLockMessage.textContent =
+        "No se pudo cargar tu bienvenida.";
+      return;
+    }
+
+    if (!data) {
+      welcomeLockMessage.textContent =
+        "Todavía no tienes una bienvenida. 💜";
+      return;
+    }
+
+    welcomeLockMessage.textContent = data.content;
+  });
+}
 
 // ENVIAR MENSAJES PRIVADOS
 if (privateMessageForm) {
