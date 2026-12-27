@@ -693,57 +693,17 @@
             border-radius:12px;
             box-shadow:0 0 12px rgba(155,110,210,0.12);">
 
-  <div style="display:flex;
-              flex-direction:row;
-              gap:5px;
-              height:450px;">
-
-    <div id="jade-online-users"
-         style="display:flex;
-                flex:1;
-                min-width:0;
-                flex-direction:column;
-                gap:9px;
-                height:450px;
-                overflow-y:scroll;
-                overflow-x:hidden;
-                box-sizing:border-box;">
-    </div>
-
-    <div style="width:24px;
-                flex-shrink:0;
-                display:flex;
-                flex-direction:column;
-                justify-content:space-between;">
-
-      <button type="button"
-              onclick="document.getElementById('jade-online-users').scrollBy({top:-180,behavior:'smooth'})"
-              style="width:24px;
-                     height:24px;
-                     padding:0;
-                     background:#38234d;
-                     color:#d5baff;
-                     border:1px solid #8055a5;
-                     border-radius:6px;
-                     cursor:pointer;">
-        ▲
-      </button>
-
-      <button type="button"
-              onclick="document.getElementById('jade-online-users').scrollBy({top:180,behavior:'smooth'})"
-              style="width:24px;
-                     height:24px;
-                     padding:0;
-                     background:#38234d;
-                     color:#d5baff;
-                     border:1px solid #8055a5;
-                     border-radius:6px;
-                     cursor:pointer;">
-        ▼
-      </button>
-
-    </div>
+  <div id="jade-online-users"
+       style="display:flex;
+              flex-direction:column;
+              gap:9px;
+              height:450px;
+              overflow-y:scroll;
+              overflow-x:hidden;
+              padding:8px;
+              box-sizing:border-box;">
   </div>
+
 </div>
 
 <strong style="display:block;
