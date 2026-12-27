@@ -1756,10 +1756,10 @@ async function loadPrivateUsers() {
 
   const usersBox = document.getElementById("jade-online-users");
 
-  const { data, error } = await client
+    const { data, error } = await client
     .from("chat_profiles")
     .select("id,nickname,avatar_url")
-    
+    .neq("id", "23661940-38fd-43a8-a2e9-fe981f4bb42e")
     .order("nickname", { ascending: true });
 
   if (error) {
