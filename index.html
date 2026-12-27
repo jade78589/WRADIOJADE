@@ -2290,15 +2290,18 @@ if (privateMessageForm) {
     }
 
     currentProfile = data;
-    // BIENVENIDA AUTOMATICA DE BICHOTA.BOT
-const { error: welcomeError } = await client.functions.invoke(
-  "jade-bot",
-  {
-    body: {
-      event: "welcome"
+   // BIENVENIDA AUTOMATICA DE BICHOTA.BOT
+const { data: welcomeData, error: welcomeError } =
+  await client.functions.invoke(
+    "jade-bot",
+    {
+      body: {
+        event: "welcome"
+      }
     }
-  }
-);
+  );
+
+console.log("RESPUESTA DE BICHOTA.BOT:", welcomeData);
 
 if (welcomeError) {
   console.error("Error en bienvenida de BICHOTA.BOT:", welcomeError);
