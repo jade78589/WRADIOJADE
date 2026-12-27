@@ -683,7 +683,16 @@
             height:520px;">
 
 <!-- PANEL DE USUARIOS CONECTADOS -->
-<div style="display:flex;flex-direction:column;gap:4px;height:450px;">
+<div id="jade-online-users"
+     style="display:flex;
+            flex-direction:column;
+            gap:9px;
+            height:450px;
+            min-height:450px;
+            overflow-y:scroll;
+            overflow-x:hidden;
+            box-sizing:border-box;">
+</div>
 
   <button type="button"
           onclick="document.getElementById('jade-online-users').scrollBy({top:-180,behavior:'smooth'})"
