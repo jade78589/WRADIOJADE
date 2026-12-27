@@ -2964,7 +2964,22 @@ messageForm.querySelector('button[type="submit"]').disabled = false;
       console.error(error);
       return;
     }
+// RESPUESTA AUTOMATICA DE BICHOTA.BOT
+if (!selectedPrivateUser) {
+  const { error: botError } = await client.functions.invoke(
+    "jade-bot",
+    {
+      body: {
+        event: "command",
+        message: content
+      }
+    }
+  );
 
+  if (botError) {
+    console.error("Error de BICHOTA.BOT:", botError);
+  }
+}
     messageInput.value = "";
 
    if (selectedPrivateUser) {
