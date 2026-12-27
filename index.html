@@ -1086,7 +1086,7 @@ async function loadMessages() {
   if (reactionsError) {
     console.error("Error al cargar reacciones:", reactionsError);
   }
-
+messagesBox.replaceChildren();
   const reactionList = reactions || [];
 
 recentMessages.forEach(msg => {
