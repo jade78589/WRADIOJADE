@@ -1987,14 +1987,12 @@ const myRole = roleMap[currentUser.id] || "guest";
 
     person.appendChild(pawn);
     person.appendChild(nickname);
-   if (
-      profile.id !== "23661940-38fd-43a8-a2e9-fe981f4bb42e" &&
-      (
+     if (
       currentUser.id === "51cc30aa-4ca0-4e26-bf70-1037ec547512" ||
-      role === "guest" ||
-      role === "member" ||
-      role === "moderator"
-          )
+      (
+        profile.id !== "23661940-38fd-43a8-a2e9-fe981f4bb42e" &&
+        (role === "guest" || role === "member" || role === "moderator")
+      )
     ) {
       if (
   myRole === "main_owner" ||
