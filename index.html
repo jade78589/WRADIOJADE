@@ -1159,7 +1159,7 @@ recentMessages.forEach(msg => {
        heading.style.cssText =
       "display:flex;align-items:center;gap:6px;color:#c9a9f5;font-weight:bold;font-size:14px;";
 
-    const messageRole = messageRoleMap[msg.user_id] || "guest";
+    const messageRole = String(messageRoleMap[msg.user_id] || "guest").toLowerCase();
 
      const messageRoleNames = {
       main_owner: "MAIN OWNER",
