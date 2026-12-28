@@ -1184,12 +1184,21 @@ recentMessages.forEach(msg => {
     const messagePawn = document.createElement("span");
     messagePawn.textContent = "♟";
     messagePawn.title = messageRoleNames[messageRole] || "GUEST";
-    messagePawn.style.cssText =
-      "font-size:18px;color:" +
-      (messageRoleColors[messageRole] || messageRoleColors.guest) + ";" +
-      (messageRole === "main_owner"
-        ? "text-shadow:0 0 5px #ffb347,0 0 10px #ff8c00;"
-        : "");
+   if (role === "bot") {
+  pawn.style.cssText =
+    "font-size:19px;flex-shrink:0;" +
+    "background:linear-gradient(to bottom,#FCD116 0%,#FCD116 50%,#003893 50%,#003893 75%,#CE1126 75%,#CE1126 100%);" +
+    "-webkit-background-clip:text;" +
+    "background-clip:text;color:transparent;" +
+    "filter:drop-shadow(0 0 3px #FCD116);";
+} else {
+  pawn.style.cssText =
+    "font-size:19px;flex-shrink:0;color:" +
+    (role === "guest" ? "#2589E8" : (roleColors[role] || roleColors.guest)) + ";" +
+    (role === "main_owner"
+      ? "text-shadow:0 0 5px #ffb347,0 0 10px #ff8c00;"
+      : "");
+}
 
     const messageNickname = document.createElement("span");
 messageNickname.textContent = msg.nickname;
