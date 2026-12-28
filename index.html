@@ -1205,7 +1205,22 @@ recentMessages.forEach(msg => {
     body.style.cssText =
       "margin-top:7px;color:#f1edf5;font-size:14px;line-height:1.5;white-space:pre-wrap;";
 
-    body.textContent = msg.content;
+   const urlRegex = /(https?:\/\/[^\s]+)/g;
+const parts = msg.content.split(urlRegex);
+
+parts.forEach(part => {
+  if (/^https?:\/\//.test(part)) {
+    const link = document.createElement("a");
+    link.href = part;
+    link.textContent = part;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.style.cssText = "color:#d5baff;text-decoration:underline;cursor:pointer;";
+    body.appendChild(link);
+  } else {
+    body.appendChild(document.createTextNode(part));
+  }
+});
 
     contentBox.append(heading, time, body);
  
