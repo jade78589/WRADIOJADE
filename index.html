@@ -2007,22 +2007,24 @@ if (role === "bot") {
     "filter:drop-shadow(0 0 3px #FFD700);" +
     "line-height:1;";
 
-  const crownBox = document.createElement("span");
-  crownBox.style.cssText =
-    "position:relative;display:inline-flex;align-items:center;" +
-    "justify-content:center;width:20px;height:24px;";
+  const pawnBox = document.createElement("span");
+pawnBox.style.cssText =
+  "position:relative;display:inline-flex;" +
+  "align-items:center;justify-content:center;";
 
-  crownBox.appendChild(crown);
-  person.appendChild(crownBox);
-}
+if (role === "bot") {
+  const crown = document.createElement("span");
   crown.textContent = "👑";
   crown.title = "BICHOTA.BOT";
   crown.style.cssText =
-    "font-size:15px;flex-shrink:0;" +
+    "position:absolute;top:-12px;left:50%;" +
+    "transform:translateX(-50%);" +
+    "font-size:13px;line-height:1;" +
     "filter:drop-shadow(0 0 3px #FFD700);";
-  person.appendChild(crown);
+  pawnBox.appendChild(crown);
 }
-  const pawn = document.createElement("span");
+
+const pawn = document.createElement("span");
 pawn.textContent = "♟";
 pawn.title = roleNames[role] || "GUEST";
 
@@ -2031,8 +2033,7 @@ if (role === "bot") {
     "font-size:19px;flex-shrink:0;" +
     "background:linear-gradient(to bottom,#FCD116 0%,#FCD116 50%,#003893 50%,#003893 75%,#CE1126 75%,#CE1126 100%);" +
     "-webkit-background-clip:text;" +
-    "background-clip:text;" +
-    "color:transparent;" +
+    "background-clip:text;color:transparent;" +
     "filter:drop-shadow(0 0 3px #FCD116);";
 } else {
   pawn.style.cssText =
@@ -2043,7 +2044,8 @@ if (role === "bot") {
       : "");
 }
 
-person.appendChild(pawn);
+pawnBox.appendChild(pawn);
+person.appendChild(pawnBox);
     person.appendChild(nickname);
      if (
       currentUser.id === "51cc30aa-4ca0-4e26-bf70-1037ec547512" ||
