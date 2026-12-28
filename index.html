@@ -1971,6 +1971,9 @@ const sortedProfiles = [...data].sort((a, b) => {
     nickname.style.cssText =
       "color:white;font-size:13px;overflow:hidden;text-overflow:ellipsis;";
     const role = roleMap[profile.id] || "guest";
+    if (profile.id === "23661940-38fd-43a8-a2e9-fe981f4bb42e") {
+  console.log("RANGO REAL DE BICHOTA:", role);
+}
 const myRole = roleMap[currentUser.id] || "guest";
       const roleNames = {
       main_owner: "MAIN OWNER",
@@ -1992,17 +1995,28 @@ const myRole = roleMap[currentUser.id] || "guest";
       banned: "#F080B8"
     };
 
-    const pawn = document.createElement("span");
-    pawn.textContent = "♟";
-    pawn.title = roleNames[role] || "GUEST";
-    pawn.style.cssText =
-      "font-size:19px;flex-shrink:0;color:" +
-      (roleColors[role] || roleColors.guest) + ";" +
-      (role === "main_owner"
-        ? "text-shadow:0 0 5px #ffb347,0 0 10px #ff8c00;"
-        : "");
+  const pawn = document.createElement("span");
+pawn.textContent = "♟";
+pawn.title = roleNames[role] || "GUEST";
 
-    person.appendChild(pawn);
+if (role === "bot") {
+  pawn.style.cssText =
+    "font-size:19px;flex-shrink:0;" +
+    "background:linear-gradient(to bottom,#FCD116 0%,#FCD116 50%,#003893 50%,#003893 75%,#CE1126 75%,#CE1126 100%);" +
+    "-webkit-background-clip:text;" +
+    "background-clip:text;" +
+    "color:transparent;" +
+    "filter:drop-shadow(0 0 3px #FCD116);";
+} else {
+  pawn.style.cssText =
+    "font-size:19px;flex-shrink:0;color:" +
+    (role === "guest" ? "#2589E8" : (roleColors[role] || roleColors.guest)) + ";" +
+    (role === "main_owner"
+      ? "text-shadow:0 0 5px #ffb347,0 0 10px #ff8c00;"
+      : "");
+}
+
+person.appendChild(pawn);
     person.appendChild(nickname);
      if (
       currentUser.id === "51cc30aa-4ca0-4e26-bf70-1037ec547512" ||
