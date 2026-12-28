@@ -463,13 +463,24 @@
 
       <div id="jade-chat-panel" hidden style="position:relative;">
         
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <strong id="jade-welcome" style="color:var(--gold);"></strong>
-          <button class="btn btn-outline" type="button" id="jade-logout">
-            Cerrar sesión
-          </button>
-          
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <strong id="jade-welcome" style="color:var(--gold);"></strong>
+
+    <button
+      id="jade-welcome-lock"
+      type="button"
+      hidden
+      title="Configurar bienvenida de BICHOTA"
+      style="background:#542080;color:white;border:1px solid #c58aff;border-radius:9px;padding:5px 10px;cursor:pointer;font-size:17px;">
+      🔒
+    </button>
+  </div>
+
+  <button class="btn btn-outline" type="button" id="jade-logout">
+    Cerrar sesión
+  </button>
+</div>
 
         <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
           <img id="jade-avatar-preview"
@@ -2291,6 +2302,13 @@ if (privateMessageForm) {
 
   async function showChat(user) {
     currentUser = user;
+    // CANDADO DE CONFIGURACION EXCLUSIVO DE MAIN OWNER
+const welcomeLockButton = document.getElementById("jade-welcome-lock");
+
+if (welcomeLockButton) {
+  welcomeLockButton.hidden =
+    currentUser.id !== "51cc30aa-4ca0-4e26-bf70-1037ec547512";
+}
     chatStartedAt = new Date().toISOString();
    if (recoveryPanel) {
   recoveryPanel.hidden = true;
@@ -2315,22 +2333,7 @@ if (privateMessageForm) {
     }
 
     currentProfile = data;
-   // BIENVENIDA AUTOMATICA DE BICHOTA.BOT
-const { data: welcomeData, error: welcomeError } =
-  await client.functions.invoke(
-    "jade-bot",
-    {
-      body: {
-        event: "welcome"
-      }
-    }
-  );
-
-console.log("RESPUESTA DE BICHOTA.BOT:", welcomeData);
-
-if (welcomeError) {
-  console.error("Error en bienvenida de BICHOTA.BOT:", welcomeError);
-}
+  
     // PRESENCIA DE USUARIOS CONECTADOS
 if (presenceChannel) {
   await client.removeChannel(presenceChannel);
