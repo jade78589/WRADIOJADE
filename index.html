@@ -1041,9 +1041,10 @@ let chatStartedAt = null;
 async function loadMessages() {
   if (!currentUser || !messagesBox || !chatStartedAt) return;
 
-    const { data, error } = await client
+     const { data, error } = await client
     .from("chat_messages")
     .select("id,user_id,nickname,content,gif_url,created_at")
+    .gte("created_at", chatStartedAt)
     .order("created_at", { ascending: false })
     .limit(6);
 
