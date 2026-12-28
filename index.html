@@ -547,7 +547,16 @@
     <strong style="color:#c9a9f5;font-size:16px;">
       💬 Mensajes públicos
     </strong>
-
+<div id="jade-private-welcome"
+     hidden
+     style="margin-top:10px;
+            padding:9px 12px;
+            border-radius:8px;
+            background:#21162f;
+            border:1px solid #594276;
+            color:#e5d5fa;
+            font-size:13px;">
+</div>
     <div id="jade-messages"
          aria-live="polite"
          style="margin-top:15px;
@@ -933,6 +942,8 @@ if (!window.supabase) {
   const chatPanel = document.getElementById("jade-chat-panel");
   const welcome = document.getElementById("jade-welcome");
   const messagesBox = document.getElementById("jade-messages");
+  const privateWelcome = document.getElementById("jade-private-welcome");
+let privateWelcomeTimer = null;
   const messageInput = document.getElementById("jade-message-input");
   const messageForm = document.getElementById("jade-message-form");
 
@@ -991,7 +1002,25 @@ let chatStartedAt = null;
     el.textContent = text;
     return el;
   }
+function showPrivateWelcome(nickname) {
+  if (!privateWelcome) return;
 
+  if (privateWelcomeTimer) {
+    clearTimeout(privateWelcomeTimer);
+    privateWelcomeTimer = null;
+  }
+
+  privateWelcome.textContent =
+    "🔒 ¡Bienvenid@ a WRADIO JADE, " + nickname + "! Nos alegra tenerte aquí.";
+
+  privateWelcome.hidden = false;
+
+  privateWelcomeTimer = setTimeout(() => {
+    privateWelcome.hidden = true;
+    privateWelcome.textContent = "";
+    privateWelcomeTimer = null;
+  }, 8000);
+}
 
  client.auth.onAuthStateChange((event, session) => {
     console.log("EVENTO SUPABASE:", event);
@@ -2404,6 +2433,7 @@ if (privateWindow) {
 
 renderPrivateTabs();
    welcome.textContent = "💜 Bienvenid@, " + data.nickname;
+    showPrivateWelcome(data.nickname);
 welcome.style.color = "#c9c5d2";
 welcome.style.fontSize = "13px";
 welcome.style.fontWeight = "normal";
