@@ -1198,7 +1198,10 @@ recentMessages.forEach(msg => {
       messageNickname.style.textShadow = "0 0 5px #FFD700, 0 0 10px #D4AF37";
     }
     heading.append(messagePawn, messageNickname);
-
+if (msg.user_id === "23661940-38fd-43a8-a2e9-fe981f4bb42e") {
+  messageNickname.style.color = "#FFD700";
+  messageNickname.style.textShadow = "0 0 5px #FFD700, 0 0 10px #D4AF37";
+}
     const time = document.createElement("div");
     time.style.cssText =
       "color:#92869f;font-size:10px;margin-top:2px;";
