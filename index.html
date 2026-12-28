@@ -1999,6 +1999,25 @@ if (role === "bot") {
   crown.textContent = "👑";
   crown.title = "BICHOTA.BOT";
   crown.style.cssText =
+    "position:absolute;" +
+    "font-size:13px;" +
+    "top:-11px;" +
+    "left:50%;" +
+    "transform:translateX(-50%);" +
+    "filter:drop-shadow(0 0 3px #FFD700);" +
+    "line-height:1;";
+
+  const crownBox = document.createElement("span");
+  crownBox.style.cssText =
+    "position:relative;display:inline-flex;align-items:center;" +
+    "justify-content:center;width:20px;height:24px;";
+
+  crownBox.appendChild(crown);
+  person.appendChild(crownBox);
+}
+  crown.textContent = "👑";
+  crown.title = "BICHOTA.BOT";
+  crown.style.cssText =
     "font-size:15px;flex-shrink:0;" +
     "filter:drop-shadow(0 0 3px #FFD700);";
   person.appendChild(crown);
