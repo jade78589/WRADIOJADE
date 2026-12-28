@@ -1192,13 +1192,7 @@ recentMessages.forEach(msg => {
     "background-clip:text;color:transparent;" +
     "filter:drop-shadow(0 0 3px #FCD116);";
 } else {
-  pawn.style.cssText =
-    "font-size:19px;flex-shrink:0;color:" +
-    (role === "guest" ? "#2589E8" : (roleColors[role] || roleColors.guest)) + ";" +
-    (role === "main_owner"
-      ? "text-shadow:0 0 5px #ffb347,0 0 10px #ff8c00;"
-      : "");
-}
+ 
 
     const messageNickname = document.createElement("span");
 messageNickname.textContent = msg.nickname;
@@ -2012,6 +2006,16 @@ pawnBox.style.cssText =
   "position:relative;display:inline-flex;" +
   "align-items:center;justify-content:center;";
 
+
+const pawnBox = document.createElement("span");
+pawnBox.style.cssText =
+  "position:relative;display:inline-flex;" +
+  "align-items:center;justify-content:center;";
+
+const pawn = document.createElement("span");
+pawn.textContent = "♟";
+pawn.title = roleNames[role] || "GUEST";
+
 if (role === "bot") {
   const crown = document.createElement("span");
   crown.textContent = "👑";
@@ -2022,20 +2026,24 @@ if (role === "bot") {
     "font-size:13px;line-height:1;" +
     "filter:drop-shadow(0 0 3px #FFD700);";
   pawnBox.appendChild(crown);
-}
 
-const pawn = document.createElement("span");
-pawn.textContent = "♟";
-pawn.title = roleNames[role] || "GUEST";
-
-if (role === "bot") {
   pawn.style.cssText =
     "font-size:19px;flex-shrink:0;" +
     "background:linear-gradient(to bottom,#FCD116 0%,#FCD116 50%,#003893 50%,#003893 75%,#CE1126 75%,#CE1126 100%);" +
-    "-webkit-background-clip:text;" +
-    "background-clip:text;color:transparent;" +
-    "filter:drop-shadow(0 0 3px #FCD116);";
+    "-webkit-background-clip:text;background-clip:text;" +
+    "color:transparent;filter:drop-shadow(0 0 3px #FCD116);";
 } else {
+  pawn.style.cssText =
+    "font-size:19px;flex-shrink:0;color:" +
+    (role === "guest" ? "#2589E8" : (roleColors[role] || roleColors.guest)) + ";" +
+    (role === "main_owner"
+      ? "text-shadow:0 0 5px #ffb347,0 0 10px #ff8c00;"
+      : "");
+}
+
+pawnBox.appendChild(pawn);
+person.appendChild(pawnBox);
+
   pawn.style.cssText =
     "font-size:19px;flex-shrink:0;color:" +
     (role === "guest" ? "#2589E8" : (roleColors[role] || roleColors.guest)) + ";" +
