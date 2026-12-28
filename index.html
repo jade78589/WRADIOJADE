@@ -1161,12 +1161,13 @@ recentMessages.forEach(msg => {
 
     const messageRole = messageRoleMap[msg.user_id] || "guest";
 
-    const messageRoleNames = {
+     const messageRoleNames = {
       main_owner: "MAIN OWNER",
       owner: "OWNER",
       moderator: "MODERATOR",
       member: "MEMBER",
       guest: "GUEST",
+      bot: "BOT",
       banned: "BANNED"
     };
 
@@ -1176,6 +1177,7 @@ recentMessages.forEach(msg => {
       moderator: "#FFFFFF",
       member: "#2589E8",
       guest: "#20A65A",
+      bot: "#FFD700",
       banned: "#F080B8"
     };
 
@@ -1191,7 +1193,10 @@ recentMessages.forEach(msg => {
 
     const messageNickname = document.createElement("span");
     messageNickname.textContent = msg.nickname;
-
+    if (messageRole === "bot") {
+      messageNickname.style.color = "#FFD700";
+      messageNickname.style.textShadow = "0 0 5px #FFD700, 0 0 10px #D4AF37";
+    }
     heading.append(messagePawn, messageNickname);
 
     const time = document.createElement("div");
@@ -1957,12 +1962,13 @@ const sortedProfiles = [...data].sort((a, b) => {
       "color:white;font-size:13px;overflow:hidden;text-overflow:ellipsis;";
     const role = roleMap[profile.id] || "guest";
 const myRole = roleMap[currentUser.id] || "guest";
-    const roleNames = {
+      const roleNames = {
       main_owner: "MAIN OWNER",
       owner: "OWNER",
       moderator: "MODERATOR",
       member: "MEMBER",
       guest: "GUEST",
+      bot: "BOT",
       banned: "BANNED"
     };
 
@@ -1972,6 +1978,7 @@ const myRole = roleMap[currentUser.id] || "guest";
       moderator: "#FFFFFF",
       member: "#2589E8",
       guest: "#20A65A",
+      bot: "#FFD700",
       banned: "#F080B8"
     };
 
@@ -2029,11 +2036,12 @@ const myRole = roleMap[currentUser.id] || "guest";
 
   panel.appendChild(heading);
 
-  const options = [
+   const options = [
     ["owner", "OWNER"],
     ["moderator", "MODERATOR"],
     ["member", "MEMBER"],
     ["guest", "GUEST"],
+    ["bot", "BOT"],
     ["banned", "BANNED"]
   ];
 
