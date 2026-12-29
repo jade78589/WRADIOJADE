@@ -1180,29 +1180,37 @@ recentMessages.forEach(msg => {
       bot: "#FFD700",
       banned: "#F080B8"
     };
+const messagePawn = document.createElement("span");
+messagePawn.textContent = "♟";
+messagePawn.title = messageRoleNames[messageRole] || "GUEST";
 
-    const messagePawn = document.createElement("span");
-    messagePawn.textContent = "♟";
-    messagePawn.title = messageRoleNames[messageRole] || "GUEST";
-   if (role === "bot") {
-  pawn.style.cssText =
+messagePawn.style.cssText =
+  "font-size:19px;flex-shrink:0;color:" +
+  (messageRoleColors[messageRole] || messageRoleColors.guest) + ";";
+
+if (messageRole === "main_owner") {
+  messagePawn.style.textShadow =
+    "0 0 5px #ffb347,0 0 10px #ff8c00";
+}
+
+if (messageRole === "bot") {
+  messagePawn.style.cssText =
     "font-size:19px;flex-shrink:0;" +
     "background:linear-gradient(to bottom,#FCD116 0%,#FCD116 50%,#003893 50%,#003893 75%,#CE1126 75%,#CE1126 100%);" +
-    "-webkit-background-clip:text;" +
-    "background-clip:text;color:transparent;" +
-    "filter:drop-shadow(0 0 3px #FCD116);";
-} else {
- 
+    "-webkit-background-clip:text;background-clip:text;" +
+    "color:transparent;filter:drop-shadow(0 0 3px #FCD116);";
+}
 
-    const messageNickname = document.createElement("span");
+const messageNickname = document.createElement("span");
 messageNickname.textContent = msg.nickname;
 
-if (msg.user_id === "23661940-38fd-43a8-a2e9-fe981f4bb42e" || messageRole === "bot") {
+if (messageRole === "bot") {
   messageNickname.style.setProperty("color", "#FFD700", "important");
   messageNickname.style.setProperty("text-shadow", "0 0 5px #FFD700, 0 0 10px #D4AF37", "important");
 }
 
 heading.append(messagePawn, messageNickname);
+
     const time = document.createElement("div");
     time.style.cssText =
       "color:#92869f;font-size:10px;margin-top:2px;";
