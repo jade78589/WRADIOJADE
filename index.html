@@ -976,6 +976,7 @@ if (!window.supabase) {
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const nicknameInput = document.getElementById("jade-nickname");
+  const nicknameColorPicker = document.getElementById("jade-nickname-color-picker");
   const emailInput = document.getElementById("jade-email");
   const passwordInput = document.getElementById("jade-password");
   const recoverButton = document.getElementById("jade-recover");
@@ -1016,6 +1017,25 @@ let chatStartedAt = null;
   const privateMessageInput = document.getElementById("jade-private-input");
 
   let selectedPrivateUser = null;
+  if (nicknameColorPicker) {
+  nicknameColorPicker.addEventListener("change", async () => {
+    if (!currentUser || !currentProfile) return;
+
+    const color = nicknameColorPicker.value;
+
+    const { error } = await client
+      .from("chat_profiles")
+      .update({ nickname_color: color })
+      .eq("id", currentUser.id);
+
+    if (error) {
+      console.error("Error al guardar el color del nick:", error);
+      return;
+    }
+
+    currentProfile.nickname_color = color;
+  });
+}
   function status(text) {
     if (authStatus) authStatus.textContent = text;
   }
@@ -1145,7 +1165,7 @@ async function loadMessages() {
 
   const { data: profiles, error: profileError } = await client
     .from("chat_profiles")
-    .select("id,avatar_url")
+    .select("id,avatar_url,nickname_color")
     .in("id", userIds);
 
   if (profileError) console.error(profileError);
@@ -1255,6 +1275,9 @@ messageNickname.textContent = msg.nickname;
 if (messageRole === "bot") {
   messageNickname.style.setProperty("color", "#FFD700", "important");
   messageNickname.style.setProperty("text-shadow", "0 0 5px #FFD700, 0 0 10px #D4AF37", "important");
+} else {
+  const messageProfile = profiles?.find(profile => profile.id === msg.user_id);
+  messageNickname.style.color = messageProfile?.nickname_color || "#19e6e6";
 }
 
 heading.append(messagePawn, messageNickname);
@@ -1878,7 +1901,7 @@ async function loadPrivateUsers() {
 
     const { data, error } = await client
     .from("chat_profiles")
-    .select("id,nickname,avatar_url")
+    .select("id,nickname,avatar_url,nickname_color")
     // BICHOTA.BOT se mostrará en la lista de usuarios
     .order("nickname", { ascending: true });
 
@@ -2016,10 +2039,10 @@ const sortedProfiles = [...data].sort((a, b) => {
       person.appendChild(avatar);
     }
 
-    const nickname = document.createElement("strong");
-    nickname.textContent = profile.nickname;
-    nickname.style.cssText =
-      "color:white;font-size:13px;overflow:hidden;text-overflow:ellipsis;";
+   const nickname = document.createElement("strong");
+nickname.textContent = profile.nickname;
+nickname.style.cssText =
+  `color:${profile.nickname_color || "#19e6e6"};font-size:13px;overflow:hidden;text-overflow:ellipsis;`;
     const role = roleMap[profile.id] || "guest";
     if (profile.id === "23661940-38fd-43a8-a2e9-fe981f4bb42e") {
   console.log("RANGO REAL DE BICHOTA:", role);
