@@ -217,5 +217,109 @@ footer {
   WRADIO JADE DE COLOMBIA · MÚSICA · AMISTAD · BUENA ENERGÍA
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://tanomhhqizkbyssehhar.supabase.co";
+const SUPABASE_KEY = "sb_publishable_O1d6CJ7XH25wKBIcay2LRQ_-G46CR8p";
+
+const jadeSupabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const botSettings = document.querySelector(".bot-settings");
+
+const saveButton = document.createElement("button");
+saveButton.textContent = "💜 GUARDAR CAMBIOS";
+saveButton.style.cssText = `
+  width:100%;
+  margin-top:20px;
+  padding:14px;
+  border:0;
+  border-radius:9px;
+  background:#914bd1;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+`;
+
+const saveStatus = document.createElement("p");
+saveStatus.style.cssText = "text-align:center;margin-top:12px;";
+
+botSettings.appendChild(saveButton);
+botSettings.appendChild(saveStatus);
+
+async function loadBichotaConfig() {
+  saveStatus.textContent = "Cargando configuración...";
+
+  const { data: sessionData } =
+    await jadeSupabase.auth.getSession();
+
+  if (!sessionData.session) {
+    saveStatus.textContent =
+      "Debes iniciar sesión en WRADIO JADE para administrar el bot.";
+    saveButton.disabled = true;
+    return;
+  }
+
+  const { data, error } = await jadeSupabase
+    .from("bichota_config")
+    .select("*")
+    .eq("id", 1)
+    .single();
+
+  if (error) {
+    saveStatus.textContent =
+      "Error al cargar: " + error.message;
+    return;
+  }
+
+  document.getElementById("bot-name").value = data.bot_name;
+  document.getElementById("bot-name-color").value = data.name_color;
+  document.getElementById("bot-avatar").value = data.avatar_url || "";
+  document.getElementById("bot-font").value = data.font_family;
+
+  saveStatus.textContent = "Configuración cargada correctamente 💜";
+}
+
+saveButton.addEventListener("click", async function() {
+  saveButton.disabled = true;
+  saveStatus.textContent = "Guardando cambios...";
+
+  const { data: sessionData } =
+    await jadeSupabase.auth.getSession();
+
+  if (!sessionData.session) {
+    saveStatus.textContent = "Tu sesión ha caducado. Inicia sesión nuevamente.";
+    saveButton.disabled = false;
+    return;
+  }
+
+  const config = {
+    bot_name: document.getElementById("bot-name").value.trim(),
+    name_color: document.getElementById("bot-name-color").value,
+    avatar_url: document.getElementById("bot-avatar").value.trim(),
+    font_family: document.getElementById("bot-font").value,
+    updated_at: new Date().toISOString()
+  };
+
+  const { error } = await jadeSupabase
+    .from("bichota_config")
+    .update(config)
+    .eq("id", 1);
+
+  if (error) {
+    saveStatus.textContent = "No se pudo guardar: " + error.message;
+  } else {
+    saveStatus.textContent = "¡Cambios guardados correctamente! 💜";
+  }
+
+  saveButton.disabled = false;
+});
+
+loadBichotaConfig();
+</script>
+
 </body>
 </html>
