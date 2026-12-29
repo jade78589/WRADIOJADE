@@ -1996,28 +1996,7 @@ const myRole = roleMap[currentUser.id] || "guest";
       bot: "#FFD700",
       banned: "#F080B8"
     };
-if (role === "bot") {
-  const crown = document.createElement("span");
-  crown.textContent = "👑";
-  crown.title = "BICHOTA.BOT";
-  crown.style.cssText =
-    "position:absolute;" +
-    "font-size:13px;" +
-    "top:-11px;" +
-    "left:50%;" +
-    "transform:translateX(-50%);" +
-    "filter:drop-shadow(0 0 3px #FFD700);" +
-    "line-height:1;";
 
- 
-const pawnBox = document.createElement("span");
-pawnBox.style.cssText =
-  "position:relative;display:inline-flex;" +
-  "align-items:center;justify-content:center;";
-
-const pawn = document.createElement("span");
-pawn.textContent = "♟";
-pawn.title = roleNames[role] || "GUEST";
 
 const pawnBox = document.createElement("span");
 pawnBox.style.cssText =
