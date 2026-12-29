@@ -2033,17 +2033,7 @@ if (role === "bot") {
     "-webkit-background-clip:text;background-clip:text;" +
     "color:transparent;filter:drop-shadow(0 0 3px #FCD116);";
 } else {
-  pawn.style.cssText =
-    "font-size:19px;flex-shrink:0;color:" +
-    (role === "guest" ? "#2589E8" : (roleColors[role] || roleColors.guest)) + ";" +
-    (role === "main_owner"
-      ? "text-shadow:0 0 5px #ffb347,0 0 10px #ff8c00;"
-      : "");
-}
-
-pawnBox.appendChild(pawn);
-person.appendChild(pawnBox);
-
+ 
   pawn.style.cssText =
     "font-size:19px;flex-shrink:0;color:" +
     (role === "guest" ? "#2589E8" : (roleColors[role] || roleColors.guest)) + ";" +
