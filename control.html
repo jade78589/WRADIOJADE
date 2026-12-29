@@ -74,7 +74,42 @@ main {
   font-size: 14px;
   line-height: 1.5;
 }
+.bot-settings {
+  margin-top: 20px;
+  padding: 18px;
+  background: #171024;
+  border: 1px solid #7045a0;
+  border-radius: 12px;
+}
 
+.bot-settings h3 {
+  color: #d9b5ff;
+}
+
+.bot-settings label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 7px;
+  color: #e0c5ff;
+}
+
+.bot-settings input,
+.bot-settings select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid #7045a0;
+  background: #211532;
+  color: white;
+}
+
+details summary {
+  cursor: pointer;
+}
+
+details summary::marker {
+  color: #d9b5ff;
+}
 .status {
   margin-top: 28px;
   padding: 18px;
@@ -110,10 +145,35 @@ footer {
 
   <div class="sections">
 
-    <section class="section">
-      <h2>🤖 IDENTIDAD DEL BOT</h2>
-      <p>Nombre, color, avatar y diseño de letras de JADEBOT.</p>
-    </section>
+   <details class="section">
+  <summary>
+    <h2>🤖 IDENTIDAD DEL BOT</h2>
+    <p>Configurar nombre, avatar, color y diseño de letras de BICHOTA.</p>
+  </summary>
+
+  <div class="bot-settings">
+    <h3>IDENTIDAD DE BICHOTA</h3>
+
+    <label>Nombre del bot</label>
+    <input type="text" id="bot-name" value="BICHOTA.BOT">
+
+    <label>Color del nombre</label>
+    <input type="color" id="bot-name-color" value="#d9b5ff">
+
+    <label>Avatar del bot</label>
+    <input type="text" id="bot-avatar" placeholder="URL de la imagen">
+
+    <label>Diseño de letras</label>
+    <select id="bot-font">
+      <option value="Arial">Arial</option>
+      <option value="Verdana">Verdana</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Courier New">Courier New</option>
+    </select>
+
+    <p>Configuración inicial de identidad.</p>
+  </div>
+</details>
 
     <section class="section">
       <h2>🎨 APARIENCIA</h2>
