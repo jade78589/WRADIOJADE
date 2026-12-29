@@ -2019,6 +2019,15 @@ const pawn = document.createElement("span");
 pawn.textContent = "♟";
 pawn.title = roleNames[role] || "GUEST";
 
+const pawnBox = document.createElement("span");
+pawnBox.style.cssText =
+  "position:relative;display:inline-flex;" +
+  "align-items:center;justify-content:center;";
+
+const pawn = document.createElement("span");
+pawn.textContent = "♟";
+pawn.title = roleNames[role] || "GUEST";
+
 if (role === "bot") {
   const crown = document.createElement("span");
   crown.textContent = "👑";
@@ -2036,7 +2045,6 @@ if (role === "bot") {
     "-webkit-background-clip:text;background-clip:text;" +
     "color:transparent;filter:drop-shadow(0 0 3px #FCD116);";
 } else {
- 
   pawn.style.cssText =
     "font-size:19px;flex-shrink:0;color:" +
     (role === "guest" ? "#2589E8" : (roleColors[role] || roleColors.guest)) + ";" +
