@@ -2038,9 +2038,7 @@ const sortedProfiles = [...data].sort((a, b) => {
     person.style.cssText =
       "display:flex;align-items:center;gap:8px;min-width:0;";
 
-   const avatarUrl = isBichota
-  ? bichotaConfig.avatar_url
-  : profile.avatar_url;
+  const avatarUrl = profile.avatar_url || bichotaConfig.avatar_url;
 
 if (avatarUrl) {
   const avatar = document.createElement("img");
