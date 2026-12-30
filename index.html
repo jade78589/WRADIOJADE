@@ -1904,7 +1904,7 @@ async function openPrivateConversation(profile) {
  let loadPrivateUsersVersion = 0; 
 async function loadPrivateUsers() {
   if (!currentUser) return;
-
+const thisLoad = ++loadPrivateUsersVersion;
   const usersBox = document.getElementById("jade-online-users");
 
     const { data, error } = await client
