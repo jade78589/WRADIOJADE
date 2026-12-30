@@ -2038,7 +2038,9 @@ const sortedProfiles = [...data].sort((a, b) => {
     person.style.cssText =
       "display:flex;align-items:center;gap:8px;min-width:0;";
 
-  const avatarUrl = profile.avatar_url || bichotaConfig.avatar_url;
+  const avatarUrl = isBichota
+  ? "https://tanomhhqizkbyssehhar.supabase.co/storage/v1/object/public/jade-avatars/SONORA.pm4.jpg"
+  : profile.avatar_url;
 
 if (avatarUrl) {
   const avatar = document.createElement("img");
