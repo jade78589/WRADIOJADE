@@ -2012,6 +2012,8 @@ const sortedProfiles = [...data].sort((a, b) => {
 });
   // MOSTRAR USUARIOS EN LA COLUMNA DERECHA
   sortedProfiles.forEach(profile => {
+       const isBichota =
+      profile.id === "23661940-38fd-43a8-a2e9-fe981f4bb42e"; 
     if (privateUserSelect) {
       const option = document.createElement("option");
       option.value = profile.id;
@@ -2035,8 +2037,7 @@ const sortedProfiles = [...data].sort((a, b) => {
 
     person.style.cssText =
       "display:flex;align-items:center;gap:8px;min-width:0;";
-const isBichota =
-  profile.id === "23661940-38fd-43a8-a2e9-fe981f4bb42e";
+
    const avatarUrl = isBichota
   ? bichotaConfig.avatar_url
   : profile.avatar_url;
