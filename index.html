@@ -1207,13 +1207,18 @@ recentMessages.forEach(msg => {
       "display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid #30243e;overflow-wrap:anywhere;";
 
     const avatar = document.createElement("img");
-    const avatarPath = avatarMap[msg.user_id];
+  const botId = "23661940-38fd-43a8-a2e9-fe981f4bb42e";
 
-    if (avatarPath) {
-      avatar.src = avatarPath.startsWith("http")
-        ? avatarPath
-        : client.storage.from("jade-avatars")
-            .getPublicUrl(avatarPath).data.publicUrl;
+const avatarPath = avatarMap[msg.user_id];
+
+if (msg.user_id === botId) {
+  avatar.src = "https://tanomhhqizkbyssehhar.supabase.co/storage/v1/object/public/jade-avatars/SONORA.pm4.jpg";
+} else if (avatarPath) {
+  avatar.src = avatarPath.startsWith("http")
+    ? avatarPath
+    : client.storage.from("jade-avatars")
+        .getPublicUrl(avatarPath).data.publicUrl;
+}
     }
 
     avatar.alt = "Foto de " + msg.nickname;
