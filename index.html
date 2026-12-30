@@ -1901,6 +1901,7 @@ async function openPrivateConversation(profile) {
 }
 
 // CARGAR USUARIOS
+ let loadPrivateUsersVersion = 0; 
 async function loadPrivateUsers() {
   if (!currentUser) return;
 
@@ -1916,6 +1917,7 @@ async function loadPrivateUsers() {
     console.error("Error al cargar usuarios privados:", error);
     return;
   }
+  if (thisLoad !== loadPrivateUsersVersion) return;
   const { data: rolesData, error: rolesError } = await client
     .from("chat_user_roles")
     .select("user_id,role");
@@ -1923,7 +1925,7 @@ async function loadPrivateUsers() {
   if (rolesError) {
     console.error("Error al cargar rangos:", rolesError);
   }
-
+if (thisLoad !== loadPrivateUsersVersion) return;
   const roleMap = {};
 
   (rolesData || []).forEach(item => {
@@ -1950,7 +1952,7 @@ async function loadPrivateUsers() {
     .select("sender_id")
     .eq("recipient_id", currentUser.id)
     .eq("is_read", false);
-
+if (thisLoad !== loadPrivateUsersVersion) return;
   const unreadCounts = {};
 
   if (unreadError) {
@@ -1995,7 +1997,7 @@ if (usersBox) usersBox.replaceChildren();
   if (botConfigError) {
     console.error("Error al cargar configuración de BICHOTA:", botConfigError);
   }
-
+if (thisLoad !== loadPrivateUsersVersion) return;
   const bichotaConfig = botConfigData || {
     bot_name: "BICHOTA.BOT",
     name_color: "#d9b5ff",
