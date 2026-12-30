@@ -2077,9 +2077,12 @@ nickname.style.cssText =
   `color:${isBichota ? bichotaConfig.name_color : (profile.nickname_color || "#19e6e6")};` +
   `font-family:${isBichota ? bichotaConfig.font_family : "Arial"};` +
   "font-size:13px;overflow:hidden;text-overflow:ellipsis;";
-    if (profile.id === "23661940-38fd-43a8-a2e9-fe981f4bb42e") {
+ const role = roleMap[profile.id] || "guest";
+
+if (profile.id === "23661940-38fd-43a8-a2e9-fe981f4bb42e") {
   console.log("RANGO REAL DE BICHOTA:", role);
 }
+
 const myRole = roleMap[currentUser.id] || "guest";
       const roleNames = {
       main_owner: "MAIN OWNER",
