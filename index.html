@@ -2043,9 +2043,9 @@ const sortedProfiles = [...data].sort((a, b) => {
 if (avatarUrl) {
   const avatar = document.createElement("img");
 
-  avatar.src = isBichota && avatarUrl.startsWith("http")
-    ? avatarUrl
-    : client.storage.from("jade-avatars").getPublicUrl(avatarUrl).data.publicUrl;
+ avatar.src = avatarUrl.startsWith("http")
+  ? avatarUrl
+  : client.storage.from("jade-avatars").getPublicUrl(avatarUrl).data.publicUrl;
       avatar.alt = "";
       avatar.style.cssText =
         "width:36px;height:36px;border-radius:50%;" +
