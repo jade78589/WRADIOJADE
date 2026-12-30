@@ -1978,6 +1978,23 @@ async function loadPrivateUsers() {
 
   renderPrivateTabs();
 if (usersBox) usersBox.replaceChildren();
+    // CARGAR CONFIGURACIÓN DE BICHOTA DESDE EL PANEL
+  const { data: botConfigData, error: botConfigError } = await client
+    .from("bichota_config")
+    .select("bot_name,name_color,avatar_url,font_family")
+    .eq("id", 1)
+    .maybeSingle();
+
+  if (botConfigError) {
+    console.error("Error al cargar configuración de BICHOTA:", botConfigError);
+  }
+
+  const bichotaConfig = botConfigData || {
+    bot_name: "BICHOTA.BOT",
+    name_color: "#d9b5ff",
+    avatar_url: "",
+    font_family: "Arial"
+  };
   // ORDENAR: MAIN OWNER, BICHOTA Y LOS DEMAS USUARIOS
 const sortedProfiles = [...data].sort((a, b) => {
   const roleA = roleMap[a.id] || "guest";
@@ -2019,9 +2036,16 @@ const sortedProfiles = [...data].sort((a, b) => {
     person.style.cssText =
       "display:flex;align-items:center;gap:8px;min-width:0;";
 
-    if (profile.avatar_url) {
-      const avatar = document.createElement("img");
-     avatar.src = client.storage.from("jade-avatars").getPublicUrl(profile.avatar_url).data.publicUrl; 
+   const avatarUrl = isBichota
+  ? bichotaConfig.avatar_url
+  : profile.avatar_url;
+
+if (avatarUrl) {
+  const avatar = document.createElement("img");
+
+  avatar.src = isBichota && avatarUrl.startsWith("http")
+    ? avatarUrl
+    : client.storage.from("jade-avatars").getPublicUrl(avatarUrl).data.publicUrl;
       avatar.alt = "";
       avatar.style.cssText =
         "width:36px;height:36px;border-radius:50%;" +
@@ -2039,11 +2063,19 @@ const sortedProfiles = [...data].sort((a, b) => {
       person.appendChild(avatar);
     }
 
-   const nickname = document.createElement("strong");
-nickname.textContent = profile.nickname;
+const nickname = document.createElement("strong");
+
+const isBichota =
+  profile.id === "23661940-38fd-43a8-a2e9-fe981f4bb42e";
+
+nickname.textContent = isBichota
+  ? bichotaConfig.bot_name
+  : profile.nickname;
+
 nickname.style.cssText =
-  `color:${profile.nickname_color || "#19e6e6"};font-size:13px;overflow:hidden;text-overflow:ellipsis;`;
-    const role = roleMap[profile.id] || "guest";
+  `color:${isBichota ? bichotaConfig.name_color : (profile.nickname_color || "#19e6e6")};` +
+  `font-family:${isBichota ? bichotaConfig.font_family : "Arial"};` +
+  "font-size:13px;overflow:hidden;text-overflow:ellipsis;";
     if (profile.id === "23661940-38fd-43a8-a2e9-fe981f4bb42e") {
   console.log("RANGO REAL DE BICHOTA:", role);
 }
