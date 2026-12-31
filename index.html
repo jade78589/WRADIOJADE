@@ -2006,6 +2006,8 @@ if (usersBox) usersBox.replaceChildren();
     font_family: "Arial"
   };
   // ORDENAR: MAIN OWNER, BICHOTA Y LOS DEMAS USUARIOS
+    // LIMPIAR LA LISTA JUSTO ANTES DE DIBUJAR LOS USUARIOS
+  if (usersBox) usersBox.replaceChildren();
 const sortedProfiles = [...data].sort((a, b) => {
   const roleA = roleMap[a.id] || "guest";
   const roleB = roleMap[b.id] || "guest";
