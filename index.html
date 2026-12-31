@@ -1904,7 +1904,7 @@ async function openPrivateConversation(profile) {
  let loadPrivateUsersVersion = 0; 
 async function loadPrivateUsers() {
   if (!currentUser) return;
-const thisLoad = ++loadPrivateUsersVersion;
+
   const usersBox = document.getElementById("jade-online-users");
 
     const { data, error } = await client
@@ -1917,7 +1917,7 @@ const thisLoad = ++loadPrivateUsersVersion;
     console.error("Error al cargar usuarios privados:", error);
     return;
   }
-  if (thisLoad !== loadPrivateUsersVersion) return;
+  
   const { data: rolesData, error: rolesError } = await client
     .from("chat_user_roles")
     .select("user_id,role");
@@ -1925,7 +1925,7 @@ const thisLoad = ++loadPrivateUsersVersion;
   if (rolesError) {
     console.error("Error al cargar rangos:", rolesError);
   }
-if (thisLoad !== loadPrivateUsersVersion) return;
+
   const roleMap = {};
 
   (rolesData || []).forEach(item => {
@@ -1952,7 +1952,7 @@ if (thisLoad !== loadPrivateUsersVersion) return;
     .select("sender_id")
     .eq("recipient_id", currentUser.id)
     .eq("is_read", false);
-if (thisLoad !== loadPrivateUsersVersion) return;
+
   const unreadCounts = {};
 
   if (unreadError) {
