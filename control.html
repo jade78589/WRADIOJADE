@@ -10,7 +10,7 @@
   box-sizing: border-box;
 }
 
-body {
+body {visibility: hidden;
   margin: 0;
   min-height: 100vh;
   background: #10091c;
@@ -319,6 +319,21 @@ saveButton.addEventListener("click", async function() {
 });
 
 loadBichotaConfig();
+  // ACCESO EXCLUSIVO PARA MAIN OWNER
+(async function protegerPanel() {
+  const { data, error } = await jadeSupabase.auth.getSession();
+  const session = data?.session;
+
+  const MAIN_OWNER_ID = "51cc30aa-4ca0-4e26-bf70-1037ec547512";
+
+  if (error || !session || session.user.id !== MAIN_OWNER_ID) {
+    alert("Acceso exclusivo para MAIN OWNER.");
+    window.location.replace("https://jade78589.github.io/WRADIOJADE/");
+    return;
+  }
+
+  document.body.style.visibility = "visible";
+})();
 </script>
 
 </body>
