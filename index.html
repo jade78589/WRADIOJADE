@@ -2049,7 +2049,20 @@ const sortedProfiles = [...data].sort((a, b) => {
 
     person.style.cssText =
       "display:flex;align-items:center;gap:8px;min-width:0;";
+const profileCircleRole = roleMap[profile.id] || "guest";
 
+const profileCircleColors = {
+  main_owner: "#D4AF37",
+  owner: "#8528C7",
+  moderator: "#FFFFFF",
+  member: "#2589E8",
+  guest: "#2589E8",
+  bot: "#FFD700",
+  banned: "#F080B8"
+};
+
+const profileCircleColor =
+  profileCircleColors[profileCircleRole] || "#2589E8";
   const avatarUrl = isBichota
   ? "https://tanomhhqizkbyssehhar.supabase.co/storage/v1/object/public/jade-avatars/SONORA.pm4.jpg"
   : profile.avatar_url;
@@ -2064,7 +2077,7 @@ if (avatarUrl) {
       avatar.style.cssText =
         "width:36px;height:36px;border-radius:50%;" +
        "object-fit:cover;" +
-`border:3px solid ${onlineUserIds.has(profile.id) ? "#22c55e" : "#ef4444"};`; 
+`border:3px solid ${profileCircleColor};`; 
       person.appendChild(avatar);
     } else {
       const avatar = document.createElement("div");
@@ -2073,7 +2086,7 @@ if (avatarUrl) {
       avatar.style.cssText =
         "width:36px;height:36px;flex-shrink:0;border-radius:50%;" +
         "display:flex;align-items:center;justify-content:center;" +
-        "background:#5b1b9e;color:white;font-weight:bold;";
+        `background:#5b1b9e;color:white;font-weight:bold;border:3px solid ${profileCircleColor};`;
       person.appendChild(avatar);
     }
 
@@ -2109,7 +2122,7 @@ const myRole = roleMap[currentUser.id] || "guest";
     };
 
     const roleColors = {
-      main_owner: "#F28C28",
+      main_owner:   "#D4AF37",
       owner: "#8528C7",
       moderator: "#FFFFFF",
       member: "#2589E8",
